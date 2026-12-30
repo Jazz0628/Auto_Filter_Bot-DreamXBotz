@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{BRAND_NAME}} — Mini WebApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0b0d13; color: #f8fafc;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 30px 20px; text-align: center;
+            background-image: radial-gradient(ellipse at 50% 0%, rgba(255,77,61,0.14) 0%, transparent 60%);
+        }
+        .card {
+            max-width: 400px; width: 100%; background: #141822;
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 32px 24px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+        }
+        .brand-badge {
+            width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 20px;
+            background: linear-gradient(135deg, #ff4d3d, #ff9f1c);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; font-weight: 800; color: #fff;
+            box-shadow: 0 10px 28px rgba(255,77,61,0.35);
+        }
+        .brand-name { font-size: 13px; font-weight: 700; color: #ff9f1c; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 8px; }
+        h1 { font-size: 24px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+        p { font-size: 14px; color: #a5b0c5; line-height: 1.65; }
+        code {
+            display: inline-block; background: #0b0d13; color: #ff9f1c;
+            padding: 3px 10px; border-radius: 6px; font-size: 13px;
+            border: 1px solid rgba(255,159,28,0.3); margin: 4px 0; font-family: monospace;
+        }
+        .btn {
+            display: block; margin-top: 22px; padding: 13px 18px; border-radius: 12px;
+            background: linear-gradient(135deg, #ff4d3d, #ff9f1c); color: #fff;
+            font-weight: 700; font-size: 14px; text-decoration: none;
+        }
+        .admin-note {
+            margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.07);
+            font-size: 12px; color: #7d879c; line-height: 1.6;
+        }
+        .admin-note a { color: #ff9f1c; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="brand-badge">{{BRAND_INITIAL}}</div>
+    <div class="brand-name">{{BRAND_NAME}}</div>
+    <h1>🎬 Search in Telegram</h1>
+    <p>Our visual catalog is almost ready! In the meantime, you can search, watch and download all movies instantly through our Telegram bot.</p>
+    <a class="btn" href="{{UPDATES_LINK}}" target="_blank">📢 Open Official Channel</a>
+    <div class="admin-note">
+        <b>Admin setup note:</b> This page is shown because the TMDB API key is not configured yet.<br>
+        Set the environment variable <code>TMDB_API_KEY</code> (from <a href="https://www.themoviedb.org/settings/api" target="_blank">themoviedb.org/settings/api</a>) to enable the full Netflix-style Mini WebApp catalog.
+    </div>
+</div>
+<script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.expand(); try { tg.setBackgroundColor('#0b0d13'); } catch (e) {} }
+</script>
+</body>
+</html>

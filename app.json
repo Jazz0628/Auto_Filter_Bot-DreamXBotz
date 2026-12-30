@@ -1,0 +1,108 @@
+{
+  "name": "tamil-movies-download-bot",
+  "description": "Tamil Movies Download — Telegram Auto Filter, Mini WebApp, Streaming and Premium UPI bot.",
+  "stack": "container",
+  "keywords": [
+    "telegram",
+    "auto-filter",
+    "tamil-movies",
+    "kurigram",
+    "webapp",
+    "streaming",
+    "mongodb"
+  ],
+  "website": "https://github.com/Jazz0628/test1",
+  "repository": "https://github.com/Jazz0628/test1",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Telegram bot token from BotFather.",
+      "required": true
+    },
+    "API_ID": {
+      "description": "Telegram API ID from https://my.telegram.org.",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Telegram API hash from https://my.telegram.org.",
+      "required": true
+    },
+    "ADMINS": {
+      "description": "Admin Telegram numeric user IDs. Separate multiple values by spaces.",
+      "required": true
+    },
+    "DATABASE_URI": {
+      "description": "MongoDB URI from https://www.mongodb.com.",
+      "required": true
+    },
+    "LOG_CHANNEL": {
+      "description": "Telegram log channel ID, usually starts with -100.",
+      "required": true
+    },
+    "BIN_CHANNEL": {
+      "description": "Storage/log channel ID used for streaming links, usually starts with -100.",
+      "required": false
+    },
+    "CHANNELS": {
+      "description": "Channel IDs/usernames for auto-indexing. Separate multiple values by spaces.",
+      "required": false
+    },
+    "AUTH_CHANNELS": {
+      "description": "Optional force subscription channel IDs. Bot must be admin in these channels.",
+      "required": false
+    },
+    "COLLECTION_NAME": {
+      "description": "MongoDB collection name (kept as dreamcinezone_files for compatibility with existing data).",
+      "value": "dreamcinezone_files",
+      "required": false
+    },
+    "TMDB_API_KEY": {
+      "description": "Optional TMDB API key from https://www.themoviedb.org/settings/api to enable the Mini WebApp catalog.",
+      "required": false
+    },
+    "BRAND_NAME": {
+      "description": "Brand name displayed in the bot and Mini WebApp.",
+      "value": "Tamil Movies Download",
+      "required": false
+    },
+    "OWNER_UPI_ID": {
+      "description": "Your real UPI ID where users should pay (e.g. name@bank).",
+      "required": true
+    },
+    "QR_CODE": {
+      "description": "Direct image URL of your UPI QR code.",
+      "value": "https://i.postimg.cc/4xmm21x5/qr-code.jpg",
+      "required": false
+    },
+    "PAYMENT_PAGE": {
+      "description": "External payment instructions page URL.",
+      "value": "https://tamilmoviesdownload.github.io/payment-page",
+      "required": false
+    },
+    "FQDN": {
+      "description": "Your Render/Heroku app domain (e.g. your-app.onrender.com) for WebApp and stream links.",
+      "required": false
+    },
+    "HAS_SSL": {
+      "description": "Set True when using FQDN on Render/Heroku.",
+      "value": "True",
+      "required": false
+    },
+    "NO_PORT": {
+      "description": "Set True when using FQDN on Render/Heroku.",
+      "value": "True",
+      "required": false
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  }
+}

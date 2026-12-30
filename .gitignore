@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment / secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.env
+.venv/
+env/
+venv/
+ENV/
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# Telethon / Pyrogram sessions and auth
+*.session
+*.session-journal
+*.session-*
+*.tdesk
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Logs & runtime artifacts
+*.log
+logs/
+log/
+DreamXlogs.txt
+*.tmp
+*.bak
+*.backup
+*.pid
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases / downloads / generated media
+downloads/
+temp/
+tmp/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE / editor files
+.idea/
+.vscode/
+.agents/
+*.swp
+*.swo
