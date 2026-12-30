@@ -4,7 +4,7 @@ Telegram Auto-Filter + Streaming + Premium Subscription bot for **[Tamil Movies 
 
 - 📢 Official Channel: **[@tamilmoviesdownloadtorrent](https://t.me/tamilmoviesdownloadtorrent)**
 - 🌐 Payment Page: **https://tamilmoviesdownload.github.io/payment-page**
-- 📦 Repository: **https://github.com/Jazz0628/test1**
+- 📦 Repository: **https://github.com/Jazz0628/Auto_Filter_Bot-DreamXBotz**
 
 ---
 
@@ -22,7 +22,7 @@ Telegram Auto-Filter + Streaming + Premium Subscription bot for **[Tamil Movies 
 
 ## 🚀 Deploy on Render (Recommended)
 
-1. Push all repository files to **`https://github.com/Jazz0628/test1`** (`main` branch).
+1. Push all repository files to **`https://github.com/Jazz0628/Auto_Filter_Bot-DreamXBotz`** (`main` branch).
 2. In [Render](https://render.com), create a **New Web Service** connected to `Jazz0628/test1`.
 3. Configure:
    - **Runtime:** `Python 3`
