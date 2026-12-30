@@ -90,7 +90,7 @@ async def give_filter(client, message):
         await message.reply_text(
             script.ALREADY_AVAILABLE_TXT.format(message.from_user.mention, total_results, html.escape(str(search))),
             reply_markup=InlineKeyboardMarkup(
-                [[InlineKeyboardButton("🔍 Search in Channel", url=GRP_LNK)]])
+                [[InlineKeyboardButton("🔍 ᴊᴏɪɴ ᴀɴᴅ ꜱᴇᴀʀᴄʜ ʜᴇʀᴇ 🔎", url=GRP_LNK)]])
         )
 
 
@@ -116,7 +116,7 @@ async def pm_text(client, message):
         else:
             await message.reply_text(
                 text=script.PM_SEARCH_DISABLED_TXT.format(user),
-                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("📝 Request in Group", url=GRP_LNK)]])
+                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("📝 ʀᴇǫᴜᴇsᴛ ʜᴇʀᴇ ", url=GRP_LNK)]])
             )
             await client.send_message(
                 chat_id=LOG_CHANNEL,
@@ -129,9 +129,9 @@ async def pm_text(client, message):
 @Client.on_callback_query(filters.regex(r"^reffff"))
 async def refercall(client, query):
     btn = [
-        [InlineKeyboardButton('🚀 Invite Friends', url=f'https://t.me/share/url?url=https://t.me/{client.me.username}?start=reff_{query.from_user.id}&text=🎬%20Watch%20%26%20Download%20unlimited%20Movies%20and%20Series%20free%20on%20Tamil%20Movies%20Download!', style=enums.ButtonStyle.SUCCESS)],
-        [InlineKeyboardButton(f'🏆 Points: {referdb.get_refer_points(query.from_user.id)}', callback_data='ref_point'),
-         InlineKeyboardButton('« Back', callback_data='premium_info')]
+        [InlineKeyboardButton('invite link', url=f'https://t.me/share/url?url=https://t.me/{client.me.username}?start=reff_{query.from_user.id}&text=Hello%21%20Experience%20a%20bot%20that%20offers%20a%20vast%20library%20of%20unlimited%20movies%20and%20series.%20%F0%9F%98%83', style=enums.ButtonStyle.SUCCESS)],
+        [InlineKeyboardButton(f'⏳ {referdb.get_refer_points(query.from_user.id)}', callback_data='ref_point'),
+         InlineKeyboardButton('Back', callback_data='premium_info')]
     ]
     reply_markup = InlineKeyboardMarkup(btn)
     try:
@@ -186,7 +186,7 @@ async def next_page(client, query):
     if settings.get('button'):
         btn = [
             [
-                InlineKeyboardButton(text=f"🔗 {get_size(file.file_size)} ≽ " + clean_filename(
+                InlineKeyboardButton(text=f"{get_size(file.file_size)}┃ " + clean_filename(
                     file.file_name), callback_data=f'file#{file.file_id}'),
             ]
             for file in files
@@ -194,19 +194,19 @@ async def next_page(client, query):
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           'Quality', callback_data=f"qualities#{req}#{key}"),
+                           'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Language", callback_data=f"languages#{req}#{key}"),
+                           "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Season",  callback_data=f"seasons#{req}#{key}")
+                           "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                    ]
                    )
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                           "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                        InlineKeyboardButton(
-                           "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                           "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
 
                    ]
                    )
@@ -216,17 +216,17 @@ async def next_page(client, query):
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           'Quality', callback_data=f"qualities#{req}#{key}"),
+                           'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Language", callback_data=f"languages#{req}#{key}"),
+                           "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Season",  callback_data=f"seasons#{req}#{key}")
+                           "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                    ]
                    )
         btn.insert(0, [
             InlineKeyboardButton(
-                "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
-            InlineKeyboardButton("📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+            InlineKeyboardButton("Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
         ])
     if ULTRA_FAST_MODE:
         if 0 < offset <= 10:
@@ -237,16 +237,16 @@ async def next_page(client, query):
             off_set = offset - 10
         if n_offset == 0:
             btn.append(
-                [InlineKeyboardButton("« Back", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(f"{math.ceil(int(offset)/10)+1}", callback_data="pages")]
+                [InlineKeyboardButton("⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(f"{math.ceil(int(offset)/10)+1}", callback_data="pages")]
             )
         elif off_set is None:
-            btn.append([InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(f"{math.ceil(int(offset)/10)+1}", callback_data="pages"), InlineKeyboardButton("Next »", callback_data=f"next_{req}_{key}_{n_offset}")])
+            btn.append([InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(f"{math.ceil(int(offset)/10)+1}", callback_data="pages"), InlineKeyboardButton("ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")])
         else:
             btn.append(
                 [
-                    InlineKeyboardButton("« Back", callback_data=f"next_{req}_{key}_{off_set}"),
+                    InlineKeyboardButton("⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"),
                     InlineKeyboardButton(f"{math.ceil(int(offset)/10)+1}", callback_data="pages"),
-                    InlineKeyboardButton("Next »", callback_data=f"next_{req}_{key}_{n_offset}")
+                    InlineKeyboardButton("ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")
                 ],
             )
     else:
@@ -259,20 +259,20 @@ async def next_page(client, query):
                 else:
                     off_set = offset - 10
                 if n_offset == 0:
-                    btn.append([InlineKeyboardButton("« Back", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(
+                    btn.append([InlineKeyboardButton("⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(
                         f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages")])
                 elif off_set is None:
-                    btn.append([InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages"), InlineKeyboardButton("Next »", callback_data=f"next_{req}_{key}_{n_offset}")])
+                    btn.append([InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages"), InlineKeyboardButton("ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")])
                 else:
                     btn.append(
                         [
                             InlineKeyboardButton(
-                                "« Back", callback_data=f"next_{req}_{key}_{off_set}"),
+                                "⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"),
                             InlineKeyboardButton(
                                 f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages"),
                             InlineKeyboardButton(
-                                "Next »", callback_data=f"next_{req}_{key}_{n_offset}")
+                                "ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")
                         ],
                     )
             else:
@@ -283,20 +283,20 @@ async def next_page(client, query):
                 else:
                     off_set = offset - int(MAX_B_TN)
                 if n_offset == 0:
-                    btn.append([InlineKeyboardButton("« Back", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(
+                    btn.append([InlineKeyboardButton("⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(
                         f"{math.ceil(int(offset)/int(MAX_B_TN))+1} / {math.ceil(total/int(MAX_B_TN))}", callback_data="pages")])
                 elif off_set is None:
-                    btn.append([InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        f"{math.ceil(int(offset)/int(MAX_B_TN))+1} / {math.ceil(total/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton("Next »", callback_data=f"next_{req}_{key}_{n_offset}")])
+                    btn.append([InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        f"{math.ceil(int(offset)/int(MAX_B_TN))+1} / {math.ceil(total/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton("ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")])
                 else:
                     btn.append(
                         [
                             InlineKeyboardButton(
-                                "« Back", callback_data=f"next_{req}_{key}_{off_set}"),
+                                "⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"),
                             InlineKeyboardButton(
                                 f"{math.ceil(int(offset)/int(MAX_B_TN))+1} / {math.ceil(total/int(MAX_B_TN))}", callback_data="pages"),
                             InlineKeyboardButton(
-                                "Next »", callback_data=f"next_{req}_{key}_{n_offset}")
+                                "ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")
                         ],
                     )
         except KeyError:
@@ -309,21 +309,21 @@ async def next_page(client, query):
                 off_set = offset - 10
             if n_offset == 0:
                 btn.append(
-                    [InlineKeyboardButton("« Back", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(
+                    [InlineKeyboardButton("⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"), InlineKeyboardButton(
                         f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages")]
                 )
             elif off_set is None:
-                btn.append([InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                    f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages"), InlineKeyboardButton("Next »", callback_data=f"next_{req}_{key}_{n_offset}")])
+                btn.append([InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                    f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages"), InlineKeyboardButton("ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")])
             else:
                 btn.append(
                     [
                         InlineKeyboardButton(
-                            "« Back", callback_data=f"next_{req}_{key}_{off_set}"),
+                            "⋞ ʙᴀᴄᴋ", callback_data=f"next_{req}_{key}_{off_set}"),
                         InlineKeyboardButton(
                             f"{math.ceil(int(offset)/10)+1} / {math.ceil(total/10)}", callback_data="pages"),
                         InlineKeyboardButton(
-                            "Next »", callback_data=f"next_{req}_{key}_{n_offset}")
+                            "ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")
                     ],
                 )
     if not settings["button"]:
@@ -369,7 +369,7 @@ async def advantage_spoll_choker(client, query):
             except Exception as e:
                 logger.error("Error In Spol: %s — Make Sure Bot Admin BIN CHANNEL", e)
         btn = InlineKeyboardMarkup(
-            [[InlineKeyboardButton("🔰Click here & request to admin🔰", url=OWNER_LNK)]])
+            [[InlineKeyboardButton("🔰Cʟɪᴄᴋ ʜᴇʀᴇ & ʀᴇǫᴜᴇsᴛ ᴛᴏ ᴀᴅᴍɪɴ🔰", url=OWNER_LNK)]])
         k = await query.message.edit(script.MVE_NT_FND, reply_markup=btn)
         await asyncio.sleep(10)
         await k.delete()
@@ -401,10 +401,10 @@ async def qualities_cb_handler(client: Client, query: CallbackQuery):
         btn.append(row)
 
     btn.insert(0, [
-        InlineKeyboardButton(text="🎞 Select Quality", callback_data="ident")
+        InlineKeyboardButton(text="⇊ ꜱᴇʟᴇᴄᴛ ǫᴜᴀʟɪᴛʏ ⇊", callback_data="ident")
     ])
     btn.append([
-        InlineKeyboardButton(text="« Back to Files",
+        InlineKeyboardButton(text="↭ ʙᴀᴄᴋ ᴛᴏ ꜰɪʟᴇs ↭",
                              callback_data=f"fq#homepage#{req}#{key}")
     ])
 
@@ -431,14 +431,14 @@ async def filter_qualities_cb_handler(client: Client, query: CallbackQuery):
     BUTTONS[key] = search
     files, offset, total_results = await get_search_results(chat_id, search, offset=0, filter=True)
     if not files:
-        await query.answer("No files found", show_alert=True)
+        await query.answer("🚫 ɴᴏ ꜰɪʟᴇꜱ ꜰᴏᴜɴᴅ 🚫", show_alert=True)
         return
     temp.GETALL[key] = files
     settings = await get_settings(message.chat.id)
     if settings.get('button'):
         btn = [
             [
-                InlineKeyboardButton(text=f"🔗 {get_size(file.file_size)} ≽ " + clean_filename(
+                InlineKeyboardButton(text=f"{get_size(file.file_size)}┃ " + clean_filename(
                     file.file_name), callback_data=f'file#{file.file_id}'),
             ]
             for file in files
@@ -446,38 +446,38 @@ async def filter_qualities_cb_handler(client: Client, query: CallbackQuery):
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           'Quality', callback_data=f"qualities#{req}#{key}"),
+                           'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Language", callback_data=f"languages#{req}#{key}"),
+                           "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Season",  callback_data=f"seasons#{req}#{key}")
+                           "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                    ]
                    )
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                           "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                        InlineKeyboardButton(
-                           "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                           "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
                    ])
     else:
         btn = []
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           'Quality', callback_data=f"qualities#{req}#{key}"),
+                           'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Language", callback_data=f"languages#{req}#{key}"),
+                           "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Season",  callback_data=f"seasons#{req}#{key}")
+                           "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                    ]
                    )
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                           "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                        InlineKeyboardButton(
-                           "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                           "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
 
                    ])
     if offset != "":
@@ -485,27 +485,27 @@ async def filter_qualities_cb_handler(client: Client, query: CallbackQuery):
             if settings['max_btn']:
                 btn.append(
 
-                    [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                    [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
                 )
             else:
                 btn.append(
 
-                    [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                    [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
                 )
         except KeyError:
             await save_group_settings(query.message.chat.id, 'max_btn', True)
             btn.append(
 
-                [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                    text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                    text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
             )
     else:
         btn.append(
 
             [InlineKeyboardButton(
-                text="No More Pages", callback_data="pages")]
+                text="↭ ɴᴏ ᴍᴏʀᴇ ᴘᴀɢᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ↭", callback_data="pages")]
         )
     if not settings.get("button"):
         cur_time = datetime.now(TZ).time()
@@ -553,8 +553,8 @@ async def languages_cb_handler(client: Client, query: CallbackQuery):
         btn.append(row)
 
     btn.insert(0, [InlineKeyboardButton(
-        text="🗣 Select Language", callback_data="ident")])
-    btn.append([InlineKeyboardButton(text="« Back to Files",
+        text="⇊ ꜱᴇʟᴇᴄᴛ ʟᴀɴɢᴜᴀɢᴇ ⇊", callback_data="ident")])
+    btn.append([InlineKeyboardButton(text="↭ ʙᴀᴄᴋ ᴛᴏ ꜰɪʟᴇs ↭",
                callback_data=f"fl#homepage#{req}#{key}")])
 
     await query.edit_message_reply_markup(InlineKeyboardMarkup(btn))
@@ -580,14 +580,14 @@ async def filter_languages_cb_handler(client: Client, query: CallbackQuery):
     BUTTONS[key] = search
     files, offset, total_results = await get_search_results(chat_id, search, offset=0, filter=True)
     if not files:
-        await query.answer("No files found", show_alert=True)
+        await query.answer("🚫 ɴᴏ ꜰɪʟᴇꜱ ꜰᴏᴜɴᴅ 🚫", show_alert=True)
         return
     temp.GETALL[key] = files
     settings = await get_settings(message.chat.id)
     if settings.get('button'):
         btn = [
             [
-                InlineKeyboardButton(text=f"🔗 {get_size(file.file_size)} ≽ " + clean_filename(
+                InlineKeyboardButton(text=f"{get_size(file.file_size)}┃ " + clean_filename(
                     file.file_name), callback_data=f'file#{file.file_id}'),
             ]
             for file in files
@@ -595,19 +595,19 @@ async def filter_languages_cb_handler(client: Client, query: CallbackQuery):
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           'Quality', callback_data=f"qualities#{req}#{key}"),
+                           'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Language", callback_data=f"languages#{req}#{key}"),
+                           "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Season",  callback_data=f"seasons#{req}#{key}")
+                           "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                    ]
                    )
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                           "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                        InlineKeyboardButton(
-                           "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                           "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
                    ]
                    )
     else:
@@ -615,43 +615,43 @@ async def filter_languages_cb_handler(client: Client, query: CallbackQuery):
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           'Quality', callback_data=f"qualities#{req}#{key}"),
+                           'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Language", callback_data=f"languages#{req}#{key}"),
+                           "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                        InlineKeyboardButton(
-                           "Season",  callback_data=f"seasons#{req}#{key}")
+                           "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                    ])
         btn.insert(0,
                    [
                        InlineKeyboardButton(
-                           "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                           "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                        InlineKeyboardButton(
-                           "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                           "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
                    ])
     if offset != "":
         try:
             if settings['max_btn']:
                 btn.append(
                     [
-                        InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                            text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")
+                        InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                            text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")
                     ])
             else:
                 btn.append(
                     [
-                        InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                            text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")
+                        InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                            text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")
                     ])
         except KeyError:
             await save_group_settings(query.message.chat.id, 'max_btn', True)
             btn.append(
                 [
-                    InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")
+                    InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")
                 ])
     else:
         btn.append([InlineKeyboardButton(
-            text="No More Pages", callback_data="pages")])
+            text="↭ ɴᴏ ᴍᴏʀᴇ ᴘᴀɢᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ↭", callback_data="pages")])
     if not settings.get("button"):
         cur_time = datetime.now(TZ).time()
         time_difference = timedelta(hours=cur_time.hour, minutes=cur_time.minute, seconds=(cur_time.second+(cur_time.microsecond/1000000))) - \
@@ -690,9 +690,9 @@ async def seasons_cb_handler(client: Client, query: CallbackQuery):
 
     btn.insert(
         0,
-        [InlineKeyboardButton("📀 Select Season", callback_data="ident")],
+        [InlineKeyboardButton("⇊ ꜱᴇʟᴇᴄᴛ ꜱᴇᴀꜱᴏɴ ⇊", callback_data="ident")],
     )
-    btn.append([InlineKeyboardButton(text="« Back to Files",
+    btn.append([InlineKeyboardButton(text="↭ ʙᴀᴄᴋ ᴛᴏ ꜰɪʟᴇs ↭",
                callback_data=f"fs#homepage#{req}#{key}")])
     await query.edit_message_reply_markup(InlineKeyboardMarkup(btn))
     await query.answer()
@@ -726,7 +726,7 @@ async def filter_seasons_cb_handler(client: Client, query: CallbackQuery):
     files, n_offset, total_results = await get_search_results(chat_id, query_input, offset=0, filter=True)
     if not files:
         BUTTONS[key] = None
-        return await query.answer("No files found", show_alert=True)
+        return await query.answer("🚫 ɴᴏ ꜰɪʟᴇꜱ ꜰᴏᴜɴᴅ 🚫", show_alert=True)
 
     temp.GETALL[key] = files
     settings = await get_settings(chat_id)
@@ -747,43 +747,43 @@ async def filter_seasons_cb_handler(client: Client, query: CallbackQuery):
     btn.insert(
         0,
         [
-            InlineKeyboardButton("Quality", callback_data=f"qualities#{req}#{key}"),
-            InlineKeyboardButton("Language", callback_data=f"languages#{req}#{key}"),
-            InlineKeyboardButton("Season", callback_data=f"seasons#{req}#{key}"),
+            InlineKeyboardButton("Qᴜᴀʟɪᴛʏ", callback_data=f"qualities#{req}#{key}"),
+            InlineKeyboardButton("Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
+            InlineKeyboardButton("Sᴇᴀꜱᴏɴ", callback_data=f"seasons#{req}#{key}"),
         ],
     )
     btn.insert(
         0,
         [
             InlineKeyboardButton(
-                "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
-            InlineKeyboardButton("📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS),
+                "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+            InlineKeyboardButton("Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS),
         ],
     )
     if n_offset != "":
         try:
             if settings['max_btn']:
                 btn.append(
-                    [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{n_offset}")]
+                    [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")]
                 )
 
             else:
                 btn.append(
-                    [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{n_offset}")]
+                    [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")]
                 )
         except KeyError:
             await save_group_settings(query.message.chat.id, 'max_btn', True)
             btn.append(
-                [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                    text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{n_offset}")]
+                [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                    text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{n_offset}")]
             )
     else:
         n_offset = 0
         btn.append(
             [InlineKeyboardButton(
-                "No More Pages", callback_data="pages")]
+                "↭ ɴᴏ ᴍᴏʀᴇ ᴘᴀɢᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ↭", callback_data="pages")]
         )
     if not settings.get("button"):
         time_difference = datetime.now(TZ) - start_t
@@ -810,7 +810,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
             user = query.from_user.id
         if int(user) != 0 and query.from_user.id != int(user):
             return await query.answer(script.NT_ALRT_TXT, show_alert=True)
-        await query.answer("thanks for close 🙈")
+        await query.answer("ᴛʜᴀɴᴋs ꜰᴏʀ ᴄʟᴏsᴇ 🙈")
         await query.message.delete()
         try:
             await query.message.reply_to_message.delete()
@@ -876,7 +876,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
             elif AUTH_REQ_CHANNELS:
                 btn += await is_req_subscribed(client, query.from_user.id, AUTH_REQ_CHANNELS)
             if btn:
-                btn.append([InlineKeyboardButton("🔄 Try Again", callback_data=f"checksub#{kk}#{file_id}")])
+                btn.append([InlineKeyboardButton("↻ Tʀʏ Aɢᴀɪɴ", callback_data=f"checksub#{kk}#{file_id}")])
                 try:
                     await query.edit_message_reply_markup(reply_markup=InlineKeyboardMarkup(btn))
                 except (MessageNotModified, MessageIdInvalid):
@@ -941,7 +941,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 and st.status != enums.ChatMemberStatus.OWNER
                 and userid not in ADMINS
         ):
-            await query.answer("You don't have permission to do this!", show_alert=True)
+            await query.answer("Yᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪssɪᴏɴ ᴛᴏ sᴇᴇ ᴛʜɪꜱ ❌", show_alert=True)
             return
         title = html.escape(str(query.message.chat.title or "Group"))
         settings = await get_settings(grp_id)
@@ -964,13 +964,13 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 and st.status != enums.ChatMemberStatus.OWNER
                 and userid not in ADMINS
         ):
-            await query.answer("You don't have permission to do this!", show_alert=True)
+            await query.answer("Yᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪssɪᴏɴ ᴛᴏ sᴇᴇ ᴛʜɪꜱ ❌", show_alert=True)
             return
         title = html.escape(str(query.message.chat.title or "Group"))
         settings = await get_settings(grp_id)
         btn2 = [[
             InlineKeyboardButton(
-                "check my dm 🗳️", url=f"telegram.me/{temp.U_NAME}")
+                "ᴄʜᴇᴄᴋ ᴍʏ ᴅᴍ 🗳️", url=f"telegram.me/{temp.U_NAME}")
         ]]
         reply_markup = InlineKeyboardMarkup(btn2)
         await query.message.edit_text(f"<b>✅ Settings menu for {title} has been sent to your DM.</b>")
@@ -990,18 +990,18 @@ async def cb_handler(client: Client, query: CallbackQuery):
         ident, from_user = query.data.split("#")
         btn = [
             [
-                InlineKeyboardButton("⚠️ Unavailable", callback_data=f"unavailable#{from_user}"),
-                InlineKeyboardButton("✅ Uploaded", callback_data=f"uploaded#{from_user}")
+                InlineKeyboardButton("⚠️ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️", callback_data=f"unavailable#{from_user}"),
+                InlineKeyboardButton("🟢 ᴜᴘʟᴏᴀᴅᴇᴅ 🟢", callback_data=f"uploaded#{from_user}")
             ],
             [
-                InlineKeyboardButton("♻️ Already Available", callback_data=f"already_available#{from_user}")
+                InlineKeyboardButton("♻️ ᴀʟʀᴇᴀᴅʏ ᴀᴠᴀɪʟᴀʙʟᴇ ♻️", callback_data=f"already_available#{from_user}")
             ],
             [
-                InlineKeyboardButton("📌 Not Released", callback_data=f"Not_Released#{from_user}"),
-                InlineKeyboardButton("✍️ Wrong Spelling", callback_data=f"Type_Correct_Spelling#{from_user}")
+                InlineKeyboardButton("📌 Not Released 📌", callback_data=f"Not_Released#{from_user}"),
+                InlineKeyboardButton("♨️ Type Correct Spelling ♨️", callback_data=f"Type_Correct_Spelling#{from_user}")
             ],
             [
-                InlineKeyboardButton("🇮🇳 Hindi Not Available", callback_data=f"Not_Available_In_The_Hindi#{from_user}")
+                InlineKeyboardButton("⚜️ Not Available In The Hindi ⚜️", callback_data=f"Not_Available_In_The_Hindi#{from_user}")
             ]
         ]
         if query.from_user.id in ADMINS:
@@ -1073,12 +1073,12 @@ async def cb_handler(client: Client, query: CallbackQuery):
         req_content = html.escape(extract_request_content(raw_text)) or "Your request"
         btn2 = [
             [
-                InlineKeyboardButton('📢 Join Channel', url=UPDATE_CHNL_LNK),
-                InlineKeyboardButton("👁 View Status", url=(query.message.link or UPDATE_CHNL_LNK))
+                InlineKeyboardButton('ᴊᴏɪɴ ᴄʜᴀɴɴᴇʟ', url=UPDATE_CHNL_LNK),
+                InlineKeyboardButton("ᴠɪᴇᴡ ꜱᴛᴀᴛᴜꜱ", url=(query.message.link or UPDATE_CHNL_LNK))
             ]
         ]
         if cfg["search"]:
-            btn2.append([InlineKeyboardButton("🔍 Search Here", url=GRP_LNK)])
+            btn2.append([InlineKeyboardButton("🔍 ꜱᴇᴀʀᴄʜ ʜᴇʀᴇ 🔎", url=GRP_LNK)])
 
         pm_text = (
             f"📩 <b>Request Update</b>\n\n"
@@ -1130,8 +1130,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
                     text=f"⚡ <b>Stream Link Generated</b>\n\n👤 <b>User:</b> {username} (<code>{user_id}</code>)\n📁 <b>File:</b> <code>{clean_name}</code>",
                     link_preview_options=LinkPreviewOptions(is_disabled=True),
                     reply_markup=InlineKeyboardMarkup([[
-                        InlineKeyboardButton("🚀 Fast Download", url=dreamx_download, style=enums.ButtonStyle.SUCCESS),
-                        InlineKeyboardButton("🖥 Watch Online", url=dreamx_stream, style=enums.ButtonStyle.PRIMARY)
+                        InlineKeyboardButton("🚀 Fast Download 🚀", url=dreamx_download, style=enums.ButtonStyle.SUCCESS),
+                        InlineKeyboardButton("🖥️ Watch online 🖥️", url=dreamx_stream, style=enums.ButtonStyle.PRIMARY)
                     ]])
                 )
             except Exception:
@@ -1140,10 +1140,10 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 await query.message.edit_reply_markup(
                     reply_markup=InlineKeyboardMarkup([
                         [
-                            InlineKeyboardButton("🚀 Fast Download", url=dreamx_download, style=enums.ButtonStyle.SUCCESS),
-                            InlineKeyboardButton("🖥 Watch Online", url=dreamx_stream, style=enums.ButtonStyle.PRIMARY)
+                            InlineKeyboardButton("🚀 Fast Download 🚀", url=dreamx_download, style=enums.ButtonStyle.SUCCESS),
+                            InlineKeyboardButton("🖥️ Watch online 🖥️", url=dreamx_stream, style=enums.ButtonStyle.PRIMARY)
                         ],
-                        [InlineKeyboardButton('📢 Tamil Movies Download', url=UPDATE_CHNL_LNK)]
+                        [InlineKeyboardButton('📌 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ 📌', url=UPDATE_CHNL_LNK)]
                     ])
                 )
             except Exception as e:
@@ -1167,7 +1167,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
             photo=SUBSCRIPTION,
             caption=script.PRE_STREAM,
             reply_markup=InlineKeyboardMarkup([
-                [InlineKeyboardButton("💎 View Premium Plans", callback_data="premium_info", style=enums.ButtonStyle.PRIMARY)]
+                [InlineKeyboardButton("🚀 Buy Premium 🚀", callback_data="premium_info", style=enums.ButtonStyle.PRIMARY)]
             ])
         )
         await asyncio.sleep(DELETE_TIME)
@@ -1175,12 +1175,12 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "start":
         buttons = [
-            [InlineKeyboardButton('➕ Add Me to Your Group', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)],
-            [InlineKeyboardButton('📖 How to Use', callback_data='help'),
-             InlineKeyboardButton('ℹ️ About', callback_data='about')],
-            [InlineKeyboardButton('💎 Premium Plans', callback_data='premium_info', style=enums.ButtonStyle.PRIMARY),
-             InlineKeyboardButton('🔥 Trending', callback_data='topsearch')],
-            [InlineKeyboardButton('📢 Official Channel', url=UPDATE_CHNL_LNK),
+            [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)],
+            [InlineKeyboardButton('Hᴇʟᴘ 📢', callback_data='help'),
+             InlineKeyboardButton('Aʙᴏᴜᴛ 💌', callback_data='about')],
+            [InlineKeyboardButton('Mᴏꜱᴛ Sᴇᴀʀᴄʜ 🔎', callback_data='topsearch'),
+             InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info', style=enums.ButtonStyle.PRIMARY)],
+            [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK),
              InlineKeyboardButton('💳 Payment Page', url=PAYMENT_PAGE)],
         ]
         _webapp_url = get_telegram_webapp_url()
@@ -1190,13 +1190,13 @@ async def cb_handler(client: Client, query: CallbackQuery):
         current_time = datetime.now(TZ)
         curr_time = current_time.hour
         if curr_time < 12:
-            gtxt = "Good Morning 🌅"
+            gtxt = "ɢᴏᴏᴅ ᴍᴏʀɴɪɴɢ 🌞"
         elif curr_time < 17:
-            gtxt = "Good Afternoon ☀️"
+            gtxt = "ɢᴏᴏᴅ ᴀғᴛᴇʀɴᴏᴏɴ 🌓"
         elif curr_time < 21:
-            gtxt = "Good Evening 🌆"
+            gtxt = "ɢᴏᴏᴅ ᴇᴠᴇɴɪɴɢ 🌘"
         else:
-            gtxt = "Good Night 🌙"
+            gtxt = "ɢᴏᴏᴅ ɴɪɢʜᴛ 🌑"
         try:
             PIC = random.choice(PICS)
             await client.edit_message_media(
@@ -1215,8 +1215,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "donation":
         buttons = [
-            [InlineKeyboardButton('📤 Send Donation Screenshot', url=OWNER_LNK, style=enums.ButtonStyle.SUCCESS)],
-            [InlineKeyboardButton('« Back to About', callback_data='about')]
+            [InlineKeyboardButton('🌲 Sᴇɴᴅ Dᴏɴᴀᴛᴇ Sᴄʀᴇᴇɴsʜᴏᴛ Hᴇʀᴇ', url=OWNER_LNK, style=enums.ButtonStyle.SUCCESS)],
+            [InlineKeyboardButton('⇍ ʙᴀᴄᴋ ⇏', callback_data='about')]
         ]
         reply_markup = InlineKeyboardMarkup(buttons)
         try:
@@ -1237,8 +1237,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data == "help":
         buttons = [
             [InlineKeyboardButton('🎬 Search in Channel', url=UPDATE_CHNL_LNK),
-             InlineKeyboardButton('💎 Premium', callback_data='premium_info')],
-            [InlineKeyboardButton('🏠 Back to Home', callback_data='start')]
+             InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ ᴀᴅs', callback_data='premium_info')],
+            [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ᴛᴏ ʜᴏᴍᴇ ⇋', callback_data='start')]
         ]
         reply_markup = InlineKeyboardMarkup(buttons)
         await query.message.edit_text(
@@ -1250,10 +1250,10 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "about":
         buttons = [
-            [InlineKeyboardButton('⚖️ Disclaimer', callback_data='disclaimer'),
-             InlineKeyboardButton('💖 Support Us', callback_data='donation')],
-            [InlineKeyboardButton('📢 Tamil Movies Download', url=UPDATE_CHNL_LNK)],
-            [InlineKeyboardButton('🏠 Back to Home', callback_data='start')]
+            [InlineKeyboardButton('‼️ ᴅɪꜱᴄʟᴀɪᴍᴇʀ ‼️', callback_data='disclaimer'),
+             InlineKeyboardButton('ᴅᴏɴᴀᴛɪᴏɴ 💰', callback_data='donation')],
+            [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)],
+            [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ᴛᴏ ʜᴏᴍᴇ ⇋', callback_data='start')]
         ]
         reply_markup = InlineKeyboardMarkup(buttons)
         await query.message.edit_text(
@@ -1269,7 +1269,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
             has_free_trial = await db.check_trial_status(user_id)
             if has_free_trial:
                 await query.answer(
-                    "🚸 You have already claimed your free trial once! Check /plan for affordable plans.",
+                    "🚸 ʏᴏᴜ'ᴠᴇ ᴀʟʀᴇᴀᴅʏ ᴄʟᴀɪᴍᴇᴅ ʏᴏᴜʀ ꜰʀᴇᴇ ᴛʀɪᴀʟ ᴏɴᴄᴇ !\n\n📌 ᴄʜᴇᴄᴋᴏᴜᴛ ᴏᴜʀ ᴘʟᴀɴꜱ ʙʏ : /plan",
                     show_alert=True
                 )
                 return
@@ -1279,14 +1279,13 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 chat_id=query.message.chat.id,
                 photo=SUBSCRIPTION,
                 caption=(
-                    "🎉 <b>Free Trial Activated!</b>\n\n"
-                    "<blockquote>⏳ You can now enjoy <b>Premium Access</b> for the next <b>5 minutes</b>.\n"
-                    "Experience ad-free instant files &amp; streaming!</blockquote>\n\n"
-                    "💎 Want full Premium? Check /plan 🍿"
+                    "<b>🥳 ᴄᴏɴɢʀᴀᴛᴜʟᴀᴛɪᴏɴꜱ\n\n"
+                    "🎉 ʏᴏᴜ ᴄᴀɴ ᴜsᴇ ꜰʀᴇᴇ ᴛʀᴀɪʟ ꜰᴏʀ <u>5 ᴍɪɴᴜᴛᴇs</u> ꜰʀᴏᴍ ɴᴏᴡ !\n\n"
+                    "ɴᴇᴇᴅ ᴘʀᴇᴍɪᴜᴍ 👉🏻 /plan</b>"
                 ),
                 parse_mode=enums.ParseMode.HTML,
                 reply_markup=InlineKeyboardMarkup([[
-                    InlineKeyboardButton("💎 View Premium Plans", callback_data="premium_info", style=enums.ButtonStyle.PRIMARY)
+                    InlineKeyboardButton("🚀 Buy Premium 🚀", callback_data="premium_info", style=enums.ButtonStyle.PRIMARY)
                 ]])
             )
             await asyncio.sleep(DELETE_TIME)
@@ -1300,8 +1299,9 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "source":
         buttons = [
-            [InlineKeyboardButton('📢 Tamil Movies Download', url=UPDATE_CHNL_LNK)],
-            [InlineKeyboardButton('« Back to About', callback_data='about')]
+            [InlineKeyboardButton('ᴅʀᴇᴀᴍxʙᴏᴛᴢ 📜', url='https://github.com/DreamXBotz/Auto_Filter_Bot.git')],
+            [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)],
+            [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data='about')]
         ]
         reply_markup = InlineKeyboardMarkup(buttons)
         await query.message.edit_text(
@@ -1315,7 +1315,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
         await query.answer(f'You Have: {referdb.get_refer_points(query.from_user.id)} Refferal points.', show_alert=True)
 
     elif query.data == "disclaimer":
-        btn = [[InlineKeyboardButton("« Back to About", callback_data="about")]]
+        btn = [[InlineKeyboardButton("⇋ ʙᴀᴄᴋ ⇋", callback_data="about")]]
         reply_markup = InlineKeyboardMarkup(btn)
         await query.message.edit_text(
             text=script.DISCLAIMER_TXT,
@@ -1327,16 +1327,16 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data == "premium_info":
         try:
             btn = [
-                [InlineKeyboardButton('💎 Buy Premium', callback_data='buy_info', style=enums.ButtonStyle.PRIMARY)],
+                [InlineKeyboardButton('• ʙᴜʏ ᴘʀᴇᴍɪᴜᴍ •', callback_data='buy_info', style=enums.ButtonStyle.PRIMARY)],
             ]
             _pay_webapp_url = get_telegram_webapp_url("activate-plan")
             if _pay_webapp_url:
                 btn.append([InlineKeyboardButton('🌐 Activate Plan (WebApp)', web_app=WebAppInfo(url=_pay_webapp_url), style=enums.ButtonStyle.SUCCESS)])
             btn.extend([
-                [InlineKeyboardButton('🎁 Refer & Earn', callback_data='reffff'),
-                 InlineKeyboardButton('🆓 Free Trial', callback_data='give_trial')],
+                [InlineKeyboardButton('• ʀᴇꜰᴇʀ ꜰʀɪᴇɴᴅꜱ', callback_data='reffff'),
+                 InlineKeyboardButton('ꜰʀᴇᴇ ᴛʀɪᴀʟ •', callback_data='give_trial')],
                 [InlineKeyboardButton('🌐 Payment Page', url=PAYMENT_PAGE)],
-                [InlineKeyboardButton('🏠 Back to Home', callback_data='start')]
+                [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ᴛᴏ ʜᴏᴍᴇ ⇋', callback_data='start')]
             ])
             reply_markup = InlineKeyboardMarkup(btn)
             await client.edit_message_media(
@@ -1354,7 +1354,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 [InlineKeyboardButton('💳 UPI / QR Pay', callback_data='upi_info', style=enums.ButtonStyle.SUCCESS),
                  InlineKeyboardButton('⭐ Telegram Stars', callback_data='star_info', style=enums.ButtonStyle.PRIMARY)],
                 [InlineKeyboardButton('🌐 Payment Page', url=PAYMENT_PAGE)],
-                [InlineKeyboardButton('« Back', callback_data='premium_info')]
+                [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ᴛᴏ ᴘʀᴇᴍɪᴜᴍ ⇋', callback_data='premium_info')]
             ]
             reply_markup = InlineKeyboardMarkup(btn)
             await client.edit_message_media(
@@ -1370,14 +1370,14 @@ async def cb_handler(client: Client, query: CallbackQuery):
         try:
             btn = [
                 [InlineKeyboardButton('📋 Copy UPI ID', copy_text=CopyTextButton(text=OWNER_UPI_ID), style=enums.ButtonStyle.PRIMARY)],
-                [InlineKeyboardButton('📤 Send Payment Screenshot', url=OWNER_LNK, style=enums.ButtonStyle.SUCCESS)],
+                [InlineKeyboardButton('• ꜱᴇɴᴅ  ᴘᴀʏᴍᴇɴᴛ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ •', url=OWNER_LNK, style=enums.ButtonStyle.SUCCESS)],
             ]
             _pay_webapp_url = get_telegram_webapp_url("activate-plan")
             if _pay_webapp_url:
                 btn.insert(0, [InlineKeyboardButton('💳 Pay & Upload Slip (WebApp)', web_app=WebAppInfo(url=_pay_webapp_url), style=enums.ButtonStyle.SUCCESS)])
             btn.extend([
                 [InlineKeyboardButton('🌐 Payment Page', url=PAYMENT_PAGE)],
-                [InlineKeyboardButton('« Back', callback_data='buy_info')]
+                [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data='buy_info')]
             ])
             reply_markup = InlineKeyboardMarkup(btn)
             await client.edit_message_media(
@@ -1392,11 +1392,11 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data == "star_info":
         try:
             btn = [
-                InlineKeyboardButton(f"⭐ {stars} Stars ({days})", callback_data=f"buy_{stars}")
+                InlineKeyboardButton(f"{stars}⭐", callback_data=f"buy_{stars}")
                 for stars, days in STAR_PREMIUM_PLANS.items()
             ]
             buttons = [btn[i:i + 2] for i in range(0, len(btn), 2)]
-            buttons.append([InlineKeyboardButton("« Back", callback_data="buy_info")])
+            buttons.append([InlineKeyboardButton("⋞ ʙᴀᴄᴋ", callback_data="buy_info")])
             reply_markup = InlineKeyboardMarkup(buttons)
             await client.edit_message_media(
                 chat_id=query.message.chat.id,
@@ -1520,7 +1520,7 @@ async def auto_filter(client, msg, spoll=False):
         if settings.get('button'):
             btn = [
                 [
-                    InlineKeyboardButton(text=f"🔗 {get_size(file.file_size)} ≽ " + clean_filename(
+                    InlineKeyboardButton(text=f"{get_size(file.file_size)}┃ " + clean_filename(
                         file.file_name), callback_data=f'file#{file.file_id}'),
                 ]
                 for file in files
@@ -1528,19 +1528,19 @@ async def auto_filter(client, msg, spoll=False):
             btn.insert(0,
                        [
                            InlineKeyboardButton(
-                               'Quality', callback_data=f"qualities#{req}#{key}"),
+                               'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                            InlineKeyboardButton(
-                               "Language", callback_data=f"languages#{req}#{key}"),
+                               "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                            InlineKeyboardButton(
-                               "Season",  callback_data=f"seasons#{req}#{key}")
+                               "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                        ]
                        )
             btn.insert(0,
                        [
                            InlineKeyboardButton(
-                               "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                               "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                            InlineKeyboardButton(
-                               "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                               "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
 
                        ])
         else:
@@ -1548,49 +1548,49 @@ async def auto_filter(client, msg, spoll=False):
             btn.insert(0,
                        [
                            InlineKeyboardButton(
-                               'Quality', callback_data=f"qualities#{req}#{key}"),
+                               'Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req}#{key}"),
                            InlineKeyboardButton(
-                               "Language", callback_data=f"languages#{req}#{key}"),
+                               "Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req}#{key}"),
                            InlineKeyboardButton(
-                               "Season",  callback_data=f"seasons#{req}#{key}")
+                               "Sᴇᴀꜱᴏɴ",  callback_data=f"seasons#{req}#{key}")
                        ]
                        )
             btn.insert(0,
                        [
                            InlineKeyboardButton(
-                               "💎 Premium", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
+                               "ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium", style=enums.ButtonStyle.PRIMARY),
                            InlineKeyboardButton(
-                               "📥 Send All", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
+                               "Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}", style=enums.ButtonStyle.SUCCESS)
                        ])
 
         if offset != "":
             req = message.from_user.id if message.from_user else 0
             if ULTRA_FAST_MODE:
                 btn.append(
-                    [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                        text="1", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                    [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                        text="1", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
                 )
             else:
                 try:
                     if settings['max_btn']:
                         btn.append(
-                            [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                                text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                            [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                                text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
                         )
                     else:
                         btn.append(
-                            [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                                text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                            [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                                text=f"1/{math.ceil(int(total_results)/int(MAX_B_TN))}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
                         )
                 except KeyError:
                     await save_group_settings(message.chat.id, 'max_btn', True)
                     btn.append(
-                        [InlineKeyboardButton("Page", callback_data="pages"), InlineKeyboardButton(
-                            text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="Next »", callback_data=f"next_{req}_{key}_{offset}")]
+                        [InlineKeyboardButton("ᴘᴀɢᴇ", callback_data="pages"), InlineKeyboardButton(
+                            text=f"1/{math.ceil(int(total_results)/10)}", callback_data="pages"), InlineKeyboardButton(text="ɴᴇxᴛ ⋟", callback_data=f"next_{req}_{key}_{offset}")]
                     )
         else:
             btn.append([InlineKeyboardButton(
-                text="No More Pages", callback_data="pages")])
+                text="↭ ɴᴏ ᴍᴏʀᴇ ᴘᴀɢᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ↭", callback_data="pages")])
 
         if settings.get('imdb'):
             imdb_q = clean_search_text(search) or search
@@ -1738,7 +1738,7 @@ async def advantage_spell_chok(client, message):
     if not movies:
         google = quote_plus(search)
         button = [[InlineKeyboardButton(
-            "🔍 Check Spelling on Google", url=f"https://www.google.com/search?q={google}")]]
+            "🔍 Check Spelling on Google 🔍", url=f"https://www.google.com/search?q={google}")]]
         k = await message.reply_text(text=script.I_CUDNT.format(html.escape(str(search))), reply_markup=InlineKeyboardMarkup(button))
         await asyncio.sleep(60)
         try:

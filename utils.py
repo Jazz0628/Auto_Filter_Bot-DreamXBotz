@@ -787,16 +787,17 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
                         cap = ""
 
         if not cap:
-            total_line = "" if ULTRA_FAST_MODE else f"📂 <b>Total Files:</b> <code>{total_results}</code>\n"
+            total_line = "" if ULTRA_FAST_MODE else f"🧱 ᴛᴏᴛᴀʟ ꜰɪʟᴇꜱ : <code>{total_results}</code>\n"
             cap = (
-                f"🎬 <b>Results for:</b> <code>{search_display}</code>\n\n"
-                f"<blockquote>{total_line}"
-                f"⏱ <b>Found in:</b> <code>{html.escape(str(remaining_seconds))}s</code>\n"
-                f"🙋 <b>Requested By:</b> {requester}</blockquote>\n"
-                f"⚡ <b>Powered By:</b> <a href=\"https://t.me/tamilmoviesdownloadtorrent\">Tamil Movies Download</a>"
+                f"<b>🏷 ᴛɪᴛʟᴇ : <code>{search_display}</code>\n"
+                f"{total_line}"
+                f"⏰ ʀᴇsᴜʟᴛ ɪɴ : <code>{html.escape(str(remaining_seconds))} Sᴇᴄᴏɴᴅs</code>\n\n"
+                f"📝 ʀᴇǫᴜᴇsᴛᴇᴅ ʙʏ : {requester}\n"
+                f"⚜️ ᴘᴏᴡᴇʀᴇᴅ ʙʏ : ⚡ <a href=\"https://t.me/tamilmoviesdownloadtorrent\">ᴛᴀᴍɪʟ ᴍᴏᴠɪᴇꜱ ᴅᴏᴡɴʟᴏᴀᴅ</a>\n\n"
+                f"<u>Your Requested Files Are Here</u></b>"
             )
 
-        cap += "\n\n<blockquote>📁 <b>Select your file below:</b></blockquote>\n"
+        cap += "\n\n<blockquote>📁 ꜱᴇʟᴇᴄᴛ ʏᴏᴜʀ ꜰɪʟᴇ ʙᴇʟᴏᴡ:</blockquote>\n"
         for idx, file in enumerate(files, start=start_idx):
             fname = html.escape(clean_filename(getattr(file, "file_name", "") or ""))
             fid = getattr(file, "file_id", "")
@@ -809,6 +810,6 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
         return cap
     except Exception as e:
         logger.error(f"Error in get_cap: {e}")
-        return f"<b>🎬 Results for:</b> <code>{search_display}</code>"
+        return f"<b>🏷 ᴛɪᴛʟᴇ : <code>{search_display}</code></b>"
 
 

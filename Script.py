@@ -1,528 +1,538 @@
 class script(object):
-    START_TXT = """👋 <b>Hey {0}, {1}</b>
+    START_TXT = """‎<b>ʜᴇʏ {0}, {1}
 
-<blockquote>🎬 <b>Welcome to <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a></b> — your instant Movie &amp; Web Series Auto-Filter, Stream &amp; Download bot!
+ɪ ᴀᴍ ᴀ ᴘᴏᴡᴇʀꜰᴜʟ ᴀᴜᴛᴏꜰɪʟᴛᴇʀ ʙᴏᴛ. ʏᴏᴜ ᴄᴀɴ ᴜsᴇ ᴍᴇ ɪɴ ʏᴏᴜʀ ɢʀᴏᴜᴘ ɪ ᴡɪʟʟ ɢɪᴠᴇ ᴍᴏᴠɪᴇs ᴏʀ sᴇʀɪᴇs ɪɴ ʏᴏᴜʀ ɢʀᴏᴜᴘ ᴀɴᴅ ᴘᴍ !! 😍
+<blockquote>🌿 ᴍᴀɪɴᴛᴀɪɴᴇᴅ ʙʏ : <a href="https://t.me/tamilmoviesdownloadtorrent">ᴛᴀᴍɪʟ ᴍᴏᴠɪᴇs ᴅᴏᴡɴʟᴏᴀᴅ 🎬🔥</a></blockquote>
+🤖 Bᴏᴛ : <a href="https://t.me/{2}">{3}</a></b>"""
 
-🔍 Search any title directly here or add me to your group for instant results with <b>Language, Quality &amp; Season</b> filters.</blockquote>
+    GSTART_TXT = """<b>👋 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴛʜᴇ ɢʀᴏᴜᴘ!</b>
 
-💎 <b>Go Premium</b> for zero ads, no verification &amp; high-speed direct links.
-🤖 <b>Bot</b> : <a href="https://t.me/{2}">{3}</a>"""
+<b>ʜᴇʏ {0},</b>
 
-    GSTART_TXT = """👋 <b>Hello {0}, welcome!</b>
+<b>🤖 ɪ ᴀᴍ <a href=https://t.me/{1}>{2}</a>, ᴛʜᴇ ᴍᴏꜱᴛ ᴘᴏᴡᴇʀꜰᴜʟ ᴀᴜᴛᴏ ꜰɪʟᴛᴇʀ ʙᴏᴛ ᴡɪᴛʜ ᴘʀᴇᴍɪᴜᴍ ꜰᴇᴀᴛᴜʀᴇꜱ.</b>"""
 
-<blockquote>🤖 I am <a href="https://t.me/{1}">{2}</a> — official bot of <b><a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a></b>.
+    HELP_TXT = """<b>
+    
+✨ ʜᴏᴡ ᴛᴏ ʀᴇǫᴜᴇꜱᴛ ᴅʀᴀᴍᴀꜱ & ᴍᴏᴠɪᴇꜱ ✨  
 
-🔍 Just type a <b>Movie</b> or <b>Web Series</b> name in this group and I'll bring the files instantly with Audio &amp; Quality filters!</blockquote>
+1️⃣ ꜱᴇᴀʀᴄʜ ᴛʜᴇ ᴄᴏʀʀᴇᴄᴛ ɴᴀᴍᴇ ᴏɴ ɢᴏᴏɢʟᴇ.  
+2️⃣ ꜱᴇɴᴅ ᴛʜᴇ ɴᴀᴍᴇ ɪɴ ᴛʜᴇ ɢʀᴏᴜᴘ.  
+3️⃣ ᴜꜱᴇ ᴛʜɪꜱ ꜰᴏʀᴍᴀᴛ:  
 
-💡 <b>Try:</b> <code>Dude Tamil</code> or <code>Series Name S01</code>"""
+📌 ꜰᴏʀ ꜱᴇʀɪᴇꜱ:  
+➤ ᴅʀᴀᴍᴀ ɴᴀᴍᴇ + S01 (ꜰᴏʀ ꜱᴇᴀꜱᴏɴ 1, ᴄʜᴀɴɢᴇ ꜰᴏʀ ᴏᴛʜᴇʀꜱ)  
 
-    HELP_TXT = """📖 <b>How to Use — Tamil Movies Download</b>
+📌 ꜰᴏʀ ʜɪɴᴅɪ ᴅʀᴀᴍᴀꜱ:  
+➤ ᴅʀᴀᴍᴀ ɴᴀᴍᴇ + ʜɪɴᴅɪ  
 
-<blockquote>✨ <b>Welcome to Tamil Movies Download!</b>
-Your all-in-one Movie, Web Series, Streaming &amp; Fast Download assistant.</blockquote>
+📌 ꜰᴏʀ ᴍᴏᴠɪᴇꜱ:  
+➤ ᴍᴏᴠɪᴇ ɴᴀᴍᴇ + ʏᴇᴀʀ (ᴇx: ᴊᴏᴋᴇʀ 2019)  
 
-🎬 <b>How to Search</b>
-• Send the exact movie/series name in the group or bot PM.
-• For best results, check the correct title &amp; year on Google first.
+🚀 ꜰᴏʟʟᴏᴡ ᴛʜᴇꜱᴇ ꜱᴛᴇᴘꜱ!
 
-📝 <b>Search Formats That Work Best</b>
-• 🎥 <b>Movies</b> : <code>Jawan 2023</code> or <code>Dude Tamil</code>
-• 🎧 <b>By Audio</b> : <code>Movie Name Tamil</code>, <code>Title Hindi</code>, <code>Title Telugu</code>
-• 📺 <b>Web Series</b> : <code>Series Name S01</code> or <code>Series Name S01E04</code>
+📌 ꜰᴏʀ ᴛᴀᴍɪʟ ꜱᴇʀɪᴇꜱ / ᴅʀᴀᴍᴀꜱ:  
+➤ ᴅʀᴀᴍᴀ ɴᴀᴍᴇ + ᴛᴀᴍɪʟ  
 
-🎯 <b>Smart Filter Buttons</b>
-After searching, tap the filter buttons on top of results:
-• 🗣 <b>Language</b> — Tamil, Telugu, Hindi, English, Malayalam, Kannada &amp; more
-• 🎞 <b>Quality</b> — 480p, 720p, 1080p, 4K
-• 📀 <b>Season</b> — Pick a specific season for series
+⚡ ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ &amp; ꜱᴜʙᴛɪᴛʟᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ᴏɴ ꜱᴇʟᴇᴄᴛᴇᴅ ꜰɪʟᴇꜱ.
+💎 ᴄʜᴇᴄᴋ ᴘʀᴇᴍɪᴜᴍ ᴘʟᴀɴꜱ : /plan  •  ᴍʏ ᴘʟᴀɴ : /myplan
+🌐 <a href="https://tamilmoviesdownload.github.io/payment-page">ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>
+</b>"""
 
-⚡ <b>Stream &amp; Download</b>
-Open any file to get <b>Watch Online</b> and <b>Fast Download</b> buttons (where enabled). Files auto-delete after a few minutes — forward them to <b>Saved Messages</b>!
+    ABOUT_TXT = """<b>╭────[ ᴍʏ ᴅᴇᴛᴀɪʟs ]────⍟
+├⍟ Mʏ Nᴀᴍᴇ : <a href=https://t.me/{0}>{1}</a>
+├⍟ Dᴇᴠᴇʟᴏᴘᴇʀ : <a href={2}>ᴏᴡɴᴇʀ</a> 
+├⍟ Lɪʙʀᴀʀʏ : <a href='https://docs.pyrogram.org/'>ᴘʏʀᴏɢʀᴀᴍ</a>
+├⍟ Lᴀɴɢᴜᴀɢᴇ : <a href='https://www.python.org/download/releases/3.0/'>ᴘʏᴛʜᴏɴ 𝟹</a> 
+├⍟ Dᴀᴛᴀʙᴀsᴇ : <a href='https://www.mongodb.com/'>ᴍᴏɴɢᴏ ᴅʙ</a> 
+├⍟ Bᴏᴛ Sᴇʀᴠᴇʀ : <a href='https://heroku.com/'>ʜᴇʀᴏᴋᴜ</a> 
+├⍟ Bᴜɪʟᴅ Sᴛᴀᴛᴜs : ᴠ1.4 [ ꜱᴛᴀʙʟᴇ ]
+╰───────────────⍟</b>"""
 
-💎 <b>User Commands</b>
-• /start — Start the bot / open home menu
-• /plan — View Premium plans &amp; benefits
-• /myplan — Check your active Premium status
-• /settings — Group filter settings (admins)
+    RESTART_TXT = """
+<b>{0} Bᴏᴛ Rᴇsᴛᴀʀᴛᴇᴅ !
 
-🔗 <b>Links</b>
-🎬 <a href="https://t.me/tamilmoviesdownloadtorrent">Official Channel</a> • 💳 <a href="https://tamilmoviesdownload.github.io/payment-page">Payment Page</a>"""
+📅 Dᴀᴛᴇ : <code>{1}</code>
+⏰ Tɪᴍᴇ : <code>{2}</code>
+🌐 Tɪᴍᴇᴢᴏɴᴇ : <code>{3}</code>
+🛠️ Bᴜɪʟᴅ Sᴛᴀᴛᴜs: <code> v2.0 [ ꜱᴛᴀʙʟᴇ ]</code>
+</b>"""
 
-    ABOUT_TXT = """🤖 <b>About {1}</b>
+    MULTI_STATUS_TXT = """<b>🗃ᴜsᴇʀs ᴅᴀᴛᴀʙᴀsᴇ 🗃
 
-<blockquote>🎬 <b>Brand</b> : <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>
-🤖 <b>Bot</b> : <a href="https://t.me/{0}">{1}</a>
-👨‍💻 <b>Owner / Support</b> : <a href="{2}">Tamil Movies Download</a>
-⚡ <b>Framework</b> : <a href="https://kurigram.icu/">Kurigram Async</a>
-🐍 <b>Language</b> : <a href="https://www.python.org/">Python 3</a>
-🗄️ <b>Database</b> : <a href="https://www.mongodb.com/">MongoDB</a>
-🌐 <b>Server</b> : <a href="https://render.com/">Render Cloud</a>
-🏷️ <b>Version</b> : <code>v2.0 • Premium</code></blockquote>
+» ᴛᴏᴛᴀʟ ᴜsᴇʀs - {0}
+» ᴛᴏᴛᴀʟ ɢʀᴏᴜᴘs - {1}
+» ᴘʀᴇᴍɪᴜᴍ ᴜsᴇʀs - {2}
 
-⚡ <b>Powered By:</b> <a href="https://t.me/tamilmoviesdownloadtorrent"><b>Tamil Movies Download</b></a>"""
+📤 ᴅᴀᴛᴀʙᴀsᴇ 𝟷 📤
 
-    RESTART_TXT = """✅ <b>Bot Restarted &amp; Online!</b>
+» ᴛᴏᴛᴀʟ ꜰɪʟᴇs - {3}
+» ᴅʙ sᴛᴏʀᴀɢᴇ - {4}
+» ᴄʟᴜsᴛᴇʀ sᴛᴏʀᴀɢᴇ - {5} / 60.00 GB
+» ꜰʀᴇᴇ sᴛᴏʀᴀɢᴇ - {6}
 
-<blockquote>🤖 <b>Bot</b> : {0}
-📅 <b>Date</b> : <code>{1}</code>
-⏰ <b>Time</b> : <code>{2}</code>
-🌐 <b>Timezone</b> : <code>{3}</code>
-🛠️ <b>Build Status</b> : <code>v2.0 [ Stable ]</code></blockquote>
+📥 ᴅᴀᴛᴀʙᴀsᴇ 𝟸 📥
 
-⚡ <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+» ᴛᴏᴛᴀʟ ꜰɪʟᴇs - {7}
+» ᴅʙ sᴛᴏʀᴀɢᴇ - {8}
+» ᴄʟᴜsᴛᴇʀ sᴛᴏʀᴀɢᴇ - {9} / 60.00 GB
+» ꜰʀᴇᴇ sᴛᴏʀᴀɢᴇ - {10}
 
-    MULTI_STATUS_TXT = """📊 <b>System Statistics — Tamil Movies Download</b>
+🤖 ʙᴏᴛ ᴅᴇᴛᴀɪʟs 🤖
 
-<blockquote>👥 <b>Community</b>
-• Total Users : <code>{0}</code>
-• Total Groups : <code>{1}</code>
-• Premium Users : <code>{2}</code></blockquote>
+» ᴜᴘᴛɪᴍᴇ - {11}
+» ʀᴀᴍ - {12}%
+» ᴄᴘᴜ - {13}%
 
-<blockquote>🗄 <b>Database 1</b>
-• Total Files : <code>{3}</code>
-• DB Storage Used : <code>{4}</code>
-• Cluster Used : <code>{5}</code> / 512.00 MB
-• Free Storage : <code>{6}</code></blockquote>
+» ᴛᴏᴛᴀʟ ꜰɪʟᴇs - {14}</b>"""
 
-<blockquote>🗄 <b>Database 2</b>
-• Total Files : <code>{7}</code>
-• DB Storage Used : <code>{8}</code>
-• Cluster Used : <code>{9}</code> / 512.00 MB
-• Free Storage : <code>{10}</code></blockquote>
+    STATUS_TXT = """<b>🗃ᴜsᴇʀs ᴅᴀᴛᴀʙᴀsᴇ 🗃
 
-<blockquote>⚙️ <b>Bot Health</b>
-• Uptime : <code>{11}</code>
-• RAM Usage : <code>{12}%</code>
-• CPU Usage : <code>{13}%</code></blockquote>
+» ᴛᴏᴛᴀʟ ᴜsᴇʀs - {0}
+» ᴛᴏᴛᴀʟ ɢʀᴏᴜᴘs - {1}
+» ᴘʀᴇᴍɪᴜᴍ ᴜsᴇʀs - {2}
 
-📦 <b>Combined Total Files</b> : <code>{14}</code>"""
+📤 ꜰɪʟᴇs ᴅᴀᴛᴀʙᴀsᴇ 📤
 
-    STATUS_TXT = """📊 <b>System Statistics — Tamil Movies Download</b>
+» ᴛᴏᴛᴀʟ ꜰɪʟᴇs - {3}
+» ᴅʙ sᴛᴏʀᴀɢᴇ - {4}
+» ᴄʟᴜsᴛᴇʀ sᴛᴏʀᴀɢᴇ - {5} / 60.00 GB
+» ꜰʀᴇᴇ sᴛᴏʀᴀɢᴇ - {6}
 
-<blockquote>👥 <b>Community</b>
-• Total Users : <code>{0}</code>
-• Total Groups : <code>{1}</code>
-• Premium Users : <code>{2}</code></blockquote>
+🤖 ʙᴏᴛ ᴅᴇᴛᴀɪʟs 🤖
 
-<blockquote>🗄 <b>Files Database</b>
-• Total Files : <code>{3}</code>
-• DB Storage Used : <code>{4}</code>
-• Cluster Used : <code>{5}</code> / 512.00 MB
-• Free Storage : <code>{6}</code></blockquote>
+» ᴜᴘᴛɪᴍᴇ - {7}
+» ʀᴀᴍ - {8}%
+» ᴄᴘᴜ - {9}%</b>"""
 
-<blockquote>⚙️ <b>Bot Health</b>
-• Uptime : <code>{7}</code>
-• RAM Usage : <code>{8}%</code>
-• CPU Usage : <code>{9}%</code></blockquote>"""
+    LOG_TEXT_G = """#NewGroup
+    
+Gʀᴏᴜᴘ = {0}
+Iᴅ = <code>{1}</code>
+Tᴏᴛᴀʟ Mᴇᴍʙᴇʀs = <code>{2}</code>
+Aᴅᴅᴇᴅ Bʏ - {3}
+"""
 
-    LOG_TEXT_G = """🆕 <b>#NewGroup Connected</b>
+    LOG_TEXT_P = """#NewUser
+    
+Iᴅ - <code>{0}</code>
+Nᴀᴍᴇ - {1}
+"""
 
-<blockquote>🏷 <b>Group</b> : {0}
-🆔 <b>ID</b> : <code>{1}</code>
-👥 <b>Total Members</b> : <code>{2}</code>
-➕ <b>Added By</b> : {3}</blockquote>"""
+    NT_ADMIN_ALRT_TXT = """‼️ ʏᴏᴜ ᴀʀᴇ ɴᴏᴛ ᴀᴅᴍɪɴ ɪɴ ᴛʜɪꜱ ɢʀᴏᴜᴘ ‼️"""
 
-    LOG_TEXT_P = """👤 <b>#NewUser Started Bot</b>
+    NT_ALRT_TXT = """Not Yours!"""
 
-<blockquote>🆔 <b>ID</b> : <code>{0}</code>
-🙋 <b>Name</b> : {1}</blockquote>"""
+    ALRT_TXT = """ʜᴇʟʟᴏ {0},
+ᴛʜɪꜱ ɪꜱ ɴᴏᴛ ʏᴏᴜʀ ᴍᴏᴠɪᴇ ʀᴇǫᴜᴇꜱᴛ,
+ʀᴇǫᴜᴇꜱᴛ ʏᴏᴜʀ'ꜱ..."""
 
-    NT_ADMIN_ALRT_TXT = """⚠️ You must be an admin in this group to use this button!"""
+    OLD_ALRT_TXT = """ʜᴇʏ {0},
+ʏᴏᴜ ᴀʀᴇ ᴜꜱɪɴɢ ᴏɴᴇ ᴏꜰ ᴍʏ ᴏʟᴅ ᴍᴇꜱꜱᴀɢᴇꜱ, 
+ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴛʜᴇ ʀᴇǫᴜᴇꜱᴛ ᴀɢᴀɪɴ."""
 
-    NT_ALRT_TXT = """⚠️ Not for you! Please make your own request."""
+    PRE_STREAM = """🔒 ᴛʜɪs ꜰᴇᴀᴛᴜʀᴇ ɪs ᴏɴʟʏ ꜰᴏʀ 🏅 ᴘʀᴇᴍɪᴜᴍ ᴜsᴇʀs
 
-    ALRT_TXT = """👋 Hello {0},
+✨ ᴜɴʟᴏᴄᴋ ᴇxᴄʟᴜsɪᴠᴇ ᴄᴏɴᴛᴇɴᴛ ᴀɴᴅ ꜰᴇᴀᴛᴜʀᴇs  
+💳 ʙᴜʏ ᴘʀᴇᴍɪᴜᴍ ᴛᴏ ɢᴇᴛ sᴛᴀʀᴛᴇᴅ"""
 
-This search was requested by someone else. Please type your own movie name to get results! 🎬"""
+    PRE_STREAM_ALERT = """⚠️ ᴘʀᴇᴍɪᴜᴍ ᴄᴏɴᴛᴇɴᴛ ❗  
+🔓 ᴜɴʟᴏᴄᴋ ɪᴛ ʙʏ ᴜᴘɢʀᴀᴅɪɴɢ ᴛᴏ ᴘʀᴇᴍɪᴜᴍ"""
 
-    OLD_ALRT_TXT = """⏰ Hey {0},
+    CUDNT_FND = SPELLING_ERROR_TXT = """<b>👋 ʜᴇʏ {0}, ‼️ ꜱᴘᴇʟʟɪɴɢ ᴍɪꜱᴛᴀᴋᴇ ʙʀᴏ!</b>  
+<b>😊 ɴᴏ ᴡᴏʀʀɪᴇꜱ — ᴄʜᴏᴏꜱᴇ ᴛʜᴇ ᴄᴏʀʀᴇᴄᴛ ᴏɴᴇ ʙᴇʟᴏᴡ 👇</b>
 
-This search message has expired. Please send your movie request again. 🔄"""
+<blockquote>👇 Please select the correct spelling for the movie name from the options below.</blockquote>"""
 
-    PRE_STREAM = """🔒 <b>Premium Feature</b>
+    DEL_MSG = """⚠️ ᴛʜɪꜱ ᴍᴏᴠɪᴇ ꜰɪʟᴇ/ᴠɪᴅᴇᴏ ᴡɪʟʟ ʙᴇ ᴅᴇʟᴇᴛᴇᴅ ɪɴ <b><u><code>{0}</code></u></b>
 
-<blockquote>✨ Streaming / Watch Online for this file is reserved for <b>Premium Members</b>.
+<blockquote expandable><b><i>ᴘʟᴇᴀꜱᴇ ꜰᴏʀᴡᴀʀᴅ ᴛʜɪꜱ ꜰɪʟᴇ ᴛᴏ ꜱᴏᴍᴇᴡʜᴇʀᴇ ᴇʟꜱᴇ & ꜱᴛᴀʀᴛ ᴅᴏᴡɴʟᴏᴀᴅɪɴɢ ᴛʜᴇʀᴇ</i></b></blockquote>"""
 
-💎 Upgrade now to unlock instant streaming, ad-free downloads &amp; more!</blockquote>
+    I_CUDNT = """<b>sᴏʀʀʏ ɴᴏ ꜰɪʟᴇs ᴡᴇʀᴇ ꜰᴏᴜɴᴅ ꜰᴏʀ ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ {0} 😕
 
-👉 Check plans with /plan"""
+ᴄʜᴇᴄᴋ ʏᴏᴜʀ sᴘᴇʟʟɪɴɢ ɪɴ ɢᴏᴏɢʟᴇ ᴀɴᴅ ᴛʀʏ ᴀɢᴀɪɴ 😃
 
-    PRE_STREAM_ALERT = """⚠️ Premium content! Upgrade to Premium to unlock Watch Online."""
+📝 ᴍᴏᴠɪᴇ ʀᴇǫᴜᴇꜱᴛ ꜰᴏʀᴍᴀᴛ 👇
 
-    CUDNT_FND = SPELLING_ERROR_TXT = """🤔 <b>Hey {0}, did you mean one of these?</b>
+⚜️ ᴇxᴀᴍᴘʟᴇ : Jawan or Jawan 2023 
 
-<blockquote>✏️ We couldn't find an exact match, but we found similar titles below. Tap the correct one!</blockquote>"""
+📝 ꜱᴇʀɪᴇꜱ ʀᴇǫᴜᴇꜱᴛ ꜰᴏʀᴍᴀᴛ 👇
 
-    DEL_MSG = """⏳ <b>This file will be deleted in {0}.</b>
+⚜️ ᴇxᴀᴍᴘʟᴇ : Loki S01 or Loki S01E04 or Lucifer S03E24
 
-<blockquote>📥 Please forward it to <b>Saved Messages</b> or your personal chat and download it from there before it expires.</blockquote>"""
+🚯 ᴅᴏɴᴛ ᴜꜱᴇ ➠ ':(!,./)</b>"""
 
-    I_CUDNT = """❌ <b>No files found for:</b> <code>{0}</code>
+    MVE_NT_FND = NOT_FOUND_TXT = """<b>😌 ᴛʜɪꜱ ᴍᴏᴠɪᴇ ɪꜱ ɴᴏᴛ ᴀᴠᴀɪʟᴀʙʟᴇ ɪɴ ᴍʏ ᴅᴀᴛᴀʙᴀꜱᴇ.</b>
 
-<blockquote>🔎 <b>Try these quick tips:</b>
-• Check spelling &amp; exact title on Google
-• 🎥 Movies : <code>Jawan 2023</code> or <code>Leo Tamil</code>
-• 📺 Series : <code>Mirzapur S01</code> or <code>Loki S01E04</code>
-• Avoid special symbols like <code>: ( ) ! , . /</code></blockquote>"""
+<blockquote>😌 This movie was not found in my database.</blockquote>"""
 
-    MVE_NT_FND = NOT_FOUND_TXT = """😔 <b>This title is not available in our database yet.</b>
+    ALREADY_AVAILABLE_TXT = """👋 <b>ʜᴇʏ {0}, ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛᴇᴅ ꜰɪʟᴇꜱ ᴀʀᴇ ᴀᴠᴀɪʟᴀʙʟᴇ ✅</b>
 
-<blockquote>🔎 Double-check the spelling, or try searching with year / season.
+<blockquote>📂 <b>ꜰɪʟᴇꜱ ꜰᴏᴜɴᴅ :</b> <code>{1}</code>
+🔍 <b>ꜱᴇᴀʀᴄʜ :</b> <code>{2}</code></blockquote>
 
-📢 Stay tuned to <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a> — new movies are uploaded regularly!</blockquote>"""
+⚠️ <b>ᴛʜɪꜱ ɪꜱ ᴀ <u>ꜱᴜᴘᴘᴏʀᴛ ɢʀᴏᴜᴘ</u> ꜱᴏ ᴛʜᴀᴛ ʏᴏᴜ ᴄᴀɴ'ᴛ ɢᴇᴛ ꜰɪʟᴇs ꜰʀᴏᴍ ʜᴇʀᴇ...</b>
 
-    ALREADY_AVAILABLE_TXT = """👋 <b>Hey {0}, your requested files are available!</b>
+📝 <b>ꜱᴇᴀʀᴄʜ ʜᴇʀᴇ :</b> <a href="https://t.me/tamilmoviesdownloadtorrent">ᴛᴀᴍɪʟ ᴍᴏᴠɪᴇꜱ ᴅᴏᴡɴʟᴏᴀᴅ 👇</a>"""
 
-<blockquote>📂 <b>Files Found</b> : <code>{1}</code>
-🔍 <b>Search</b> : <code>{2}</code></blockquote>
+    MAINTENANCE_TXT = """🛠️ <b>ꜱᴄʜᴇᴅᴜʟᴇᴅ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ</b>
 
-⚠️ <b>This is a support group</b> — files cannot be delivered here directly.
+<blockquote>👋 ʜᴇʏ {0}, ᴡᴇ ᴀʀᴇ ᴄᴜʀʀᴇɴᴛʟʏ ᴜᴘɢʀᴀᴅɪɴɢ ᴏᴜʀ ꜱᴇʀᴠᴇʀꜱ ᴛᴏ ꜱᴇʀᴠᴇ ʏᴏᴜ ʙᴇᴛᴛᴇʀ.
 
-👉 <b>Search in our bot PM or movie group:</b> <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+⏳ ᴘʟᴇᴀꜱᴇ ᴛʀʏ ᴀɢᴀɪɴ ᴀꜰᴛᴇʀ ᴀ ꜱʜᴏʀᴛ ᴡʜɪʟᴇ. ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ʏᴏᴜʀ ᴘᴀᴛɪᴇɴᴄᴇ! 💛</blockquote>"""
 
-    MAINTENANCE_TXT = """🛠️ <b>Scheduled Maintenance</b>
+    PM_SEARCH_DISABLED_TXT = """🙋 <b>ʜᴇʏ {0},</b>
 
-<blockquote>Hey {0}, we are currently upgrading our servers to serve you better.
+<blockquote>🔒 ᴅɪʀᴇᴄᴛ ꜱᴇᴀʀᴄʜ ɪɴ ʙᴏᴛ ᴘᴍ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ᴅɪꜱᴀʙʟᴇᴅ.
 
-⏳ Please try again after a short while. Thank you for your patience! 💛</blockquote>"""
+🎬 ᴘʟᴇᴀꜱᴇ ᴊᴏɪɴ ᴏᴜʀ ᴍᴏᴠɪᴇ ɢʀᴏᴜᴘ / ᴄʜᴀɴɴᴇʟ ᴀɴᴅ ꜱᴇᴀʀᴄʜ ᴛʜᴇʀᴇ ᴛᴏ ɢᴇᴛ ɪɴꜱᴛᴀɴᴛ ꜰɪʟᴇꜱ 👇</blockquote>"""
 
-    PM_SEARCH_DISABLED_TXT = """🙋 <b>Hey {0},</b>
+    PM_LOG_TXT = """💬 <b>#𝐏𝐌_𝐌𝐒𝐆</b>
 
-<blockquote>🔒 Direct search in bot PM is currently disabled.
+<blockquote>👤 <b>ɴᴀᴍᴇ :</b> {0}
+🆔 <b>ɪᴅ :</b> <code>{1}</code>
+📝 <b>ᴍᴇꜱꜱᴀɢᴇ :</b> {2}</blockquote>"""
 
-🎬 Please join our movie group / channel and search there to get instant files 👇</blockquote>"""
+    LINK_EXPIRED_TXT = """⏰ <b>ᴛʜɪꜱ ʟɪɴᴋ ʜᴀꜱ ᴇxᴘɪʀᴇᴅ!</b> ᴘʟᴇᴀꜱᴇ ʀᴇǫᴜᴇꜱᴛ ᴛʜᴇ ꜰɪʟᴇ ᴀɢᴀɪɴ."""
 
-    PM_LOG_TXT = """💬 <b>#PM_Message</b>
+    REFER_TXT = """🎁 <b>ɪɴᴠɪᴛᴇ ꜰʀɪᴇɴᴅꜱ & ᴇᴀʀɴ ᴘʀᴇᴍɪᴜᴍ</b>
 
-<blockquote>👤 <b>Name</b> : {0}
-🆔 <b>ID</b> : <code>{1}</code>
-📝 <b>Message</b> : {2}</blockquote>"""
-
-    LINK_EXPIRED_TXT = """⏰ <b>This link has expired!</b> Please request the file again."""
-
-    REFER_TXT = """🎁 <b>Invite Friends &amp; Earn Premium</b>
-
-<blockquote>🔗 <b>Your Referral Link:</b>
+<blockquote>🔗 <b>ʏᴏᴜʀ ʀᴇꜰᴇʀ ʟɪɴᴋ :</b>
 <code>https://t.me/{0}?start=reff_{1}</code>
 
-🪙 Get <b>10 points</b> for every friend who joins.
-🏆 Reach <b>100 points</b> to earn <b>1 Month Premium</b> free!</blockquote>"""
+🪙 ɢᴇᴛ <b>10 ᴘᴏɪɴᴛꜱ</b> ꜰᴏʀ ᴇᴠᴇʀʏ ꜰʀɪᴇɴᴅ ᴡʜᴏ ᴊᴏɪɴꜱ.
+🏆 ʀᴇᴀᴄʜ <b>100 ᴘᴏɪɴᴛꜱ</b> ᴛᴏ ᴇᴀʀɴ <b>1 ᴍᴏɴᴛʜ ᴘʀᴇᴍɪᴜᴍ</b> ꜰʀᴇᴇ!</blockquote>"""
 
-    REFER_SELF_ALRT = """🤣 <b>You can't refer yourself!</b> Share your link with friends."""
+    REFER_SELF_ALRT = """🤣 <b>ʏᴏᴜ ᴄᴀɴ'ᴛ ʀᴇꜰᴇʀ ʏᴏᴜʀꜱᴇʟꜰ!</b> ꜱʜᴀʀᴇ ʏᴏᴜʀ ʟɪɴᴋ ᴡɪᴛʜ ꜰʀɪᴇɴᴅꜱ."""
 
-    REFER_ALREADY_ALRT = """⚠️ <b>You have already been invited!</b>"""
+    REFER_ALREADY_ALRT = """⚠️ <b>ʏᴏᴜ ʜᴀᴠᴇ ᴀʟʀᴇᴀᴅʏ ʙᴇᴇɴ ɪɴᴠɪᴛᴇᴅ!</b>"""
 
-    REFER_ALREADY_JOINED_ALRT = """ℹ️ <b>You have already started/joined before — referral not counted.</b>"""
+    REFER_ALREADY_JOINED_ALRT = """ℹ️ <b>ʏᴏᴜ ʜᴀᴠᴇ ᴀʟʀᴇᴀᴅʏ ꜱᴛᴀʀᴛᴇᴅ/ᴊᴏɪɴᴇᴅ ʙᴇꜰᴏʀᴇ — ʀᴇꜰᴇʀʀᴀʟ ɴᴏᴛ ᴄᴏᴜɴᴛᴇᴅ.</b>"""
 
-    REFER_CONGRATS_ALRT = """🎉 <b>Congratulations!</b> You earned <b>10 referral points</b> for inviting {0}!"""
+    REFER_CONGRATS_ALRT = """🎉 <b>ᴄᴏɴɢʀᴀᴛᴜʟᴀᴛɪᴏɴꜱ!</b> ʏᴏᴜ ᴇᴀʀɴᴇᴅ <b>10 ʀᴇꜰᴇʀʀᴀʟ ᴘᴏɪɴᴛꜱ</b> ꜰᴏʀ ɪɴᴠɪᴛɪɴɢ {0}!"""
 
-    REFER_INVITED_ALRT = """✅ <b>You were successfully invited by {0}!</b>"""
+    REFER_INVITED_ALRT = """✅ <b>ʏᴏᴜ ᴡᴇʀᴇ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ɪɴᴠɪᴛᴇᴅ ʙʏ {0}!</b>"""
 
-    FORCESUB_TXT = """🔐 <b>Hey {0}, join required channel(s) to continue</b>
+    FORCESUB_TXT = """🔐 <b>ʜᴇʏ {0}, ᴊᴏɪɴ ʀᴇǫᴜɪʀᴇᴅ ᴄʜᴀɴɴᴇʟ(ꜱ) ᴛᴏ ᴄᴏɴᴛɪɴᴜᴇ</b>
 
-<blockquote>📢 You must join our official channel(s) below to unlock this file.
+<blockquote>📢 ʏᴏᴜ ᴍᴜꜱᴛ ᴊᴏɪɴ ᴏᴜʀ ᴏꜰꜰɪᴄɪᴀʟ ᴄʜᴀɴɴᴇʟ(ꜱ) ʙᴇʟᴏᴡ ᴛᴏ ᴜɴʟᴏᴄᴋ ᴛʜɪꜱ ꜰɪʟᴇ.
 
-✅ After joining, tap <b>Try Again</b> (or click your link again).</blockquote>"""
+✅ ᴀꜰᴛᴇʀ ᴊᴏɪɴɪɴɢ, ᴛᴀᴘ <b>ᴛʀʏ ᴀɢᴀɪɴ</b> (ᴏʀ ᴄʟɪᴄᴋ ʏᴏᴜʀ ʟɪɴᴋ ᴀɢᴀɪɴ).</blockquote>"""
 
-    BOT_ADD_TXT = """❤️ <b>Thank you for adding me to {0}!</b>
+    BOT_ADD_TXT = """❤️ <b>ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴀᴅᴅɪɴɢ ᴍᴇ ᴛᴏ {0}!</b>
 
-<blockquote>🔍 Send any movie or series name in this group to get instant files.
+<blockquote>🔍 ꜱᴇɴᴅ ᴀɴʏ ᴍᴏᴠɪᴇ ᴏʀ ꜱᴇʀɪᴇꜱ ɴᴀᴍᴇ ɪɴ ᴛʜɪꜱ ɢʀᴏᴜᴘ ᴛᴏ ɢᴇᴛ ɪɴꜱᴛᴀɴᴛ ꜰɪʟᴇꜱ.
 
-💬 Questions or issues? Contact <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a></blockquote>"""
+💬 ǫᴜᴇꜱᴛɪᴏɴꜱ ᴏʀ ɪꜱꜱᴜᴇꜱ? ᴄᴏɴᴛᴀᴄᴛ <a href="https://t.me/tamilmoviesdownloadtorrent">ᴛᴀᴍɪʟ ᴍᴏᴠɪᴇꜱ ᴅᴏᴡɴʟᴏᴀᴅ</a></blockquote>"""
 
-    CHAT_RESTRICTED_TXT = """🚫 <b>Chat Restricted</b>
+    CHAT_RESTRICTED_TXT = """🚫 <b>ᴄʜᴀᴛ ʀᴇꜱᴛʀɪᴄᴛᴇᴅ</b>
 
-<blockquote>This group has been restricted by my admin. For more info, contact support.</blockquote>
+<blockquote>ᴛʜɪꜱ ɢʀᴏᴜᴘ ʜᴀꜱ ʙᴇᴇɴ ʀᴇꜱᴛʀɪᴄᴛᴇᴅ ʙʏ ᴍʏ ᴀᴅᴍɪɴ. ꜰᴏʀ ᴍᴏʀᴇ ɪɴꜰᴏ, ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ.</blockquote>
 
-👉 <a href="https://t.me/tamilmoviesdownloadtorrent">Contact Support</a>"""
+👉 <a href="https://t.me/tamilmoviesdownloadtorrent">ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ</a>"""
 
-    LEAVE_CHAT_TXT = """👋 <b>Goodbye friends!</b>
+    LEAVE_CHAT_TXT = """👋 <b>ɢᴏᴏᴅʙʏᴇ ꜰʀɪᴇɴᴅꜱ!</b>
 
-<blockquote>My admin asked me to leave this group. Contact support if you want me back.</blockquote>"""
+<blockquote>ᴍʏ ᴀᴅᴍɪɴ ᴀꜱᴋᴇᴅ ᴍᴇ ᴛᴏ ʟᴇᴀᴠᴇ ᴛʜɪꜱ ɢʀᴏᴜᴘ. ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ ɪꜰ ʏᴏᴜ ᴡᴀɴᴛ ᴍᴇ ʙᴀᴄᴋ.</blockquote>"""
 
-    SEARCHING_TXT = """🔎 <i>Searching for</i> <code>{0}</code> ..."""
+    SEARCHING_TXT = """🔎 <i>ꜱᴇᴀʀᴄʜɪɴɢ ꜰᴏʀ</i> <code>{0}</code> ..."""
 
-    TOP_ALRT_MSG = """🔍 Searching top trending queries..."""
+    TOP_ALRT_MSG = """ꜱᴇᴀʀᴄʜɪɴɢ ꜰᴏʀ ǫᴜᴇʀʏ ɪɴ ᴍʏ ᴅᴀᴛᴀʙᴀꜱᴇ..."""
 
-    MELCOW_ENG = """👋 <b>Welcome {0}!</b>
+    MELCOW_ENG = """<b>👋 ʜᴇʏ {0},
 
-<blockquote>🎬 Glad to have you in <b>{1}</b>!
+🍁 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ
+🌟 {1} 
 
-🔍 Type any movie or series name below to get instant download &amp; stream links.</blockquote>
+🔍 ʜᴇʀᴇ ʏᴏᴜ ᴄᴀɴ ꜱᴇᴀʀᴄʜ ʏᴏᴜʀ ꜰᴀᴠᴏᴜʀɪᴛᴇ ᴍᴏᴠɪᴇꜱ ᴏʀ ꜱᴇʀɪᴇꜱ ʙʏ ᴊᴜꜱᴛ ᴛʏᴘɪɴɢ ɪᴛ'ꜱ ɴᴀᴍᴇ 🔎
 
-💬 <b>Need help?</b> <a href="https://t.me/tamilmoviesdownloadtorrent">Contact here</a>"""
+⚠️ ɪꜰ ʏᴏᴜ'ʀᴇ ʜᴀᴠɪɴɢ ᴀɴʏ ᴘʀᴏʙʟᴇᴍ ʀᴇɢᴀʀᴅɪɴɢ ᴅᴏᴡɴʟᴏᴀᴅɪɴɢ ᴏʀ ꜱᴏᴍᴇᴛʜɪɴɢ ᴇʟꜱᴇ ᴛʜᴇɴ ᴍᴇꜱꜱᴀɢᴇ ʜᴇʀᴇ 👇</b>"""
 
-    DISCLAIMER_TXT = """⚖️ <b>Disclaimer</b>
+    DISCLAIMER_TXT = """
+<b>ᴛʜɪꜱ ɪꜱ ᴀɴ ᴏᴘᴇɴ ꜱᴏᴜʀᴄᴇ ᴘʀᴏᴊᴇᴄᴛ.
 
-<blockquote>This bot only indexes files already publicly available on Telegram — it does not host, upload, or own any content.
+ᴀʟʟ ᴛʜᴇ ꜰɪʟᴇꜱ ɪɴ ᴛʜɪꜱ ʙᴏᴛ ᴀʀᴇ ꜰʀᴇᴇʟʏ ᴀᴠᴀɪʟᴀʙʟᴇ ᴏɴ ᴛʜᴇ ɪɴᴛᴇʀɴᴇᴛ ᴏʀ ᴘᴏꜱᴛᴇᴅ ʙʏ ꜱᴏᴍᴇʙᴏᴅʏ ᴇʟꜱᴇ. ᴊᴜꜱᴛ ꜰᴏʀ ᴇᴀꜱʏ ꜱᴇᴀʀᴄʜɪɴɢ ᴛʜɪꜱ ʙᴏᴛ ɪꜱ ɪɴᴅᴇxɪɴɢ ꜰɪʟᴇꜱ ᴡʜɪᴄʜ ᴀʀᴇ ᴀʟʀᴇᴀᴅʏ ᴜᴘʟᴏᴀᴅᴇᴅ ᴏɴ ᴛᴇʟᴇɢʀᴀᴍ. ᴡᴇ ʀᴇꜱᴘᴇᴄᴛ ᴀʟʟ ᴛʜᴇ ᴄᴏᴘʏʀɪɢʜᴛ ʟᴀᴡꜱ ᴀɴᴅ ᴡᴏʀᴋꜱ ɪɴ ᴄᴏᴍᴘʟɪᴀɴᴄᴇ ᴡɪᴛʜ ᴅᴍᴄᴀ ᴀɴᴅ ᴇᴜᴄᴅ. ɪꜰ ᴀɴʏᴛʜɪɴɢ ɪꜱ ᴀɢᴀɪɴꜱᴛ ʟᴀᴡ ᴘʟᴇᴀꜱᴇ ᴄᴏɴᴛᴀᴄᴛ ᴍᴇ ꜱᴏ ᴛʜᴀᴛ ɪᴛ ᴄᴀɴ ʙᴇ ʀᴇᴍᴏᴠᴇᴅ ᴀꜱᴀᴘ. ɪᴛ ɪꜱ ꜰᴏʀʙɪʙʙᴇɴ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ, ꜱᴛʀᴇᴀᴍ, ʀᴇᴘʀᴏᴅᴜᴄᴇ, ꜱʜᴀʀᴇ ᴏʀ ᴄᴏɴꜱᴜᴍᴇ ᴄᴏɴᴛᴇɴᴛ ᴡɪᴛʜᴏᴜᴛ ᴇxᴘʟɪᴄɪᴛ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ꜰʀᴏᴍ ᴛʜᴇ ᴄᴏɴᴛᴇɴᴛ ᴄʀᴇᴀᴛᴏʀ ᴏʀ ʟᴇɢᴀʟ ᴄᴏᴘʏʀɪɢʜᴛ ʜᴏʟᴅᴇʀ. ɪꜰ ʏᴏᴜ ʙᴇʟɪᴇᴠᴇ ᴛʜɪꜱ ʙᴏᴛ ɪꜱ ᴠɪᴏʟᴀᴛɪɴɢ ʏᴏᴜʀ ɪɴᴛᴇʟʟᴇᴄᴛᴜᴀʟ ᴘʀᴏᴘᴇʀᴛʏ, ᴄᴏɴᴛᴀᴄᴛ ᴛʜᴇ ʀᴇꜱᴘᴇᴄᴛɪᴠᴇ ᴄʜᴀɴɴᴇʟꜱ ꜰᴏʀ ʀᴇᴍᴏᴠᴀʟ. ᴛʜᴇ ʙᴏᴛ ᴅᴏᴇꜱ ɴᴏᴛ ᴏᴡɴ ᴀɴʏ ᴏꜰ ᴛʜᴇꜱᴇ ᴄᴏɴᴛᴇɴᴛꜱ, ɪᴛ ᴏɴʟʏ ɪɴᴅᴇx ᴛʜᴇ ꜰɪʟᴇꜱ ꜰʀᴏᴍ ᴛᴇʟᴇɢʀᴀᴍ. 
+"""
 
-All files belong to their respective owners/channels. We respect copyright laws and DMCA. If any content infringes your copyright, please contact us on our official channel and it will be removed promptly.</blockquote>
+    DREAMXBOTZ_DONATION = DONATE_TXT = """<b>👋 ʜᴇʏ {0},</b>
 
-📢 <b>Contact:</b> <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+<blockquote>💖 <b>ᴘʟᴇᴀꜱᴇ ᴅᴏɴᴀᴛᴇ ᴛᴏ ᴛʜᴇ ᴅᴇᴠᴇʟᴏᴘᴇʀ</b></blockquote>
 
-    DREAMXBOTZ_DONATION = DONATE_TXT = """💖 <b>Support Tamil Movies Download</b>
+<b>🔧 ᴛᴏ ᴋᴇᴇᴘ ᴛʜɪꜱ ꜱᴇʀᴠɪᴄᴇ ᴀʟɪᴠᴇ, ᴀᴅᴅ ɴᴇᴡ ꜰᴇᴀᴛᴜʀᴇꜱ & ᴜᴘʟᴏᴀᴅ ʙᴇꜱᴛ ᴍᴏᴠɪᴇꜱ/ᴡᴇʙꜱᴇʀɪᴇꜱ ɴᴏɴ-ꜱᴛᴏᴘ ɪɴ ʜɪɢʜ Qᴜᴀʟɪᴛʏ, ᴡᴇ ɴᴇᴇᴅ ʏᴏᴜʀ ꜱᴜᴘᴘᴏʀᴛ.
+ɪᴛ ʜᴇʟᴘꜱ ᴜꜱ ᴘᴀʏ ꜰᴏʀ ʜᴇʀᴏᴋᴜ & ꜱᴇʀᴠᴇʀ ʀᴇꜱᴏᴜʀᴄᴇꜱ.</b>
 
-<blockquote>👋 Hey {0},
+<b>🌝 ʏᴏᴜ ᴄᴀɴ ᴅᴏɴᴀᴛᴇ ᴀɴʏ ᴀᴍᴏᴜɴᴛ ʏᴏᴜ ʜᴀᴠᴇ.</b>
 
-Help us keep servers running fast and bring new movies &amp; web series non-stop in high quality! Any small donation means a lot. 🙏</blockquote>
+<blockquote>🎉 <b>ꜱᴇʟᴇᴄᴛ ʏᴏᴜʀ ᴅᴏɴᴀᴛɪᴏɴ ᴍᴇᴛʜᴏᴅ 👇</b></blockquote>
 
-💳 <b>Payment Options</b>
-• 📷 <a href="{1}">Scan QR Code</a>
-• 💸 <b>UPI ID</b> : <code>{2}</code>
-• 🌐 <a href="https://tamilmoviesdownload.github.io/payment-page">Official Payment Page</a>
+➤ 📷 Qʀ ᴄᴏᴅᴇ → <a href='{1}'>ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ꜱᴄᴀɴ</a>  
+➤ 💸 ᴜᴘɪ ɪᴅ → <code>{2}</code>
 
-⚠️ <b>After donating, please send a screenshot to</b> <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+🌐 <a href="https://tamilmoviesdownload.github.io/payment-page">ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>
 
-    NORSLTS = """🔕 <b>#NoResults</b>
+‼️ <b>ᴍᴜꜱᴛ ꜱᴇɴᴅ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ᴀꜰᴛᴇʀ ᴅᴏɴᴀᴛɪɴɢ.</b>"""
 
-<blockquote>🆔 <b>ID</b> : <code>{0}</code>
-👤 <b>Name</b> : {1}
-💬 <b>Message</b> : {2}</blockquote>"""
+    NORSLTS = """ 
+#NoResults
 
-    CAPTION = """📁 <b><a href="https://t.me/tamilmoviesdownloadtorrent">{file_name}</a></b>
+Iᴅ : <code>{0}</code>
+Nᴀᴍᴇ : {1}
+
+Mᴇꜱꜱᴀɢᴇ : <b>{2}</b>"""
+
+    CAPTION = """<b><a href="https://t.me/tamilmoviesdownloadtorrent">{file_name}</a></b>
 
 <blockquote>
-💾 <b>Size:</b> <code>{file_size}</code>
-🔊 <b>Audio:</b> <b>{audio}</b>
+💾 <b>ꜱɪᴢᴇ :</b> <code>{file_size}</code>
+🔊 <b>ᴀᴜᴅɪᴏ :</b> <b>{audio}</b>
 </blockquote>
 
-⚜️ <b>Powered By:</b> <a href="https://t.me/tamilmoviesdownloadtorrent"><b>Tamil Movies Download</b></a>"""
+<b>⚜️ Powered By : <a href="https://t.me/tamilmoviesdownloadtorrent">[ ᴛᴀᴍɪʟ ᴍᴏᴠɪᴇꜱ ]</a></b>"""
 
-    MOVIE_UPDATE_NOTIFY_TXT = """🎬 <b><a href="{imdb_url}">New {tag} Added!</a></b> <a href="{poster_url}">📥</a>
+    MOVIE_UPDATE_NOTIFY_TXT = """
+</b><a href={poster_url}>📥</a><a href={imdb_url}>New {tag} Added</a></b>
 
-<blockquote>✨ <b>Title</b> : <code>{filename} {year}</code>
-🎭 <b>Genres</b> : {genres}
-📺 <b>OTT</b> : {ott}
-🎞️ <b>Quality</b> : {quality}
-🔊 <b>Audio</b> : {language}
-⭐️ <b>Rating</b> : {rating}{episodes}</blockquote>
+<blockquote>✨ ᴛɪᴛʟᴇ : <code>{filename} {year}</code>
 
-🔍 <b>Search Now</b> → {search_link}
+🎭 ɢᴇɴʀᴇs : <b>{genres}</b>
+📺 ᴏᴛᴛ        : <b>{ott}</b>
+🎞️ ǫᴜᴀʟɪᴛʏ : <b>{quality}</b>
+🎧 ᴀᴜᴅɪᴏ    : <b>{language}</b>
+🔥 ʀᴀᴛɪɴɢ   : <b>{rating}</b>
+{episodes}
+</blockquote>
 
-⚡ <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+🔍 <b>Sᴇᴀʀᴄʜ →</b> {search_link}
+"""
 
-    IMDB_TEMPLATE_TXT = """🎬 <b><a href="{url}">{title}</a></b> (<a href="{url}/releaseinfo">{year}</a>)
+    IMDB_TEMPLATE_TXT = """<b><a href={url}>{title} (<a href={url}/releaseinfo>{year}</a>)
 
-<blockquote>⭐️ <b>Rating</b> : <a href="{url}/ratings">{rating}</a>
-🎭 <b>Genres</b> : {genres}
-🔊 <b>Audio</b> : {languages}
-⏱️ <b>Duration</b> : {runtime}
-⏳ <b>Shown in</b> : {remaining_seconds} <i>sec</i></blockquote>
+ʀᴀᴛɪɴɢ : <a href={url}/ratings>{rating}</a>
+ɢᴇɴʀᴇ : {genres}
+⏱️ ʀᴜɴᴛɪᴍᴇ : {runtime}
+ᴀᴜᴅɪᴏ : {languages}
 
-🙋 <b>Requested By</b> : {message.from_user.mention}
-⚡ <b>Powered By</b> : <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+sʜᴏᴡɴ ɪɴ : {remaining_seconds} <i>sᴇᴄ</i>⚡️
+<b>ʀᴇǫ ʙʏ : {message.from_user.mention}</b>"""
 
-    LOGO = r"""
-    ============================================================
-       _____        __  __ ___ _    ___
-      |_   _|_ _  _|  \/  (_) | _(_) _/ __|
-        | || ' \ / _ \ |\/| | | |/ /  \__ \
-        |_||_||_|_\___/_|  |_|_|_\_\_|___/
+    LOGO = """
+    ██████╗░██████╗░███████╗░█████╗░███╗░░░███╗██╗░░██╗██████╗░░█████╗░████████╗███████╗
+    ██╔══██╗██╔══██╗██╔════╝██╔══██╗████╗░████║╚██╗██╔╝██╔══██╗██╔══██╗╚══██╔══╝╚════██║
+    ██║░░██║██████╔╝█████╗░░███████║██╔████╔██║░╚███╔╝░██████╦╝██║░░██║░░░██║░░░░░███╔═╝
+    ██║░░██║██╔══██╗██╔══╝░░██╔══██║██║╚██╔╝██║░██╔██╗░██╔══██╗██║░░██║░░░██║░░░██╔══╝░░
+    ██████╔╝██║░░██║███████╗██║░░██║██║░╚═╝░██║██╔╝╚██╗██████╦╝╚█████╔╝░░░██║░░░███████╗
+    ╚═════╝░╚═╝░░╚═╝╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝╚═╝░░╚═╝╚═════╝░░╚════╝░░░░╚═╝░░░╚══════╝
 
-        TAMIL MOVIES DOWNLOAD - AUTO FILTER BOT
-        https://t.me/tamilmoviesdownloadtorrent
-    ============================================================
-            BOT WORKING PROPERLY... (v2.0 PREMIUM)
+    𝙱𝙾𝚃 𝚆𝙾𝚁𝙺𝙸𝙽𝙶 𝙿𝚁𝙾𝙿𝙴𝚁𝙻𝚈....
     """
 
     # PLANS
 
-    PREMIUM_TEXT = """💎 <b>Choose Your Payment Method</b>
+    PREMIUM_TEXT = """<b>👋 ʜᴇʏ,
 
-<blockquote>🎟 <b>Available Plans (Tamil Movies Download)</b>
-• 1 Week (7 Days) — <b>₹15</b>
-• 1 Month (30 Days) — <b>₹39</b>
-• 2 Months (60 Days) — <b>₹75</b>
-• 3 Months (90 Days) — <b>₹110</b>
-• 6 Months (180 Days) — <b>₹199</b>
-• 12 Months (365 Days) — <b>₹360</b></blockquote>
+<blockquote>🎖️ <b>ᴀᴠᴀɪʟᴀʙʟᴇ ᴘʟᴀɴꜱ</b></blockquote>
 
-🌐 <a href="https://tamilmoviesdownload.github.io/payment-page">Official Payment Page</a>
+ ❏ 𝟶𝟷𝟻₹    ➠    𝟶𝟷 ᴡᴇᴇᴋꜱ
+ ❏ 𝟶𝟹𝟿₹    ➠    𝟶𝟷 ᴍᴏɴᴛʜ
+ ❏ 𝟶𝟽𝟻₹    ➠    𝟶𝟸 ᴍᴏɴᴛʜ
+ ❏ 𝟷𝟷𝟶₹    ➠    𝟶𝟹 ᴍᴏɴᴛʜ
+ ❏ 𝟷𝟿𝟿₹    ➠    𝟶𝟼 ᴍᴏɴᴛʜ
+ ❏ 𝟹𝟼𝟶₹    ➠    𝟷𝟸 ᴍᴏɴᴛʜ
 
-👇 <b>Select UPI / WebApp or Telegram Stars below:</b>"""
+•─────•─────────•─────•
 
-    PREMIUM_STAR_TEXT = """⭐ <b>Pay with Telegram Stars</b>
+🏷️ <b>ᴘᴀʏᴍᴇɴᴛ ᴍᴇᴛʜᴏᴅꜱ</b>
 
-<blockquote>Tap any Star package button below to pay instantly with Telegram Stars. Premium activates automatically right after payment!
+<a href="https://tamilmoviesdownload.github.io/payment-page">🌐 ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>
+💸 ᴜᴘɪ ɪᴅ → ᴄᴏᴘʏ ꜰʀᴏᴍ ᴛʜᴇ ʙᴜᴛᴛᴏɴ ʙᴇʟᴏᴡ  
+📷 ǫʀ ᴄᴏᴅᴇ → <a href="https://tamilmoviesdownload.github.io/payment-page">ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ꜱᴄᴀɴ</a>  
 
-💬 Facing any payment issue? Contact <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a> with a screenshot.</blockquote>"""
+🧾 ᴘᴀʏ ᴀᴄᴄᴏʀᴅɪɴɢ ᴛᴏ ʏᴏᴜʀ ᴘʟᴀɴ ᴀɴᴅ ᴇɴᴊᴏʏ ᴘʀᴇᴍɪᴜᴍ!
 
-    PREMIUM_UPI_TEXT = """💳 <b>UPI Payment — Tamil Movies Download</b>
+‼️ ᴍᴜꜱᴛ ꜱᴇɴᴅ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ᴀꜰᴛᴇʀ ᴘᴀʏᴍᴇɴᴛ.  
+‼️ ᴀꜰᴛᴇʀ ꜱᴇɴᴅɪɴɢ ᴀ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ, ɢɪᴠᴇ ᴜꜱ ꜱᴏᴍᴇ ᴛɪᴍᴇ ᴛᴏ ᴀᴅᴅ ʏᴏᴜ ɪɴ ᴛʜᴇ ᴘʀᴇᴍɪᴜᴍ ʟɪꜱᴛ.
 
-<blockquote>Pay securely using GPay, PhonePe, Paytm or any UPI app.
+💎 ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴘʟᴀɴ → /myplan</b>"""
 
-🔑 <b>UPI ID:</b> <code>{0}</code>
-📷 Scan the QR shown or tap below to pay via our WebApp / Payment Page.
+    PREMIUM_STAR_TEXT = """⭐ <b>ᴘᴀʏ ᴡɪᴛʜ ᴛᴇʟᴇɢʀᴀᴍ ꜱᴛᴀʀꜱ</b>
 
-🌐 <a href="https://tamilmoviesdownload.github.io/payment-page">Official Payment Page</a></blockquote>
+<blockquote>ᴛᴀᴘ ᴀɴʏ ꜱᴛᴀʀ ᴘᴀᴄᴋᴀɢᴇ ʙᴜᴛᴛᴏɴ ʙᴇʟᴏᴡ ᴛᴏ ᴘᴀʏ ɪɴꜱᴛᴀɴᴛʟʏ ᴡɪᴛʜ ᴛᴇʟᴇɢʀᴀᴍ ꜱᴛᴀʀꜱ. ᴘʀᴇᴍɪᴜᴍ ᴀᴄᴛɪᴠᴀᴛᴇꜱ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ ʀɪɢʜᴛ ᴀꜰᴛᴇʀ ᴘᴀʏᴍᴇɴᴛ!
 
-📝 <b>Steps after payment:</b>
-1️⃣ Take a screenshot of successful payment.
-2️⃣ Tap <b>Pay Using WebApp</b> below to upload your slip instantly, or send it to <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>.
-3️⃣ Admin will verify &amp; activate your Premium plan. ✅"""
+💬 ꜰᴀᴄɪɴɢ ᴀɴʏ ᴘᴀʏᴍᴇɴᴛ ɪꜱꜱᴜᴇ? ᴄᴏɴᴛᴀᴄᴛ <a href="https://t.me/tamilmoviesdownloadtorrent">ᴛᴀᴍɪʟ ᴍᴏᴠɪᴇꜱ ᴅᴏᴡɴʟᴏᴀᴅ</a> ᴡɪᴛʜ ᴀ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ.</blockquote>"""
 
-    PREMIUM_END_TEXT = """👋 <b>Hey {0},</b>
+    PREMIUM_UPI_TEXT = """<b><blockquote>ᴘᴀʏᴍᴇɴᴛ ᴍᴇᴛʜᴏᴅ: ᴜᴘɪ</blockquote>
 
-<blockquote>⌛ Your <b>Premium membership has expired</b>. Thank you for supporting Tamil Movies Download! 💛
+ʏᴏᴜ ᴄᴀɴ ᴘᴜʀᴄʜᴀꜱᴇ ᴘʀᴇᴍɪᴜᴍ ᴛʜʀᴏᴜɢʜ ᴜᴘɪ , ɴᴇᴛ ʙᴀɴᴋɪɴɢ.
 
-Renew anytime to keep enjoying ad-free direct files and high-speed streaming.</blockquote>
+💳 ᴜᴘɪ ɪᴅ - <code>{0}</code>
 
-👉 Use /plan to view plans and renew.
+💢 ᴍᴜꜱᴛ ꜱᴇɴᴅ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ᴀꜰᴛᴇʀ ᴘᴀʏᴍᴇɴᴛ.
 
-🎬 <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+‼️ ᴀꜰᴛᴇʀ ꜱᴇɴᴅɪɴɢ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ᴘʟᴇᴀꜱᴇ ɢɪᴠᴇ ᴜꜱ ꜱᴏᴍᴇᴛɪᴍᴇ ᴛᴏ ᴀᴅᴅ ʏᴏᴜ ɪɴ ᴘʀᴇᴍɪᴜᴍ ʟɪꜱᴛ.</b>"""
 
-    BPREMIUM_TXT = """💎 <b>Upgrade to Premium — Tamil Movies Download</b>
+    PREMIUM_END_TEXT = """<b>ʜᴇʏ {0},</b>
 
-<blockquote>✨ <b>Premium Benefits:</b>
-• 🚫 No Ads &amp; No Shortener Verification
-• ⚡ Instant Direct Files
-• 🎬 Watch Online / Multi-Player Streaming
-• ⚡ High-Speed Download Links
-• 🔓 Bypass Force-Sub &amp; Premium Features
-• 💬 Priority Support</blockquote>
+<b>ʏᴏᴜʀ ᴘʀᴇᴍɪᴜᴍ ᴀᴄᴄᴇss ʜᴀs ʙᴇᴇɴ ʀᴇᴍᴏᴠᴇᴅ.</b>  
+<b>ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴜsɪɴɢ ᴏᴜʀ sᴇʀᴠɪᴄᴇ 😊</b>  
+<b>ᴄʟɪᴄᴋ ᴏɴ /plan ᴛᴏ ᴄʜᴇᴄᴋ ᴏᴜʀ ᴏᴛʜᴇʀ ᴘʟᴀɴs.</b>
 
-<blockquote>🏷️ <b>Plans &amp; Pricing:</b>
-• 7 Days — <b>₹15</b>
-• 30 Days (1 Month) — <b>₹39</b>
-• 60 Days (2 Months) — <b>₹75</b>
-• 90 Days (3 Months) — <b>₹110</b>
-• 180 Days (6 Months) — <b>₹199</b>
-• 365 Days (1 Year) — <b>₹360</b></blockquote>
+<blockquote>Your <b>Premium Access</b> has been removed.
+Thank you for using our service 🥳
+Click on <b>/plan</b> to check our other plans.</blockquote>
+"""
 
-🧾 Check active plan → /myplan
-💳 <a href="https://tamilmoviesdownload.github.io/payment-page">Official Payment Page</a>
+    BPREMIUM_TXT = """<blockquote>🎁 <b>ᴘʀᴇᴍɪᴜᴍ ꜰᴇᴀᴛᴜʀᴇꜱ</b> :</blockquote>
 
-👇 <b>Tap below to activate your plan:</b>"""
+○ ɴᴏ ɴᴇᴇᴅ ᴛᴏ ᴠᴇʀɪꜰʏ
+○ ɴᴏ ɴᴇᴇᴅ ᴛᴏ ᴏᴘᴇɴ ʟɪɴᴋꜱ
+○ ᴅɪʀᴇᴄᴛ ꜰɪʟᴇꜱ   
+○ ᴀᴅ-ꜰʀᴇᴇ ᴇxᴘᴇʀɪᴇɴᴄᴇ 
+○ ʜɪɢʜ-ꜱᴘᴇᴇᴅ ᴅᴏᴡɴʟᴏᴀᴅ ʟɪɴᴋ                         
+○ ᴍᴜʟᴛɪ-ᴘʟᴀʏᴇʀ ꜱᴛʀᴇᴀᴍɪɴɢ ʟɪɴᴋꜱ                           
+○ ᴜɴʟɪᴍɪᴛᴇᴅ ᴍᴏᴠɪᴇꜱ & ꜱᴇʀɪᴇꜱ                                                                        
+○ ꜰᴜʟʟ ᴀᴅᴍɪɴ ꜱᴜᴘᴘᴏʀᴛ                              
+○ ʀᴇǫᴜᴇꜱᴛ ᴡɪʟʟ ʙᴇ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ɪɴ 1ʜ [ ɪꜰ ᴀᴠᴀɪʟᴀʙʟᴇ ]
 
-    PREPLANS_TXT = """👋 <b>Hey {0},</b>
+• ʏᴏᴜ ᴄᴀɴ ɢᴇᴛ ᴘʀᴇᴍɪᴜᴍ ʙʏ ʀᴇꜰᴇʀɪɴɢ ʏᴏᴜʀ ꜰʀɪᴇɴᴅꜱ ᴏʀ ʏᴏᴜ ᴄᴀɴ ʙᴜʏ ᴘʀᴇᴍɪᴜᴍ ꜱᴇʀᴠɪᴄ 
 
-<blockquote>💎 <b>Tamil Movies Download — Premium Plans</b>
-• 7 Days — <b>₹15</b>
-• 30 Days — <b>₹39</b>
-• 60 Days — <b>₹75</b>
-• 90 Days — <b>₹110</b>
-• 180 Days — <b>₹199</b>
-• 365 Days — <b>₹360</b></blockquote>
+•─────•─────────•─────•
+◉ ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴀᴄᴛɪᴠᴇ ᴘʟᴀɴ : /myplan
 
-<blockquote>💳 <b>Payment Details</b>
-• <b>UPI ID</b> : <code>{1}</code>
-• <b>QR Code</b> : <a href="{2}">Tap to Scan</a>
-• <b>Payment Page</b> : <a href="https://tamilmoviesdownload.github.io/payment-page">Open Payment Page</a></blockquote>
+‼️ ᴀꜰᴛᴇʀ ꜱᴇɴᴅɪɴɢ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ɢɪᴠᴇ ᴜꜱ ꜱᴏᴍᴇᴛɪᴍᴇꜱ ᴛᴏ ᴀᴅᴅ ʏᴏᴜ ɪɴ ᴘʀᴇᴍɪᴜᴍ ʟɪꜱᴛ.
 
-✅ Pay according to your chosen plan and send the payment screenshot for instant activation.
-🔍 Check your plan anytime with /myplan"""
+💳 <a href="https://tamilmoviesdownload.github.io/payment-page">ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>"""
+
+    PREPLANS_TXT = """<b>👋 ʜᴇʏ {0},
+
+<blockquote>🎖️ <b>ᴀᴠᴀɪʟᴀʙʟᴇ ᴘʟᴀɴꜱ</b></blockquote>
+
+ ❏ 𝟶𝟷𝟻₹    ➠    𝟶𝟷 ᴡᴇᴇᴋꜱ
+ ❏ 𝟶𝟹𝟿₹    ➠    𝟶𝟷 ᴍᴏɴᴛʜ
+ ❏ 𝟶𝟽𝟻₹    ➠    𝟶𝟸 ᴍᴏɴᴛʜ
+ ❏ 𝟷𝟷𝟶₹    ➠    𝟶𝟹 ᴍᴏɴᴛʜ
+ ❏ 𝟷𝟿𝟿₹    ➠    𝟶𝟼 ᴍᴏɴᴛʜ
+ ❏ 𝟹𝟼𝟶₹    ➠    𝟷𝟸 ᴍᴏɴᴛʜ
+
+•─────•─────────•─────•
+
+🏷️ <b>ᴘᴀʏᴍᴇɴᴛ ᴍᴇᴛʜᴏᴅꜱ</b>
+
+<a href="https://tamilmoviesdownload.github.io/payment-page">🌐 ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>
+💸 ᴜᴘɪ ɪᴅ → <code>{1}</code>  
+📷 ǫʀ ᴄᴏᴅᴇ → <a href='{2}'>ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ꜱᴄᴀɴ</a>  
+
+🧾 ᴘᴀʏ ᴀᴄᴄᴏʀᴅɪɴɢ ᴛᴏ ʏᴏᴜʀ ᴘʟᴀɴ ᴀɴᴅ ᴇɴᴊᴏʏ ᴘʀᴇᴍɪᴜᴍ!
+
+‼️ ᴍᴜꜱᴛ ꜱᴇɴᴅ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ᴀꜰᴛᴇʀ ᴘᴀʏᴍᴇɴᴛ.  
+‼️ ᴀꜰᴛᴇʀ ꜱᴇɴᴅɪɴɢ ᴀ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ, ɢɪᴠᴇ ᴜꜱ ꜱᴏᴍᴇ ᴛɪᴍᴇ ᴛᴏ ᴀᴅᴅ ʏᴏᴜ ɪɴ ᴛʜᴇ ᴘʀᴇᴍɪᴜᴍ ʟɪꜱᴛ.
+
+💎 ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴘʟᴀɴ → /myplan</b>"""
 
     PREMIUM_TXT = PREPLANS_TXT
 
-    SOURCE_TXT = """🎬 <b>Tamil Movies Download</b>
+    SOURCE_TXT = """<b>ՏOᑌᖇᑕᗴ ᑕOᗴ : 👇 </b>
 
-<blockquote>Official Movie, Web Series &amp; Auto-Filter Bot.
+This Is An Open-Source Project. You Can Use It Freely, But Selling The Source Code Is Strictly Prohibited.
 
-🔹 <b>Official Channel</b> : <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>
-🔹 <b>Maintained By</b> : <a href="https://t.me/tamilmoviesdownloadtorrent">@tamilmoviesdownloadtorrent</a></blockquote>"""
+ꜱᴏᴜʀᴄᴇ ᴄᴏᴅᴇ ʜᴇʀᴇ ◉› :<a href=https://t.me/tamilmoviesdownloadtorrent>𝓣𝓪𝓶𝓲𝓵 𝓜𝓸𝓿𝓲𝓮𝓼 𝓑𝓸𝓽</a>
+ """
 
-    VERIFICATION_TEXT = """🔐 <b>Hey {0}, verification required</b>
+    VERIFICATION_TEXT = """<b><i>👋 ʜᴇʏ {0},
 
-<blockquote>Please complete today's verification to get <b>unlimited access</b> until your next verification.
+Yᴏᴜ ᴀʀᴇ ɴᴏᴛ ᴠᴇʀɪғɪᴇᴅ!
+Kɪɴᴅʟʏ ᴠᴇʀɪғʏ ᴛᴏ ᴄᴏɴᴛɪɴᴜᴇ Sᴏ ᴛʜᴀᴛ ʏᴏᴜ ᴄᴀɴ ɢᴇᴛ ᴀᴄᴄᴇss ᴛᴏ ᴜɴʟɪᴍɪᴛᴇᴅ ᴍᴏᴠɪᴇs ᴜɴᴛɪʟ 4 ʜᴏᴜʀs ғʀᴏᴍ ɴᴏᴡ !
 
-🛡️ <b>Verification Progress :</b> <code>1/3</code> ✓</blockquote>
+Iꜰ ʏᴏᴜ ᴡᴀɴᴛ ᴅɪʀᴇᴄᴛ ꜰɪʟᴇs ᴛʜᴇɴ ʏᴏᴜ ᴄᴀɴ ᴛᴀᴋᴇ ᴘʀᴇᴍɪᴜᴍ sᴇʀᴠɪᴄᴇ (ɴᴏ ɴᴇᴇᴅ ᴛᴏ ᴠᴇʀɪꜰʏ).</i></b>"""
 
-💎 <b>Tired of verifying?</b> Buy Premium with /plan for direct files without verification!"""
+    VERIFY_COMPLETE_TEXT = """<b><i>👋 ʜᴇʏ {0},
 
-    VERIFY_COMPLETE_TEXT = """✅ <b>Verification 1/3 Complete!</b>
+ʏᴏᴜ ʜᴀᴠᴇ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ᴛʜᴇ 1ꜱᴛ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ✓
 
-<blockquote>🎉 Nice work {0}!
+ɴᴏᴡ ʏᴏᴜ ʜᴀᴠᴇ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇss ꜰᴏʀ ɴᴇxᴛ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ.</i></b>"""
 
-You now have unlimited access until your next verification.</blockquote>"""
+    SECOND_VERIFICATION_TEXT = """<b><i>👋 ʜᴇʏ {0},
 
-    SECOND_VERIFICATION_TEXT = """🔐 <b>Hey {0}, step 2 verification</b>
+📌 ʏᴏᴜ ᴀʀᴇ ɴᴏᴛ ᴠᴇʀɪꜰɪᴇᴅ, ᴛᴀᴘ ᴏɴ ᴛʜᴇ ᴠᴇʀɪғʏ ʟɪɴᴋ ᴀɴᴅ ɢᴇᴛ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇss ꜰᴏʀ ᴛɪʟʟ ɴᴇxᴛ ᴠᴇʀɪғɪᴄᴀᴛɪᴏɴ.
 
-<blockquote>Tap the verify button below to continue getting files.
+#ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ:- 2/3 ✓
 
-🛡️ <b>Verification Progress :</b> <code>2/3</code> ✓</blockquote>
+ɪꜰ ʏᴏᴜ ᴡᴀɴᴛ ᴅɪʀᴇᴄᴛ ꜰɪʟᴇs ᴛʜᴇɴ ʏᴏᴜ ᴄᴀɴ ᴛᴀᴋᴇ ᴘʀᴇᴍɪᴜᴍ sᴇʀᴠɪᴄᴇ (ɴᴏ ɴᴇᴇᴅ ᴛᴏ ᴠᴇʀɪꜰʏ).</i></b>"""
 
-💎 Want to skip this? Get Premium via /plan!"""
+    SECOND_VERIFY_COMPLETE_TEXT = """<b><i>👋 ʜᴇʏ {0},
+    
+ʏᴏᴜ ʜᴀᴠᴇ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ᴛʜᴇ 2ɴᴅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ✓
 
-    SECOND_VERIFY_COMPLETE_TEXT = """✅ <b>Verification 2/3 Complete!</b>
+ɴᴏᴡ ʏᴏᴜ ʜᴀᴠᴇ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇss ꜰᴏʀ ɴᴇxᴛ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ.</i></b>"""
 
-<blockquote>🎉 Great going {0}!
+    THIRDT_VERIFICATION_TEXT = """<b><i>👋 ʜᴇʏ {0},
+    
+📌 ʏᴏᴜ ᴀʀᴇ ɴᴏᴛ ᴠᴇʀɪꜰɪᴇᴅ, ᴛᴀᴘ ᴏɴ ᴛʜᴇ ᴠᴇʀɪꜰʏ ʟɪɴᴋ & ɢᴇᴛ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇꜱꜱ ꜰᴏʀ ɴᴇxᴛ ꜰᴜʟʟ ᴅᴀʏ.</u>
 
-You now have unlimited access until your next verification.</blockquote>"""
+#ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ:- 3/3 ✓
 
-    THIRDT_VERIFICATION_TEXT = """🔐 <b>Hey {0}, final verification</b>
+ɪꜰ ʏᴏᴜ ᴡᴀɴᴛ ᴅɪʀᴇᴄᴛ ꜰɪʟᴇs ᴛʜᴇɴ ʏᴏᴜ ᴄᴀɴ ᴛᴀᴋᴇ ᴘʀᴇᴍɪᴜᴍ sᴇʀᴠɪᴄᴇ (ɴᴏ ɴᴇᴇᴅ ᴛᴏ ᴠᴇʀɪꜰʏ)</i></b>"""
 
-<blockquote>One last step! Complete this verification to enjoy files for the rest of today.
+    THIRDT_VERIFY_COMPLETE_TEXT = """<b><i>👋 ʜᴇʏ {0},
+    
+ʏᴏᴜ ʜᴀᴠᴇ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ᴛʜᴇ 3ʀᴅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ✓
 
-🛡️ <b>Verification Progress :</b> <code>3/3</code> ✓</blockquote>
+ɴᴏᴡ ʏᴏᴜ ʜᴀᴠᴇ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇss ꜰᴏʀ ɴᴇxᴛ ꜰᴜʟʟ ᴅᴀʏ.</i></b>"""
 
-💎 Want zero verification forever? Get Premium via /plan!"""
+    VERIFIED_LOG_TEXT = """ᴜꜱᴇʀ ᴠᴇʀɪꜰɪᴇᴅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ✓
 
-    THIRDT_VERIFY_COMPLETE_TEXT = """✅ <b>All Verifications Complete!</b>
+👤 ɴᴀᴍᴇ:- {0} [ <code>{1}</code> ]
 
-<blockquote>🎉 Awesome {0}! You have unlimited access for the rest of today. Enjoy watching! 🍿</blockquote>"""
+📆 ᴅᴀᴛᴇ:- <code>{2} </code>
 
-    VERIFIED_LOG_TEXT = """✅ <b>#User_Verified</b>
+#Verificaton_{3}_Completed"""
 
-<blockquote>👤 <b>User</b> : {0} [<code>{1}</code>]
-📅 <b>Date</b> : <code>{2}</code>
-🛡️ <b>Step</b> : <code>{3}</code> Completed</blockquote>
+    ADMIN_CMD = """ʜᴇʏ 👋,
 
-#Verification_{3}_Completed"""
+📚 ʜᴇʀᴇ ᴀʀᴇ ᴍʏ ᴄᴏᴍᴍᴀɴᴅꜱ ʟɪꜱᴛ ꜰᴏʀ ᴀʟʟ ʙᴏᴛ ᴀᴅᴍɪɴꜱ ⇊
 
-    ADMIN_CMD = """🛡️ <b>Admin Commands Panel</b>
+• /start - <code>ᴛᴏ ᴜꜱᴇ ᴍʏ ꜰᴇᴀᴛᴜʀᴇꜱ.</code>
+• /stats - <code>ɢᴇᴛ ᴛʜᴇ ᴛᴏᴛᴀʟ ᴜꜱᴇʀꜱ ᴀɴᴅ ᴄʜᴀᴛꜱ.</code>
+• /alive - <code>ᴄʜᴇᴄᴋ ɪꜰ ʙᴏᴛ ɪꜱ ᴀʟɪᴠᴇ.</code>
+• /maintenance - <code>ᴛᴏɢɢʟᴇ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ ᴍᴏᴅᴇ.</code>
+• /index - <code>ɪɴᴅᴇx ᴀ ᴄʜᴀɴɴᴇʟ (ʀᴇᴘʟʏ ᴛᴏ ᴍᴇꜱꜱᴀɢᴇ).</code>
+• /update_audio - <code>ʙᴀᴄᴋꜰɪʟʟ ᴀᴜᴅɪᴏ ᴛᴀɢꜱ ꜰᴏʀ ᴏʟᴅ ꜰɪʟᴇꜱ.</code>
+• /del_msg - <code>ʀᴇᴍᴏᴠᴇ ғɪʟᴇ ɴᴀᴍᴇ ᴄᴏʟʟᴇᴄᴛɪᴏɴ ɴᴏтɪғɪᴄᴀᴛɪᴏɴ...</code>
+• /movie_update - <code>ᴏɴ / ᴏғғ ᴀᴄᴄᴏʀᴅɪɴɢ ʏᴏᴜʀ ɴᴇᴇᴅᴇᴅ...</code> 
+• /pm_search - <code>ᴘᴍ sᴇᴀʀᴄʜ ᴏɴ / ᴏғғ ᴀᴄᴄᴏʀᴅɪɴɢ ʏᴏᴜʀ ɴᴇᴇᴅᴇᴅ...</code>
+• /verify - <code>ᴛᴜʀɴ ᴏɴ / ᴏꜰꜰ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ (ᴏɴʟʏ ᴡᴏʀᴋ ɪɴ ɢʀᴏᴜᴘ)</code>
+• /logs - <code>ɢᴇᴛ ᴛʜᴇ ʀᴇᴄᴇɴᴛ ᴇʀʀᴏʀꜱ.</code>
+• /delete - <code>ᴅᴇʟᴇᴛᴇ ᴀ ꜱᴘᴇᴄɪꜰɪᴄ ꜰɪʟᴇ ꜰʀᴏᴍ ᴅʙ.</code>
+• /users - <code>ɢᴇᴛ ʟɪꜱᴛ ᴏꜰ ᴍʏ ᴜꜱᴇʀꜱ ᴀɴᴅ ɪᴅꜱ.</code>
+• /chats - <code>ɢᴇᴛ ʟɪꜱᴛ ᴏꜰ ᴍʏ ᴄʜᴀᴛꜱ ᴀɴᴅ ɪᴅꜱ.</code>
+• /leave  - <code>ʟᴇᴀᴠᴇ ꜰʀᴏᴍ ᴀ ᴄʜᴀᴛ.</code>
+• /disable  -  <code>ᴅɪꜱᴀʙʟᴇ ᴀ ᴄʜᴀᴛ.</code>
+• /ban  - <code>ʙᴀɴ ᴀ ᴜꜱᴇʀ.</code>
+• /unban  - <code>ᴜɴʙᴀɴ ᴀ ᴜꜱᴇʀ.</code>
+• /broadcast - <code>ʙʀᴏᴀᴅᴄᴀꜱᴛ ᴀ ᴍᴇꜱꜱᴀɢᴇ ᴛᴏ ᴀʟʟ ᴜꜱᴇʀꜱ.</code>
+• /grp_broadcast - <code>ʙʀᴏᴀᴅᴄᴀsᴛ ᴀ ᴍᴇssᴀɢᴇ ᴛᴏ ᴀʟʟ ᴄᴏɴɴᴇᴄᴛᴇᴅ ɢʀᴏᴜᴘs.</code>
+• /deletefiles - <code>ᴅᴇʟᴇᴛᴇ CᴀᴍRɪᴘ ᴀɴᴅ PʀᴇDVD ғɪʟᴇs ғʀᴏᴍ ᴛʜᴇ ʙᴏᴛ's ᴅᴀᴛᴀʙᴀꜱᴇ.</code>
+• /send - <code>ꜱᴇɴᴅ ᴍᴇꜱꜱᴀɢᴇ ᴛᴏ ᴀ ᴘᴀʀᴛɪᴄᴜʟᴀʀ ᴜꜱᴇʀ.</code>
+• /add_premium - <code>ᴀᴅᴅ ᴀɴʏ ᴜꜱᴇʀ ᴛᴏ ᴘʀᴇᴍɪᴜᴍ.</code>
+• /remove_premium - <code>ʀᴇᴍᴏᴠᴇ ᴀɴʏ ᴜꜱᴇʀ ꜰʀᴏᴍ ᴘʀᴇᴍɪᴜᴍ.</code>
+• /premium_users - <code>ɢᴇᴛ ʟɪꜱᴛ ᴏꜰ ᴘʀᴇᴍɪᴜᴍ ᴜꜱᴇʀꜱ.</code>
+• /get_premium - <code>ɢᴇᴛ ɪɴꜰᴏ ᴏꜰ ᴀɴʏ ᴘʀᴇᴍɪᴜᴍ ᴜꜱᴇʀ.</code>
+• /restart - <code>ʀᴇꜱᴛᴀʀᴛ ᴛʜᴇ ʙᴏᴛ.</code>"""
 
-<blockquote>⚙️ <b>Bot &amp; Database</b>
-• /start - Check bot status
-• /stats - Users, groups, files &amp; DB stats
-• /alive - Check if bot is alive
-• /restart - Restart the bot
-• /logs - Recent bot error logs
-• /maintenance - Toggle maintenance mode
-• /index - Index a channel (reply to message)
-• /update_audio - Backfill audio tags for old files
-• /del_msg - Remove file delete notifications
-• /movie_update - Toggle movie update posts
-• /pm_search - Toggle PM search
-• /verify - Toggle group verification</blockquote>
+    GROUP_CMD = """ʜᴇʏ 👋,
+📚 ʜᴇʀᴇ ᴀʀᴇ ᴍʏ ᴄᴏᴍᴍᴀɴᴅꜱ ʟɪꜱᴛ ꜰᴏʀ ᴄᴜꜱᴛᴏᴍɪᴢᴇᴅ ɢʀᴏᴜᴘꜱ ⇊
 
-<blockquote>👥 <b>Users, Chats &amp; Broadcast</b>
-• /users - List bot users
-• /chats - List connected groups
-• /leave - Leave a chat
-• /disable - Disable a chat
-• /ban - Ban a user
-• /unban - Unban a user
-• /broadcast - Broadcast message to all users
-• /grp_broadcast - Broadcast to all groups
-• /send - Send message to a specific user
-• /delete - Delete specific files from DB
-• /deletefiles - Delete CamRip / PreDVD files</blockquote>
-
-<blockquote>💎 <b>Premium Management</b>
-• /add_premium - Grant premium to a user
-• /remove_premium - Remove user premium
-• /premium_users - List premium users
-• /get_premium - Check a user's premium status</blockquote>
-
-💡 Audio backfill tip: run <code>/update_audio</code> once after deploy to tag existing files."""
-
-    GROUP_CMD = """⚙️ <b>Group Commands &amp; Settings</b>
-
-<blockquote>• /settings - Open group settings panel
-• /connect - Connect group to manage from PM
-• /details - View current group settings
-• /set_caption - Set custom file caption (supports <code>{file_name}</code>, <code>{file_size}</code>, <code>{audio}</code>)
-• /set_shortner - Set 1st shortener website &amp; API
-• /set_shortner_2 - Set 2nd shortener
-• /set_shortner_3 - Set 3rd shortener
-• /set_tutorial - Set 1st verification tutorial link
-• /set_tutorial_2 - Set 2nd tutorial link
-• /set_tutorial_3 - Set 3rd tutorial link
-• /set_time - Set 1st verification time gap
-• /set_time_2 - Set 2nd verification time gap
-• /set_log_channel - Set verification log channel
-• /set_fsub - Set force-subscribe channel
-• /remove_fsub - Remove force-subscribe channel
-• /reset_group - Reset group settings to default</blockquote>
-
-📢 <b>Official Channel:</b> <a href="https://t.me/tamilmoviesdownloadtorrent">Tamil Movies Download</a>"""
+• /connect - ᴄᴏɴɴᴇᴄᴛ ɢʀᴏᴜᴘ ᴛᴏ ᴍᴀɴᴀɢᴇ ꜰʀᴏᴍ ᴘᴍ.
+• /set_caption - ꜱᴇᴛ ᴄᴜꜱᴛᴏᴍ ғɪʟᴇ ᴄᴀᴘᴛɪᴏɴ ({file_name}, {file_size}, {audio}).
+• /settings - ᴄʜᴀɴɢᴇ ᴛʜᴇ ɢʀᴏᴜᴘ ꜱᴇᴛᴛɪɴɢꜱ ᴀꜱ ʏᴏᴜʀ ᴡɪꜱʜ.
+• /set_shortner - ꜱᴇᴛ ʏᴏᴜʀ 1ꜱᴛ ꜱʜᴏʀᴛɴᴇʀ.
+• /set_shortner_2 - ꜱᴇᴛ ʏᴏᴜʀ 2ɴᴅ ꜱʜᴏʀᴛɴᴇʀ.
+• /set_shortner_3 - ꜱᴇᴛ ʏᴏᴜʀ 3ʀᴅ ꜱʜᴏʀᴛɴᴇʀ.
+• /set_tutorial - ꜱᴇᴛ ʏᴏᴜʀ 1ꜱᴛ ᴛᴜᴛᴏʀɪᴀʟ ᴠɪᴅᴇᴏ .
+• /set_tutorial_2 - ꜱᴇᴛ ʏᴏᴜʀ 2ɴᴅ ᴛᴜᴛᴏʀɪᴀʟ ᴠɪᴅᴇᴏ .
+• /set_tutorial_3 - ꜱᴇᴛ ʏᴏᴜʀ 3ʀᴅ ᴛᴜᴛᴏʀɪᴀʟ ᴠɪᴅᴇᴏ .
+• /set_time - ꜱᴇᴛ 1ꜱᴛ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ɢᴀᴘ.
+• /set_time_2 - ꜱᴇᴛ 2ɴᴅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ɢᴀᴘ.
+• /set_log_channel - ꜱᴇᴛ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ʟᴏɢ ᴄʜᴀɴɴᴇʟ.
+• /set_fsub - ꜱᴇᴛ ᴄᴜꜱᴛᴏᴍ ꜰᴏʀᴄᴇ ꜱᴜʙ ᴄʜᴀɴɴᴇʟ.
+• /remove_fsub - ʀᴇᴍᴏᴠᴇ ᴄᴜꜱᴛᴏᴍ ꜰᴏʀᴄᴇ ꜱᴜʙ ᴄʜᴀɴɴᴇʟ.
+• /reset_group - ʀᴇꜱᴇᴛ ʏᴏᴜʀ ꜱᴇᴛᴛɪɴɢꜱ.
+• /details - ᴄʜᴇᴄᴋ ʏᴏᴜʀ ꜱᴇᴛᴛɪɴɢꜱ."""
