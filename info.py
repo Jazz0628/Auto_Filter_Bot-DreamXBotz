@@ -80,6 +80,8 @@ PREMIUM_USER = [int(user) if id_pattern.search(user) else user for user in envir
 GRP_LNK = environ.get('GRP_LNK', 'https://t.me/tamilmoviesdownloadtorrent')
 OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/tamilmoviesdownloadtorrent')
 UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/tamilmoviesdownloadtorrent')
+# Where users send their payment screenshot
+PAYMENT_SCREENSHOT_LNK = environ.get('PAYMENT_SCREENSHOT_LNK', 'https://t.me/Jazzz0628')
 
 
 # ==============================================================================
@@ -123,6 +125,7 @@ CACHE_TIME = int(environ.get('CACHE_TIME', 300))                 # In-memory cac
 DELETE_TIME = int(environ.get("DELETE_TIME", "300"))              # Auto-delete message timer (seconds)
 MAX_LIST_ELM = int(environ.get("MAX_LIST_ELM") or 10) or None     # Search list items per page
 MAX_B_TN = environ.get("MAX_B_TN", "5")                           # Max buttons per row
+BTN_FILES_PER_PAGE = int(environ.get("BTN_FILES_PER_PAGE", "7"))   # Files shown per page in Button Mode
 
 # Feature Toggles
 AUTO_FFILTER = is_enabled(environ.get('AUTO_FFILTER', "True"), True)
@@ -227,7 +230,7 @@ THREE_VERIFY_GAP = int(environ.get('THREE_VERIFY_GAP', "54000"))   # 15 hours
 # 8. PREMIUM PLANS & PAYMENT CONFIGURATION
 # ==============================================================================
 QR_CODE = environ.get('QR_CODE', environ.get('PAYMENT_QR_CODE', 'https://i.postimg.cc/4xmm21x5/qr-code.jpg'))
-OWNER_UPI_ID = environ.get('OWNER_UPI_ID', environ.get('PAYMENT_ID', 'mypayment@upi'))
+OWNER_UPI_ID = environ.get('OWNER_UPI_ID', environ.get('PAYMENT_ID', 'tmd-botz@ptaxis'))
 PAYMENT_PAGE = environ.get('PAYMENT_PAGE', 'https://tamilmoviesdownload.github.io/payment-page')
 OWNER_USERNAME = environ.get('OWNER_USERNAME', 'tamilmoviesdownloadtorrent')
 

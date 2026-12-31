@@ -12,8 +12,9 @@ from dreamxbotz.util.audio import extract_audio_from_caption, build_search_filte
 from motor.motor_asyncio import AsyncIOMotorClient
 from utils import get_settings, save_group_settings, LimitedDict
 from info import (
-    COLLECTION_NAME, COVERX, DATABASE_NAME, DATABASE_URI, DATABASE_URI2,
-    INDEX_CAPTION, MAX_B_TN, MULTIPLE_DB, ULTRA_FAST_MODE, USE_CAPTION_FILTER,
+    BTN_FILES_PER_PAGE, COLLECTION_NAME, COVERX, DATABASE_NAME, DATABASE_URI,
+    DATABASE_URI2, INDEX_CAPTION, MAX_B_TN, MULTIPLE_DB, ULTRA_FAST_MODE,
+    USE_CAPTION_FILTER,
 )
 from datetime import datetime, timedelta
 import asyncio
@@ -207,7 +208,11 @@ async def get_search_results(chat_id, query, file_type=None, max_results=None, o
             if "max_btn" not in settings:
                 await save_group_settings(int(chat_id), "max_btn", True)
                 settings["max_btn"] = True
-            max_results = 10 if settings["max_btn"] else int(MAX_B_TN)
+            if settings.get("button"):
+                # Button Mode shows a fixed, smaller number of files per page.
+                max_results = BTN_FILES_PER_PAGE
+            else:
+                max_results = 10 if settings["max_btn"] else int(MAX_B_TN)
         else:
             max_results = int(MAX_B_TN)
     filter_mongo = build_search_filter(

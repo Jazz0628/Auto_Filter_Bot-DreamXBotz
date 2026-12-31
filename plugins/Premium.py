@@ -3,7 +3,7 @@ from pyrogram import enums
 import logging
 import datetime
 from Script import script 
-from info import ADMINS, OWNER_LNK, PREMIUM_LOGS, STAR_PREMIUM_PLANS, SUBSCRIPTION, TZ, PAYMENT_PAGE
+from info import ADMINS, OWNER_LNK, PREMIUM_LOGS, STAR_PREMIUM_PLANS, SUBSCRIPTION, TZ
 from utils import get_seconds, temp
 from database.users_chats_db import db 
 import asyncio
@@ -75,8 +75,7 @@ async def myplan(client, message):
                 photo=SUBSCRIPTION,
                 caption=caption,
                 reply_markup=InlineKeyboardMarkup([
-                    [InlineKeyboardButton("🔄 Extend Plan", callback_data="premium_info", style=enums.ButtonStyle.PRIMARY)],
-                    [InlineKeyboardButton("🌐 Payment Page", url=PAYMENT_PAGE)]
+                    [InlineKeyboardButton("🔄 Extend Plan", callback_data="premium_info")]
                 ])
             )
         else:
@@ -88,8 +87,7 @@ async def myplan(client, message):
                     "<blockquote>Unlock ad-free direct files, no verification, and high-speed Watch Online with Tamil Movies Download Premium ✨</blockquote>"
                 ),
                 reply_markup=InlineKeyboardMarkup([
-                    [InlineKeyboardButton("💎 View Premium Plans", callback_data='premium_info', style=enums.ButtonStyle.PRIMARY)],
-                    [InlineKeyboardButton("🌐 Payment Page", url=PAYMENT_PAGE)]
+                    [InlineKeyboardButton("💎 View Premium Plans", callback_data='premium_info')]
                 ])
             )
     except Exception as e:
@@ -202,16 +200,13 @@ async def plan(client, message):
         f"👤 <b>User:</b> {users}\n🆔 <b>ID:</b> <code>{user_id}</code>"
     )
     btn = [
-        [InlineKeyboardButton('💎 Buy Premium (Bot Menu)', callback_data='buy_info', style=enums.ButtonStyle.PRIMARY)],
+        [InlineKeyboardButton('💎 Buy Premium (Bot Menu)', callback_data='buy_info')],
     ]
     _pay_webapp_url = get_telegram_webapp_url("activate-plan")
     if _pay_webapp_url:
-        btn.append([InlineKeyboardButton('🌐 Activate Plan (WebApp)', web_app=WebAppInfo(url=_pay_webapp_url), style=enums.ButtonStyle.SUCCESS)])
+        btn.append([InlineKeyboardButton('🌐 Activate Plan (WebApp)', web_app=WebAppInfo(url=_pay_webapp_url))])
     btn.extend([
-        [InlineKeyboardButton('🎁 Refer & Earn', callback_data='reffff'),
-         InlineKeyboardButton('🆓 Free Trial', callback_data='give_trial')],
-        [InlineKeyboardButton('💳 Payment Page', url=PAYMENT_PAGE)],
-        [InlineKeyboardButton('✖️ Close', callback_data='close_data', style=enums.ButtonStyle.DANGER)]
+        [InlineKeyboardButton('✖️ Close', callback_data='close_data')]
     ])
     try:
         msg = await message.reply_photo(
@@ -246,9 +241,9 @@ async def premium_button(client, callback_query: CallbackQuery):
         if amount in STAR_PREMIUM_PLANS:
             try:
                 buttons = [[
-                    InlineKeyboardButton(f"⭐ Pay {amount} Stars", pay=True, style=enums.ButtonStyle.PRIMARY)
+                    InlineKeyboardButton(f"⭐ Pay {amount} Stars", pay=True)
                 ], [
-                    InlineKeyboardButton("✖️ Close", callback_data="close_data", style=enums.ButtonStyle.DANGER)
+                    InlineKeyboardButton("✖️ Close", callback_data="close_data")
                 ]]
                 reply_markup = InlineKeyboardMarkup(buttons)
                 await client.send_invoice(

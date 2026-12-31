@@ -24,7 +24,7 @@ from info import (
     OWNER_UPI_ID, QR_CODE, AUTH_CHANNELS, AUTH_REQ_CHANNELS, FSUB_PICS, THREE_VERIFY_GAP, CUSTOM_FILE_CAPTION,
     COVERX, PROTECT_CONTENT, DELETE_TIME, PREMIUM_STREAM_MODE, STREAM_MODE, SUPPORT_CHAT_ID, REQST_CHANNEL,
     LOG_CHANNEL, SHORTENER_API, SHORTENER_API2, SHORTENER_API3, SHORTENER_WEBSITE, SHORTENER_WEBSITE2, SHORTENER_WEBSITE3,
-    TZ, PAYMENT_PAGE
+    TZ, PAYMENT_SCREENSHOT_LNK
 )
 from utils import get_settings, save_group_settings, is_subscribed, is_req_subscribed, get_size, get_shortlink, is_check_admin, temp, get_readable_time, get_time, generate_settings_text, clean_filename, get_random_mix_id
 
@@ -91,13 +91,13 @@ async def start(client, message):
             return         
         if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
             buttons = [[
-                        InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)
+                        InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true')
                     ],[
                         InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)
                     ]]
             _webapp_url = get_telegram_webapp_url()
             if _webapp_url:
-                buttons.insert(1, [InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url), style=enums.ButtonStyle.PRIMARY)])
+                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url))])
             reply_markup = InlineKeyboardMarkup(buttons)
             await message.reply(script.GSTART_TXT.format(message.from_user.mention if message.from_user else message.chat.title, temp.U_NAME, temp.B_NAME), reply_markup=reply_markup, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
@@ -112,17 +112,16 @@ async def start(client, message):
             await client.send_message(LOG_CHANNEL, script.LOG_TEXT_P.format(message.from_user.id, message.from_user.mention))
         if len(message.command) != 2:
             buttons = [
-                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)],
+                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true')],
                 [InlineKeyboardButton('Hᴇʟᴘ 📢', callback_data='help'),
                  InlineKeyboardButton('Aʙᴏᴜᴛ 💌', callback_data='about')],
                 [InlineKeyboardButton('Mᴏꜱᴛ Sᴇᴀʀᴄʜ 🔎', callback_data='topsearch'),
-                 InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info', style=enums.ButtonStyle.PRIMARY)],
-                [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK),
-                 InlineKeyboardButton('💳 Payment Page', url=PAYMENT_PAGE)],
+                 InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info')],
+                [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)],
             ]
             _webapp_url = get_telegram_webapp_url()
             if _webapp_url:
-                buttons.insert(1, [InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url), style=enums.ButtonStyle.PRIMARY)])
+                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url))])
             reply_markup = InlineKeyboardMarkup(buttons)
             current_time = datetime.now(TZ)
             curr_time = current_time.hour        
@@ -158,17 +157,16 @@ async def start(client, message):
 
         if len(message.command) == 2 and message.command[1] in ["subscribe", "error", "okay", "help"]:
             buttons = [
-                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)],
+                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true')],
                 [InlineKeyboardButton('Hᴇʟᴘ 📢', callback_data='help'),
                  InlineKeyboardButton('Aʙᴏᴜᴛ 💌', callback_data='about')],
                 [InlineKeyboardButton('Mᴏꜱᴛ Sᴇᴀʀᴄʜ 🔎', callback_data='topsearch'),
-                 InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info', style=enums.ButtonStyle.PRIMARY)],
-                [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK),
-                 InlineKeyboardButton('💳 Payment Page', url=PAYMENT_PAGE)],
+                 InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info')],
+                [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)],
             ]
             _webapp_url = get_telegram_webapp_url()
             if _webapp_url:
-                buttons.insert(1, [InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url), style=enums.ButtonStyle.PRIMARY)])
+                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url))])
             reply_markup = InlineKeyboardMarkup(buttons)
             current_time = datetime.now(TZ)
             curr_time = current_time.hour        
@@ -246,14 +244,13 @@ async def start(client, message):
 
         if len(message.command) == 2 and message.command[1] in ["premium"]:
             buttons = [
-                [InlineKeyboardButton('📋 Copy UPI ID', copy_text=CopyTextButton(text=OWNER_UPI_ID), style=enums.ButtonStyle.PRIMARY)],
-                [InlineKeyboardButton('📲 ꜱᴇɴᴅ ᴘᴀʏᴍᴇɴᴛ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ', url=OWNER_LNK)],
-                [InlineKeyboardButton('🌐 Open Payment Page', url=PAYMENT_PAGE)],
-                [InlineKeyboardButton('❌ ᴄʟᴏꜱᴇ ❌', callback_data='close_data', style=enums.ButtonStyle.DANGER)],
+                [InlineKeyboardButton('📋 Copy UPI ID', copy_text=CopyTextButton(text=OWNER_UPI_ID))],
+                [InlineKeyboardButton('📲 ꜱᴇɴᴅ ᴘᴀʏᴍᴇɴᴛ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ', url=PAYMENT_SCREENSHOT_LNK)],
+                [InlineKeyboardButton('❌ ᴄʟᴏꜱᴇ ❌', callback_data='close_data')],
             ]
             _pay_webapp_url = get_telegram_webapp_url("activate-plan")
             if _pay_webapp_url:
-                buttons.insert(0, [InlineKeyboardButton('💳 Activate Plan (WebApp)', web_app=WebAppInfo(url=_pay_webapp_url), style=enums.ButtonStyle.SUCCESS)])
+                buttons.insert(0, [InlineKeyboardButton('💳 Activate Plan (WebApp)', web_app=WebAppInfo(url=_pay_webapp_url))])
             reply_markup = InlineKeyboardMarkup(buttons)
             await message.reply_photo(
                 photo=(SUBSCRIPTION),
@@ -520,7 +517,7 @@ async def start(client, message):
         pass
 
 async def stream_buttons(user_id: int, file_id: str):
-    watch_dl = InlineKeyboardButton('🚀 ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ 🖥️', callback_data=f'generate_stream_link:{file_id}', style=enums.ButtonStyle.PRIMARY)
+    watch_dl = InlineKeyboardButton('🚀 ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ 🖥️', callback_data=f'generate_stream_link:{file_id}')
     info_btn = InlineKeyboardButton('🎧 Audio & Subtitles', callback_data=f'extract_data:{file_id}')
     locked_watch = InlineKeyboardButton('🔒 Watch Online (Premium)', callback_data='prestream')
     locked_info = InlineKeyboardButton('🔒 Audio Info (Premium)', callback_data='prestream')
@@ -537,7 +534,7 @@ async def stream_buttons(user_id: int, file_id: str):
             return [
                 [locked_watch],
                 [locked_info],
-                [InlineKeyboardButton('💎 Unlock with Premium', callback_data='premium_info', style=enums.ButtonStyle.PRIMARY)],
+                [InlineKeyboardButton('💎 Unlock with Premium', callback_data='premium_info')],
                 [join_btn],
             ]
         return [
@@ -624,7 +621,7 @@ async def delete_all_index(client, message):
             [
                 [
                     InlineKeyboardButton(
-                        text="⚠️ ʏᴇꜱ ⚠️", callback_data="autofilter_delete", style=enums.ButtonStyle.DANGER
+                        text="⚠️ ʏᴇꜱ ⚠️", callback_data="autofilter_delete"
                     )
                 ],
                 [
@@ -839,7 +836,7 @@ async def deletemultiplefiles(client, message):
     btn = [[
        InlineKeyboardButton("⚠️ Yes, Continue ! ⚠️", callback_data=f"killfilesdq#{keyword}")
        ],[
-       InlineKeyboardButton("❌ No, Abort operation ! ❌", callback_data="close_data", style=enums.ButtonStyle.DANGER)
+       InlineKeyboardButton("❌ No, Abort operation ! ❌", callback_data="close_data")
     ]]
     await message.reply_text(
         text=f"<b>Found {total} files for your query {keyword} !\n\nDo you want to delete?</b>",
@@ -1263,7 +1260,7 @@ async def all_settings(client, message):
     text = generate_settings_text(settings, title)
     btn = [
         [InlineKeyboardButton("♻️ ʀᴇꜱᴇᴛ ꜱᴇᴛᴛɪɴɢꜱ", callback_data=f"reset_group_{grp_id}")],
-        [InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data", style=enums.ButtonStyle.DANGER)]
+        [InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data")]
     ]
     dlt = await message.reply_text(text, reply_markup=InlineKeyboardMarkup(btn), link_preview_options=LinkPreviewOptions(is_disabled=True))
     await asyncio.sleep(300)
@@ -1307,7 +1304,7 @@ async def reset_group_callback(client, callback_query):
     text = generate_settings_text(updated, title, reset_done=True)
     buttons = [
         [InlineKeyboardButton("♻️ ʀᴇꜱᴇᴛ ꜱᴇᴛᴛɪɴɢꜱ", callback_data=f"reset_group_{grp_id}")],
-        [InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data", style=enums.ButtonStyle.DANGER)]
+        [InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data")]
     ]
     await callback_query.message.edit_text(text, reply_markup=InlineKeyboardMarkup(buttons), link_preview_options=LinkPreviewOptions(is_disabled=True))
 

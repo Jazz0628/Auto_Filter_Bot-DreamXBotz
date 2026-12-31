@@ -589,9 +589,9 @@ async def group_setting_buttons(grp_id):
                 InlineKeyboardButton('📂 Set Caption', callback_data=f'caption_setgs#{grp_id}'),
                 InlineKeyboardButton('🚫 Custom FSub', callback_data=f'fsub_setgs#{grp_id}'),
             ],[
-                InlineKeyboardButton("🗑 Delete Group", callback_data=f"delete_group_check#{grp_id}", style=enums.ButtonStyle.DANGER)
+                InlineKeyboardButton("🗑 Delete Group", callback_data=f"delete_group_check#{grp_id}")
             ],[
-                InlineKeyboardButton('❌ Close Settings', callback_data='close_data', style=enums.ButtonStyle.DANGER)
+                InlineKeyboardButton('❌ Close Settings', callback_data='close_data')
     ]]
     return buttons
 
@@ -797,16 +797,19 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
                 f"<u>Your Requested Files Are Here</u></b>"
             )
 
-        cap += "\n\n<blockquote>📁 ꜱᴇʟᴇᴄᴛ ʏᴏᴜʀ ꜰɪʟᴇ ʙᴇʟᴏᴡ:</blockquote>\n"
-        for idx, file in enumerate(files, start=start_idx):
-            fname = html.escape(clean_filename(getattr(file, "file_name", "") or ""))
-            fid = getattr(file, "file_id", "")
-            cap += (
-                f"<b>{idx}. "
-                f"<a href=\"https://t.me/{temp.U_NAME}?start=file_{chat_id}_{fid}\">"
-                f"[{get_size(file.file_size)}] {fname}"
-                f"</a></b>\n"
-            )
+        # In Button Mode the files are shown as inline buttons only, so the caption
+        # must NOT also list plain-text download links (otherwise both appear).
+        if not settings.get("button"):
+            cap += "\n\n<blockquote>📁 ꜱᴇʟᴇᴄᴛ ʏᴏᴜʀ ꜰɪʟᴇ ʙᴇʟᴏᴡ:</blockquote>\n"
+            for idx, file in enumerate(files, start=start_idx):
+                fname = html.escape(clean_filename(getattr(file, "file_name", "") or ""))
+                fid = getattr(file, "file_id", "")
+                cap += (
+                    f"<b>{idx}. "
+                    f"<a href=\"https://t.me/{temp.U_NAME}?start=file_{chat_id}_{fid}\">"
+                    f"[{get_size(file.file_size)}] {fname}"
+                    f"</a></b>\n"
+                )
         return cap
     except Exception as e:
         logger.error(f"Error in get_cap: {e}")

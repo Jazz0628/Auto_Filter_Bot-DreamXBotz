@@ -73,7 +73,8 @@ Telegram Auto-Filter + Streaming + Premium Subscription bot for **[Tamil Movies 
 ### Premium & Payments
 | Variable | Default | Notes |
 | :--- | :--- | :--- |
-| `OWNER_UPI_ID` | `mypayment@upi` | **⚠️ Set your real UPI ID here** (also falls back to `PAYMENT_ID` env var) |
+| `OWNER_UPI_ID` | `tmd-botz@ptaxis` | **⚠️ Set your real UPI ID here** (also falls back to `PAYMENT_ID` env var) |
+| `PAYMENT_SCREENSHOT_LNK` | `https://t.me/Jazzz0628` | Where users send their payment screenshot after paying |
 | `PAYMENT_PAGE` | `https://tamilmoviesdownload.github.io/payment-page` | External payment instructions page linked in menus & WebApps |
 | `PAYMENT_TYPE` | `UPI` | Label shown next to payment address in Payment WebApp |
 | `PREMIUM_PLANS` | `{"7":["₹",15],"30":["₹",39],"60":["₹",75],"90":["₹",110],"180":["₹",199],"365":["₹",360]}` | Optional JSON override `{"Days": ["Currency", Price]}` |

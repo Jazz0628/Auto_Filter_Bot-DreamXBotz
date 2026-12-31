@@ -70,7 +70,7 @@ async def handle_log_channel_menu(client, query):
 
     btn = [[
         InlineKeyboardButton('📝 Change Log', callback_data=f'changelog#{grp_id}'),
-        InlineKeyboardButton('🗑 Remove Log', callback_data=f'removelog#{grp_id}', style=enums.ButtonStyle.DANGER),
+        InlineKeyboardButton('🗑 Remove Log', callback_data=f'removelog#{grp_id}'),
     ],[
         InlineKeyboardButton('« Back', callback_data=f'grp_pm#{grp_id}')
     ]]
@@ -106,7 +106,7 @@ async def handle_forcesub_menu(client, query):
 
     btn = [[
         InlineKeyboardButton('➕ Set Force Sub', callback_data=f'set_fsub_ui#{grp_id}'),
-        InlineKeyboardButton('🗑 Remove FSub', callback_data=f'remove_fsub_ui#{grp_id}', style=enums.ButtonStyle.DANGER),
+        InlineKeyboardButton('🗑 Remove FSub', callback_data=f'remove_fsub_ui#{grp_id}'),
     ],[
         InlineKeyboardButton('« Back', callback_data=f'grp_pm#{grp_id}')
     ]]
@@ -137,7 +137,7 @@ async def handle_custom_caption_menu(client, query):
 
     btn = [[
         InlineKeyboardButton('📂 Set Caption', callback_data=f'changecaption#{grp_id}'),
-        InlineKeyboardButton('🗑 Remove Caption', callback_data=f'removecaption#{grp_id}', style=enums.ButtonStyle.DANGER)
+        InlineKeyboardButton('🗑 Remove Caption', callback_data=f'removecaption#{grp_id}')
     ],[
         InlineKeyboardButton('« Back', callback_data=f'grp_pm#{grp_id}')
     ]]
@@ -771,7 +771,7 @@ async def prompt_group_deletion(client, query):
 
         buttons = [
             [
-                InlineKeyboardButton('yes, delete', callback_data=f'delete_group#{grp_id}', style=enums.ButtonStyle.DANGER),  
+                InlineKeyboardButton('yes, delete', callback_data=f'delete_group#{grp_id}'),  
                 InlineKeyboardButton('cancel', callback_data=f'grp_pm#{grp_id}')
             ]
         ]

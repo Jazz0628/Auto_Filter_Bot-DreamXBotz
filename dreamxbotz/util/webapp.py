@@ -368,8 +368,8 @@ async def submit_payment_slip(request: web.Request) -> web.Response:
 
         bot_plan_name = get_plan_name(plan_days)
         btn = [[
-            InlineKeyboardButton("✅ Accept", callback_data=f"accept_payment-{user_id}-{plan_days}", style=enums.ButtonStyle.SUCCESS),
-            InlineKeyboardButton("❌ Reject", callback_data=f"reject_payment-{user_id}-{plan_days}", style=enums.ButtonStyle.DANGER),
+            InlineKeyboardButton("✅ Accept", callback_data=f"accept_payment-{user_id}-{plan_days}"),
+            InlineKeyboardButton("❌ Reject", callback_data=f"reject_payment-{user_id}-{plan_days}"),
         ]]
         safe_name = html.escape(user_name)
         text = (
