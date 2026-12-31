@@ -857,16 +857,22 @@ async def topsearch_callback(client, callback_query):
                 truncated_messages.append(msg[:32] + "...")
             else:
                 truncated_messages.append(msg)
-    keyboard = [truncated_messages[i:i+2] for i in range(0, len(truncated_messages), 2)]
-    reply_markup = ReplyKeyboardMarkup(
-        keyboard,
-        one_time_keyboard=True,
-        resize_keyboard=True,
-        placeholder="Most searches of the day"
+
+    if not truncated_messages:
+        await callback_query.answer("No top searches found.", show_alert=True)
+        return
+
+    formatted_list = "\n".join([f"{i+1}. <b>{msg}</b>" for i, msg in enumerate(truncated_messages)])
+    reply_text = (
+        "<b>📊 <u>Mᴏsᴛ Sᴇᴀʀᴄʜᴇᴅ Tᴏᴅᴀʏ</u></b>\n\n"
+        f"{formatted_list}\n\n"
+        "💡 <i>Tip: Tap on any movie name above to copy it instantly!</i>"
     )
     await callback_query.message.reply_text(
-        "<b>📊 <u>Mᴏsᴛ Sᴇᴀʀᴄʜᴇᴅ Tᴏᴅᴀʏ</u></b>\n\n💡 <i>Tip: Click on the movie name to copy it instantly!</i>",
-        reply_markup=reply_markup
+        reply_text,
+        reply_markup=InlineKeyboardMarkup(
+            [[InlineKeyboardButton("🔍 ꜱᴇᴀʀᴄʜ ʏᴏᴜʀ ᴍᴏᴠɪᴇ", switch_inline_query_current_chat="")]]
+        )
     )
     await callback_query.answer()
 
