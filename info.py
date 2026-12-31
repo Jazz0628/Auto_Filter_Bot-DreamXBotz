@@ -136,7 +136,7 @@ COVERX = is_enabled(environ.get('COVERX', "True"), True)
 PROTECT_CONTENT = is_enabled(environ.get('PROTECT_CONTENT', "False"), False)
 PM_SEARCH = is_enabled(environ.get('PM_SEARCH', "True"), True)
 EMOJI_MODE = is_enabled(environ.get('EMOJI_MODE', "True"), True)
-BUTTON_MODE = is_enabled(environ.get('BUTTON_MODE', "False"), False)
+BUTTON_MODE = is_enabled(environ.get('BUTTON_MODE', "True"), True)
 P_TTI_SHOW_OFF = is_enabled(environ.get('P_TTI_SHOW_OFF', "False"), False)
 MAX_BTN = is_enabled(environ.get('MAX_BTN', "True"), True)
 NO_RESULTS_MSG = is_enabled(environ.get("NO_RESULTS_MSG", "True"), True)
@@ -266,7 +266,7 @@ PAYMENT_TYPE = environ.get("PAYMENT_TYPE", "UPI")  # e.g. "UPI", "Crypto (TRC20)
 # 9. SERVER, STREAMING & WEB SETTINGS
 # ==============================================================================
 # Streaming Mode (Keep False on Render free tier to conserve bandwidth)
-STREAM_MODE = is_enabled(environ.get('STREAM_MODE', "False"), False)
+STREAM_MODE = is_enabled(environ.get('STREAM_MODE', "True"), True)
 PREMIUM_STREAM_MODE = is_enabled(environ.get('PREMIUM_STREAM_MODE', "False"), False)
 
 # Server Binding & Host Configuration
