@@ -10,6 +10,10 @@ import re
 from functools import lru_cache
 
 # Canonical language names and their lowercase release aliases (full names + abbreviations)
+# Abbreviations are the common 3-letter release tags seen in filenames such as
+# 'Movie.2026.1080p.ENG.HIN.TAM.mkv'. Ambiguous short tokens that collide with
+# ordinary English words or names (e.g. 'nor', 'sin', 'fin', 'dan') are omitted
+# so language detection stays reliable across '.', '_', '-' and ' ' separators.
 LANGUAGE_ALIASES = {
     "English": ("english", "eng"),
     "Hindi": ("hindi", "hin"),
@@ -29,10 +33,31 @@ LANGUAGE_ALIASES = {
     "German": ("german", "ger", "deu"),
     "Spanish": ("spanish", "spa"),
     "Russian": ("russian", "rus"),
-    "Chinese": ("chinese", "chi"),
+    "Chinese": ("chinese", "chi", "mandarin", "cantonese"),
     "Portuguese": ("portuguese", "por"),
     "Italian": ("italian", "ita"),
     "Thai": ("thai",),
+    "Odia": ("odia", "oriya", "ori"),
+    "Assamese": ("assamese", "asm"),
+    "Nepali": ("nepali", "nep"),
+    "Sinhala": ("sinhala", "sinhalese"),
+    "Turkish": ("turkish", "tur"),
+    "Dutch": ("dutch", "dut", "nld"),
+    "Polish": ("polish",),
+    "Swedish": ("swedish", "swe"),
+    "Indonesian": ("indonesian",),
+    "Vietnamese": ("vietnamese", "vie"),
+    "Filipino": ("filipino", "tagalog", "tgl"),
+    "Persian": ("persian", "farsi", "fas"),
+    "Hebrew": ("hebrew", "heb"),
+    "Czech": ("czech", "cze", "ces"),
+    "Danish": ("danish",),
+    "Finnish": ("finnish",),
+    "Norwegian": ("norwegian",),
+    "Greek": ("greek", "gre", "ell"),
+    "Hungarian": ("hungarian", "hun"),
+    "Romanian": ("romanian", "rum", "ron"),
+    "Ukrainian": ("ukrainian", "ukr"),
 }
 
 _ALIAS_TO_CANON = {
@@ -43,30 +68,38 @@ _ALIAS_TO_CANON = {
 
 # Longest aliases first so full names match before abbreviations
 _ALL_ALIASES_SORTED = sorted(_ALIAS_TO_CANON.keys(), key=len, reverse=True)
+
+# Word-boundary detection that also treats '_' as a separator (unlike \b, which
+# counts '_' as a word character). Dots, hyphens, underscores and spaces all act
+# as boundaries, so '.ENG.', '-TAM-', ' HIN ' and '_MAL_' match, while embedded
+# text like 'englishman' or 'tamarind' never does.
+_LANG_BOUNDARY_L = r"(?<![A-Za-z0-9])"
+_LANG_BOUNDARY_R = r"(?![A-Za-z0-9])"
+
 _LANG_TOKEN_RE = re.compile(
-    r"\b(?:" + "|".join(_ALL_ALIASES_SORTED) + r")\b", re.IGNORECASE
+    _LANG_BOUNDARY_L + r"(?:" + "|".join(_ALL_ALIASES_SORTED) + r")" + _LANG_BOUNDARY_R,
+    re.IGNORECASE,
 )
 
-# alias (lowercase) -> (field_pattern, caption_audio_line_patterns)
+# alias (lowercase) -> (field_pattern, caption_audio_line_patterns, inner_body)
 # Caption matching is restricted to the audio line (🔊 ... or Audio: ...) so 💬 subtitle
 # languages in legacy documents do not get mistaken for audio languages.
 _LANG_QUERY_PATTERNS = {}
 for _canon, _aliases in LANGUAGE_ALIASES.items():
     _body = r"(?:" + "|".join(sorted(_aliases, key=len, reverse=True)) + r")"
-    _field_pat = rf"\b{_body}\b"
+    _field_pat = rf"{_LANG_BOUNDARY_L}{_body}{_LANG_BOUNDARY_R}"
     _cap_pats = [
-        rf"🔊[^\n\r]*\b{_body}\b",
-        rf"Audio\s*[:\-][^\n\r]*\b{_body}\b",
+        rf"🔊[^\n\r]*{_LANG_BOUNDARY_L}{_body}{_LANG_BOUNDARY_R}",
+        rf"Audio\s*[:\-][^\n\r]*{_LANG_BOUNDARY_L}{_body}{_LANG_BOUNDARY_R}",
     ]
     for _alias in _aliases:
-        _LANG_QUERY_PATTERNS[_alias] = (_field_pat, _cap_pats)
+        _LANG_QUERY_PATTERNS[_alias] = (_field_pat, _cap_pats, _body)
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _AUDIO_EMOJI_LINE_RE = re.compile(r"🔊[^\n\r]*")
 _AUDIO_LABEL_LINE_RE = re.compile(
     r"(?:^|\n)\s*(?:🎧\s*)?Audio\s*[:\-]\s*([^\n\r]+)", re.IGNORECASE
 )
-_NON_TITLE_LINE_PREFIXES = ("💬", "🎬", "⏳", "🔊", "🎞", "📺", "🔗", "📥")
 
 
 def _canonical_languages_in(text: str) -> list:
@@ -78,22 +111,32 @@ def _canonical_languages_in(text: str) -> list:
     return found
 
 
-def _first_title_line(clean_caption: str) -> str:
+def _caption_plain_lines(clean_caption: str) -> str:
+    """
+    Return the caption text with subtitle (💬) lines removed, so a plain caption
+    like 'English, Hindi' can contribute audio languages without ever pulling in
+    💬 subtitle languages.
+    """
+    kept = []
     for line in (clean_caption or "").splitlines():
-        stripped = line.strip()
-        if stripped and not stripped.startswith(_NON_TITLE_LINE_PREFIXES):
-            return stripped
-    return ""
+        if line.strip().startswith("💬"):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
 
 
-def extract_audio_from_caption(caption: str, file_name: str = "") -> str:
+def _caption_audio_languages(clean_caption: str) -> list:
     """
-    Extract the audio language list from caption (preferring the 🔊 line so 💬 subtitle
-    languages are not mixed in), falling back to Audio: lines and filename tags.
-    Returns a canonical string like 'Tamil, Hindi, English' or '' if unknown.
-    """
-    clean_caption = html.unescape(_TAG_RE.sub(" ", str(caption or "")))
+    Extract the audio language list declared inside the existing caption.
 
+    Order of preference:
+      1. the 🔊 speaker line (so 💬 subtitle languages are never mixed in),
+      2. an explicit 'Audio: ...' line,
+      3. the remaining caption text (subtitle lines stripped out).
+
+    Returns a list of canonical language names in the order they appear
+    (may be empty).
+    """
     # 1) Speaker emoji line: 🔊 English, Hindi, Korean
     m = _AUDIO_EMOJI_LINE_RE.search(clean_caption)
     if m:
@@ -103,34 +146,53 @@ def extract_audio_from_caption(caption: str, file_name: str = "") -> str:
         ).strip()
         langs = _canonical_languages_in(line)
         if langs:
-            return ", ".join(langs)
-        if re.search(r"\bdual\b", line, re.IGNORECASE):
-            return "Dual Audio"
-        if re.search(r"\bmulti\b", line, re.IGNORECASE):
-            return "Multi Audio"
+            return langs
 
     # 2) Explicit 'Audio: ...' line
     m2 = _AUDIO_LABEL_LINE_RE.search(clean_caption)
     if m2:
         langs = _canonical_languages_in(m2.group(1))
         if langs:
-            return ", ".join(langs)
+            return langs
 
-    # 3) Filename language tags (e.g. 'Tamil + Hindi + Eng' or '.English.Hindi.')
-    sources = [str(file_name or "")]
-    first_line = _first_title_line(clean_caption)
-    if first_line:
-        sources.append(first_line)
-    for src in sources:
-        if not src.strip():
-            continue
-        langs = _canonical_languages_in(src)
-        if langs:
-            return ", ".join(langs)
-        if re.search(r"\bdual\b", src, re.IGNORECASE):
-            return "Dual Audio"
-        if re.search(r"\bmulti\b", src, re.IGNORECASE):
-            return "Multi Audio"
+    # 3) Plain caption text (subtitle lines excluded).
+    return _canonical_languages_in(_caption_plain_lines(clean_caption))
+
+
+def extract_audio_from_caption(caption: str, file_name: str = "") -> str:
+    """
+    Extract the audio language list from the caption and merge it with the
+    languages detected from the actual file name.
+
+    Languages already mentioned in the existing caption are always preserved
+    (and keep their original order). Any additional languages found in the
+    file name are appended afterwards without creating duplicates.
+
+    Returns a canonical string such as 'English, Hindi, Tamil' or '' if
+    nothing is known.
+    """
+    clean_caption = html.unescape(_TAG_RE.sub(" ", str(caption or "")))
+
+    # Languages declared by the existing caption (🔊 line, Audio: line, or text).
+    caption_langs = _caption_audio_languages(clean_caption)
+
+    # Languages detected from the actual file name.
+    filename_langs = _canonical_languages_in(str(file_name or ""))
+
+    # Merge: caption languages first (order preserved), then filename extras.
+    merged = list(caption_langs)
+    for lang in filename_langs:
+        if lang not in merged:
+            merged.append(lang)
+    if merged:
+        return ", ".join(merged)
+
+    # No explicit language list anywhere: honour Dual/Multi Audio markers.
+    audio_markers = clean_caption + " " + str(file_name or "")
+    if re.search(r"\bdual\b", audio_markers, re.IGNORECASE):
+        return "Dual Audio"
+    if re.search(r"\bmulti\b", audio_markers, re.IGNORECASE):
+        return "Multi Audio"
 
     return ""
 
@@ -141,10 +203,10 @@ def _compile_ci(pattern: str):
 
 
 def _audio_word_or(body_pattern: str) -> dict:
-    field_regex = _compile_ci(rf"\b{body_pattern}\b")
+    field_regex = _compile_ci(_LANG_BOUNDARY_L + body_pattern + _LANG_BOUNDARY_R)
     cap_regexes = [
-        _compile_ci(rf"🔊[^\n\r]*\b{body_pattern}\b"),
-        _compile_ci(rf"Audio\s*[:\-][^\n\r]*\b{body_pattern}\b"),
+        _compile_ci(rf"🔊[^\n\r]*{_LANG_BOUNDARY_L}{body_pattern}{_LANG_BOUNDARY_R}"),
+        _compile_ci(rf"Audio\s*[:\-][^\n\r]*{_LANG_BOUNDARY_L}{body_pattern}{_LANG_BOUNDARY_R}"),
     ]
     return {
         "$or": [
@@ -162,8 +224,7 @@ def _word_to_mongo_or(word: str, use_caption_filter: bool) -> dict:
         # Language searches match stored audio field + filename + caption audio lines only.
         # Caption audio lines are included so pre-existing documents (indexed before
         # 'audio' field existed) match immediately without false-matching 💬 subtitles.
-        field_pat, _ = _LANG_QUERY_PATTERNS[cleaned]
-        inner_body = field_pat[2:-2]  # strip leading '\b' and trailing '\b'
+        _field_pat, _cap_pats, inner_body = _LANG_QUERY_PATTERNS[cleaned]
         return _audio_word_or(inner_body)
     if cleaned in ("dual", "multi"):
         return _audio_word_or(cleaned)
