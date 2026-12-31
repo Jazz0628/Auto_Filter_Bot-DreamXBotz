@@ -16,7 +16,7 @@ from dreamxbotz.util.webapp import get_telegram_webapp_url
 from pyrogram import Client, filters, enums, StopPropagation
 from pyrogram.errors import FloodWait, MediaEmpty, UserNotParticipant, ChannelInvalid, PeerIdInvalid, UserIsBlocked, InputUserDeactivated
 from database.ia_filterdb import Media, Media2, get_file_details, unpack_new_file_id, get_bad_files, save_file, backfill_audio_fields
-from dreamxbotz.util.audio import get_doc_audio, build_delivery_caption
+from dreamxbotz.util.audio import get_doc_audio, build_file_delivery_caption
 from database.users_chats_db import db
 from info import (
     LOG_CHANNEL, IMDB_TEMPLATE, IS_VERIFY, TUTORIAL, TUTORIAL_2, TUTORIAL_3, EMOJI_MODE, REACTIONS,
@@ -91,13 +91,11 @@ async def start(client, message):
             return         
         if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
             buttons = [[
-                        InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true')
-                    ],[
-                        InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)
+                        InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)
                     ]]
             _webapp_url = get_telegram_webapp_url()
             if _webapp_url:
-                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url))])
+                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url), style=enums.ButtonStyle.PRIMARY)])
             reply_markup = InlineKeyboardMarkup(buttons)
             await message.reply(script.GSTART_TXT.format(message.from_user.mention if message.from_user else message.chat.title, temp.U_NAME, temp.B_NAME), reply_markup=reply_markup, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
@@ -112,16 +110,15 @@ async def start(client, message):
             await client.send_message(LOG_CHANNEL, script.LOG_TEXT_P.format(message.from_user.id, message.from_user.mention))
         if len(message.command) != 2:
             buttons = [
-                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true')],
+                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)],
                 [InlineKeyboardButton('Hᴇʟᴘ 📢', callback_data='help'),
                  InlineKeyboardButton('Aʙᴏᴜᴛ 💌', callback_data='about')],
                 [InlineKeyboardButton('Mᴏꜱᴛ Sᴇᴀʀᴄʜ 🔎', callback_data='topsearch'),
                  InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info')],
-                [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)],
             ]
             _webapp_url = get_telegram_webapp_url()
             if _webapp_url:
-                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url))])
+                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url), style=enums.ButtonStyle.PRIMARY)])
             reply_markup = InlineKeyboardMarkup(buttons)
             current_time = datetime.now(TZ)
             curr_time = current_time.hour        
@@ -157,16 +154,15 @@ async def start(client, message):
 
         if len(message.command) == 2 and message.command[1] in ["subscribe", "error", "okay", "help"]:
             buttons = [
-                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true')],
+                [InlineKeyboardButton('★ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ★', url=f'https://t.me/{temp.U_NAME}?startgroup=true', style=enums.ButtonStyle.SUCCESS)],
                 [InlineKeyboardButton('Hᴇʟᴘ 📢', callback_data='help'),
                  InlineKeyboardButton('Aʙᴏᴜᴛ 💌', callback_data='about')],
                 [InlineKeyboardButton('Mᴏꜱᴛ Sᴇᴀʀᴄʜ 🔎', callback_data='topsearch'),
                  InlineKeyboardButton('Pʀᴇᴍɪᴜᴍ 🎫', callback_data='premium_info')],
-                [InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)],
             ]
             _webapp_url = get_telegram_webapp_url()
             if _webapp_url:
-                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url))])
+                buttons.append([InlineKeyboardButton('🎬 Open Mini WebApp', web_app=WebAppInfo(url=_webapp_url), style=enums.ButtonStyle.PRIMARY)])
             reply_markup = InlineKeyboardMarkup(buttons)
             current_time = datetime.now(TZ)
             curr_time = current_time.hour        
@@ -391,7 +387,7 @@ async def start(client, message):
                     audio_info = get_doc_audio(files1)
                     settings = await get_settings(int(grp_id))
                     DREAMX_CAPTION = settings.get('caption', CUSTOM_FILE_CAPTION)
-                    f_caption = build_delivery_caption(DREAMX_CAPTION, title, size, f_caption, audio_info)
+                    f_caption = build_file_delivery_caption(UPDATE_CHNL_LNK, title, audio_info)
                     btn = await stream_buttons(message.from_user.id, file_id)
                     if files1.file_type == 'video':
                         msg = await client.send_video(
@@ -399,6 +395,7 @@ async def start(client, message):
                             video=file_id,
                             caption=f_caption,
                             video_cover=cover,
+                            parse_mode=enums.ParseMode.HTML,
                             protect_content=settings.get('file_secure', PROTECT_CONTENT),
                             reply_markup=InlineKeyboardMarkup(btn)
                         )
@@ -407,6 +404,7 @@ async def start(client, message):
                             chat_id=message.from_user.id,
                             file_id=file_id,
                             caption=f_caption,
+                            parse_mode=enums.ParseMode.HTML,
                             protect_content=settings.get('file_secure', PROTECT_CONTENT),
                             reply_markup=InlineKeyboardMarkup(btn)
                         )
@@ -461,8 +459,8 @@ async def start(client, message):
                 settings = await get_settings(int(grp_id))
                 DREAMX_CAPTION = settings.get('caption', CUSTOM_FILE_CAPTION)
                 fallback_audio = get_doc_audio({"file_name": file.file_name, "caption": msg.caption or ""})
-                f_caption = build_delivery_caption(DREAMX_CAPTION, title, size, "", fallback_audio)
-                await msg.edit_caption(f_caption, reply_markup=InlineKeyboardMarkup(btn))
+                f_caption = build_file_delivery_caption(UPDATE_CHNL_LNK, title, fallback_audio)
+                await msg.edit_caption(f_caption, parse_mode=enums.ParseMode.HTML, reply_markup=InlineKeyboardMarkup(btn))
                 k = await msg.reply(script.DEL_MSG.format(get_time(DELETE_TIME)), parse_mode=enums.ParseMode.HTML)
                 await asyncio.sleep(DELETE_TIME)
                 await msg.delete()
@@ -483,7 +481,7 @@ async def start(client, message):
         audio_info = get_doc_audio(files)
         settings = await get_settings(int(grp_id))
         DREAMX_CAPTION = settings.get('caption', CUSTOM_FILE_CAPTION)
-        f_caption = build_delivery_caption(DREAMX_CAPTION, title, size, f_caption, audio_info)
+        f_caption = build_file_delivery_caption(UPDATE_CHNL_LNK, title, audio_info)
         btn = await stream_buttons(message.from_user.id, file_id)
         if files.file_type == 'video':
             msg = await client.send_video(
@@ -491,6 +489,7 @@ async def start(client, message):
                 video=file_id,
                 caption=f_caption,
                 video_cover=cover,
+                parse_mode=enums.ParseMode.HTML,
                 protect_content=settings.get('file_secure', PROTECT_CONTENT),
                 reply_markup=InlineKeyboardMarkup(btn)
             )
@@ -499,6 +498,7 @@ async def start(client, message):
                 chat_id=message.from_user.id,
                 file_id=file_id,
                 caption=f_caption,
+                parse_mode=enums.ParseMode.HTML,
                 protect_content=settings.get('file_secure', PROTECT_CONTENT),
                 reply_markup=InlineKeyboardMarkup(btn)
             )
@@ -518,28 +518,23 @@ async def start(client, message):
 
 async def stream_buttons(user_id: int, file_id: str):
     watch_dl = InlineKeyboardButton('🚀 ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ 🖥️', callback_data=f'generate_stream_link:{file_id}')
-    info_btn = InlineKeyboardButton('🎧 Audio & Subtitles', callback_data=f'extract_data:{file_id}')
     locked_watch = InlineKeyboardButton('🔒 Watch Online (Premium)', callback_data='prestream')
-    locked_info = InlineKeyboardButton('🔒 Audio Info (Premium)', callback_data='prestream')
     join_btn = InlineKeyboardButton('📌 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ 📌', url=UPDATE_CHNL_LNK)
 
     if STREAM_MODE and not PREMIUM_STREAM_MODE:
         return [
             [watch_dl],
-            [info_btn],
             [join_btn],
         ]
     elif STREAM_MODE and PREMIUM_STREAM_MODE:
         if not await db.has_premium_access(user_id):
             return [
                 [locked_watch],
-                [locked_info],
                 [InlineKeyboardButton('💎 Unlock with Premium', callback_data='premium_info')],
                 [join_btn],
             ]
         return [
             [watch_dl],
-            [info_btn],
             [join_btn],
         ]
     else:

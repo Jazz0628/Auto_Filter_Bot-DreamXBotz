@@ -268,3 +268,24 @@ def build_delivery_caption(template, file_name="", file_size="", file_caption=""
     if not caption and audio:
         caption = f"🔊 <b>{html.escape(audio)}</b>"
     return caption
+
+
+def build_file_delivery_caption(channel_url, file_name="", audio_languages="") -> str:
+    """
+    Build the file delivery caption in the fixed HTML structure:
+
+        <a href="{channel_url}">📁 {file_name}</a>
+
+        🔊 Audio: <code>{audio_languages}</code>
+
+    Dynamic values (file name, audio languages, channel URL) are preserved and
+    HTML-escaped so Telegram's HTML parser renders them correctly.
+    """
+    url = html.escape(str(channel_url or "").strip(), quote=True)
+    name = html.escape(str(file_name or "").strip())
+    audio = html.escape(str(audio_languages or "").strip())
+
+    caption = f'<a href="{url}">📁 {name}</a>'
+    if audio:
+        caption += f"\n\n🔊 Audio: <code>{audio}</code>"
+    return caption

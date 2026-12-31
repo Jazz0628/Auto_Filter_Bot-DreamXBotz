@@ -11,18 +11,18 @@
     <style>
         :root {
             --bg: #141414;
-            --bg2: #0b0b0b;
+            --bg2: #000000;
             --card: #181818;
             --card2: #242424;
             --border: rgba(255,255,255,0.09);
-            --accent: #ff4d3d;
-            --accent-hover: #ff6352;
-            --accent2: #ff9f1c;
+            --accent: #e50914;
+            --accent-hover: #f6121d;
+            --accent2: #e50914;
             --gold: #46d369;
-            --star: #f5c518;
+            --star: #b3b3b3;
             --text: #ffffff;
-            --text2: #d2d2d2;
-            --text3: #8c8c8c;
+            --text2: #b3b3b3;
+            --text3: #808080;
             --radius: 10px;
             --radius-sm: 6px;
         }
@@ -57,10 +57,10 @@
         }
         .brand-mark {
             width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-            background: linear-gradient(135deg, #ff4d3d 0%, #ff9f1c 100%);
+            background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
             display: flex; align-items: center; justify-content: center;
             font-weight: 900; font-size: 16px; color: #fff;
-            box-shadow: 0 4px 14px rgba(255, 77, 61, 0.45);
+            box-shadow: 0 4px 14px rgba(229, 9, 20, 0.45);
             letter-spacing: -0.5px;
         }
         .nav-logo {
@@ -127,7 +127,7 @@
         }
         .search-field-wrap:focus-within {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 77, 61, 0.2);
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
         }
         .search-field-wrap svg { color: var(--text3); flex-shrink: 0; }
         .search-field {
@@ -201,14 +201,14 @@
             text-transform: uppercase; color: var(--text2); margin-bottom: 8px;
         }
         .hero-n-badge {
-            background: linear-gradient(135deg, #ff4d3d, #ff9f1c); color: #fff;
+            background: linear-gradient(135deg, #e50914, #b20710); color: #fff;
             padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 800; letter-spacing: 1px;
         }
         .nav-premium-btn {
             display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
-            background: linear-gradient(135deg, #ff4d3d, #ff9f1c); color: #fff;
+            background: linear-gradient(135deg, #e50914, #b20710); color: #fff;
             font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 99px;
-            box-shadow: 0 4px 14px rgba(255, 77, 61, 0.3); white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(229, 9, 20, 0.3); white-space: nowrap;
         }
         .hero-title {
             font-size: clamp(24px, 6.5vw, 48px); font-weight: 900;
@@ -282,11 +282,11 @@
             padding: 8px 18px 16px;
             scroll-snap-type: x mandatory; scroll-padding: 0 18px;
             cursor: grab; scrollbar-width: thin;
-            scrollbar-color: rgba(255,77,61,0.4) transparent;
+            scrollbar-color: rgba(229,9,20,0.4) transparent;
         }
         .poster-scroll:active { cursor: grabbing; }
         .poster-scroll::-webkit-scrollbar { height: 4px; }
-        .poster-scroll::-webkit-scrollbar-thumb { background: rgba(255,77,61,0.4); border-radius: 2px; }
+        .poster-scroll::-webkit-scrollbar-thumb { background: rgba(229,9,20,0.4); border-radius: 2px; }
         @media (pointer: coarse) {
             .poster-scroll { scrollbar-width: none; }
             .poster-scroll::-webkit-scrollbar { display: none; }
@@ -349,7 +349,7 @@
         }
         .poster-type-badge {
             position: absolute; bottom: 6px; left: 6px;
-            background: rgba(255, 77, 61, 0.9); color: #fff;
+            background: rgba(229, 9, 20, 0.9); color: #fff;
             font-size: 9px; font-weight: 800; padding: 2px 6px;
             border-radius: 3px; text-transform: uppercase; letter-spacing: 0.6px;
         }
@@ -460,7 +460,7 @@
         }
         .file-item-get {
             width: 32px; height: 32px; flex-shrink: 0;
-            background: rgba(255,77,61,0.16); border-radius: 50%;
+            background: rgba(229,9,20,0.16); border-radius: 50%;
             display: flex; align-items: center; justify-content: center; color: var(--accent);
         }
         .modal-loading { text-align: center; padding: 36px 20px; color: var(--text3); font-size: 14px; }

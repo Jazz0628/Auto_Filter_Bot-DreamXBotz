@@ -9,22 +9,22 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: #0b0d13;
-            --card: #141822;
-            --card2: #1b2030;
+            --bg: #000000;
+            --card: #141414;
+            --card2: #1f1f1f;
             --border: rgba(255,255,255,0.08);
-            --accent: #ff4d3d;
-            --accent2: #ff9f1c;
-            --grad: linear-gradient(135deg, #ff4d3d 0%, #ff9f1c 100%);
+            --accent: #e50914;
+            --accent2: #e50914;
+            --grad: linear-gradient(135deg, #e50914 0%, #b20710 100%);
             --green: #22c55e;
-            --text: #f8fafc;
-            --text2: #cbd5e1;
-            --muted: #8b93a7;
+            --text: #ffffff;
+            --text2: #b3b3b3;
+            --muted: #808080;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: radial-gradient(ellipse at 50% -10%, rgba(255,77,61,0.18) 0%, transparent 55%), var(--bg);
+            background: radial-gradient(ellipse at 50% -10%, rgba(229,9,20,0.18) 0%, transparent 55%), var(--bg);
             color: var(--text);
             min-height: 100vh;
             padding: 0 16px 40px;
@@ -38,7 +38,7 @@
             width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 17px; color: #fff; flex-shrink: 0;
-            box-shadow: 0 6px 20px rgba(255,77,61,0.35);
+            box-shadow: 0 6px 20px rgba(229,9,20,0.35);
         }
         .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
@@ -54,8 +54,8 @@
         #app-content { display: none; }
 
         .hero-card {
-            background: linear-gradient(145deg, rgba(255,77,61,0.14), rgba(255,159,28,0.06) 50%, rgba(20,24,34,0.9));
-            border: 1px solid rgba(255,77,61,0.25); border-radius: 18px; padding: 18px;
+            background: linear-gradient(145deg, rgba(229,9,20,0.14), rgba(229,9,20,0.06) 50%, rgba(20,20,20,0.9));
+            border: 1px solid rgba(229,9,20,0.25); border-radius: 18px; padding: 18px;
             display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
         }
         .profile-pic {
@@ -84,15 +84,15 @@
             font-family: inherit; transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
         }
         .plan-card:active { transform: scale(0.98); }
-        .plan-card:hover { border-color: rgba(255,77,61,0.5); background: var(--card2); }
-        .plan-card.best { border-color: rgba(255,159,28,0.55); background: linear-gradient(135deg, rgba(255,159,28,0.10), var(--card)); }
+        .plan-card:hover { border-color: rgba(229,9,20,0.5); background: var(--card2); }
+        .plan-card.best { border-color: rgba(229,9,20,0.55); background: linear-gradient(135deg, rgba(229,9,20,0.10), var(--card)); }
         .plan-left { display: flex; flex-direction: column; gap: 3px; }
         .plan-label { font-size: 15px; font-weight: 700; }
         .plan-days { font-size: 11px; color: var(--muted); }
         .plan-price { font-size: 18px; font-weight: 800; color: var(--accent2); }
         .best-tag {
             font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
-            background: rgba(255,159,28,0.18); color: var(--accent2); margin-left: 6px; vertical-align: middle;
+            background: rgba(229,9,20,0.18); color: var(--accent2); margin-left: 6px; vertical-align: middle;
         }
 
         .benefits { margin-top: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
@@ -103,7 +103,7 @@
         .card-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
         .selected-banner {
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255,77,61,0.10); border: 1px solid rgba(255,77,61,0.25);
+            background: rgba(229,9,20,0.10); border: 1px solid rgba(229,9,20,0.25);
             border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; font-size: 14px;
         }
         .qr-wrap {
@@ -114,12 +114,12 @@
         .instruction-text { font-size: 13px; color: var(--text2); text-align: center; line-height: 1.55; margin-bottom: 14px; }
 
         .copy-box {
-            background: var(--bg); border: 1px dashed rgba(255,159,28,0.45); border-radius: 12px;
+            background: var(--bg); border: 1px dashed rgba(229,9,20,0.45); border-radius: 12px;
             padding: 13px 14px; margin: 12px 0 16px; display: flex; align-items: center;
             justify-content: space-between; cursor: pointer; word-break: break-all; gap: 10px;
         }
         .copy-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 600; color: var(--accent2); }
-        .copy-tag { font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0; background: rgba(255,77,61,0.12); padding: 4px 9px; border-radius: 8px; }
+        .copy-tag { font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0; background: rgba(229,9,20,0.12); padding: 4px 9px; border-radius: 8px; }
 
         .action-btn, .ghost-btn, .outline-link {
             display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px 16px;
@@ -127,11 +127,11 @@
             cursor: pointer; text-decoration: none; margin-top: 10px; transition: opacity 0.2s, transform 0.1s;
         }
         .action-btn:active, .ghost-btn:active { transform: scale(0.98); }
-        .action-btn { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(255,77,61,0.28); }
+        .action-btn { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(229,9,20,0.28); }
         .action-btn.green { background: var(--green); color: #fff; box-shadow: 0 8px 24px rgba(34,197,94,0.25); }
         .action-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .ghost-btn { background: transparent; color: var(--text2); border: 1px solid var(--border); }
-        .outline-link { background: var(--card); color: var(--accent2); border: 1px solid rgba(255,159,28,0.3); font-size: 13px; padding: 12px; }
+        .outline-link { background: var(--card); color: var(--accent2); border: 1px solid rgba(229,9,20,0.3); font-size: 13px; padding: 12px; }
 
         .upload-drop {
             display: block; background: var(--bg); border: 2px dashed rgba(255,255,255,0.15);
@@ -251,11 +251,11 @@
     </div>
 
     <script>
-        const FALLBACK_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23ff4d3d'/%3E%3Ccircle cx='40' cy='30' r='16' fill='%23fff'/%3E%3Cellipse cx='40' cy='70' rx='26' ry='20' fill='%23fff'/%3E%3C/svg%3E";
+        const FALLBACK_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23e50914'/%3E%3Ccircle cx='40' cy='30' r='16' fill='%23fff'/%3E%3Cellipse cx='40' cy='70' rx='26' ry='20' fill='%23fff'/%3E%3C/svg%3E";
 
         const tg = window.Telegram.WebApp;
         tg.expand();
-        try { tg.setHeaderColor('#0b0d13'); tg.setBackgroundColor('#0b0d13'); } catch (e) {}
+        try { tg.setHeaderColor('#000000'); tg.setBackgroundColor('#000000'); } catch (e) {}
 
         if (!tg.initData) {
             document.getElementById('block-screen').style.display = 'block';
