@@ -42,6 +42,10 @@
       "description": "Storage/log channel ID used for streaming links, usually starts with -100.",
       "required": false
     },
+    "NO_RESULT_LOG": {
+      "description": "Dedicated channel ID for 'No Result Found' notifications, separate from LOG_CHANNEL. Usually starts with -100.",
+      "required": false
+    },
     "CHANNELS": {
       "description": "Channel IDs/usernames for auto-indexing. Separate multiple values by spaces.",
       "required": false

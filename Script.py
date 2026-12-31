@@ -279,6 +279,16 @@ Nᴀᴍᴇ : {1}
 
 Mᴇꜱꜱᴀɢᴇ : <b>{2}</b>"""
 
+    NO_RESULT_ADMIN_TXT = """❌ <b>NO RESULT FOUND</b>
+
+🎬 <b>Movie/File:</b> <code>{0}</code>
+
+👤 <b>User:</b> {1}"""
+
+    ADDED_SUCCESS_USER_TXT = """✅ <b>Good news! Your requested file has been added successfully.</b>
+
+🎬 <b>File:</b> <code>{0}</code>"""
+
     CAPTION = """<b><a href="https://t.me/tamilmoviesdownloadtorrent">{file_name}</a></b>
 
 <blockquote>

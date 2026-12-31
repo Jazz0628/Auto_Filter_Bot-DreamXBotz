@@ -6,6 +6,7 @@ import random
 import asyncio
 import string
 import sys
+import html
 from .pmfilter import auto_filter 
 from Script import script
 from datetime import datetime, timedelta
@@ -862,7 +863,7 @@ async def topsearch_callback(client, callback_query):
         await callback_query.answer("No top searches found.", show_alert=True)
         return
 
-    formatted_list = "\n".join([f"{i+1}. <b>{msg}</b>" for i, msg in enumerate(truncated_messages)])
+    formatted_list = "\n".join([f"{i+1}. <code>{html.escape(msg)}</code>" for i, msg in enumerate(truncated_messages)])
     reply_text = (
         "<b>📊 <u>Mᴏsᴛ Sᴇᴀʀᴄʜᴇᴅ Tᴏᴅᴀʏ</u></b>\n\n"
         f"{formatted_list}\n\n"
@@ -870,9 +871,7 @@ async def topsearch_callback(client, callback_query):
     )
     await callback_query.message.reply_text(
         reply_text,
-        reply_markup=InlineKeyboardMarkup(
-            [[InlineKeyboardButton("🔍 ꜱᴇᴀʀᴄʜ ʏᴏᴜʀ ᴍᴏᴠɪᴇ", switch_inline_query_current_chat="")]]
-        )
+        parse_mode=enums.ParseMode.HTML
     )
     await callback_query.answer()
 

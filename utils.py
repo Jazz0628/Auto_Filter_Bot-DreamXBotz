@@ -5,7 +5,8 @@ import html
 import os
 import random
 import string
-from info import ULTRA_FAST_MODE, MAX_LIST_ELM, BAD_WORDS, LONG_IMDB_DESCRIPTION, IS_VERIFY, MAX_B_TN, TUTORIAL, TUTORIAL_2, TUTORIAL_3, LOG_CHANNEL, TMDB_ON_SEARCH
+from datetime import datetime
+from info import ULTRA_FAST_MODE, MAX_LIST_ELM, BAD_WORDS, LONG_IMDB_DESCRIPTION, IS_VERIFY, MAX_B_TN, TUTORIAL, TUTORIAL_2, TUTORIAL_3, LOG_CHANNEL, TMDB_ON_SEARCH, TZ
 from imdbkit import IMDBKit # pyrefly: ignore 
 import asyncio
 from pyrogram.types import Message, InlineKeyboardButton
@@ -422,8 +423,39 @@ async def get_posterx(query, bulk=False, id=False, file=None):
         'url': details.get('tmdb_url')
     }
     
-async def get_shortlink(link, grp_id, is_second_shortener=False, is_third_shortener=False):
+def is_odd_date(now=None):
+    """Return True when the current calendar day of the month is odd.
+
+    The value is computed live on every call, so the rotation switches
+    automatically when the date changes without a bot restart.
+    """
+    now = now or datetime.now(tz=TZ)
+    return now.day % 2 == 1
+
+
+def resolve_shortener_stage(is_second_shortener, is_third_shortener=False, now=None):
+    """Map a logical verification stage to the physical shortener to use.
+
+    The 3rd shortener is never rotated. Only stage 1 and stage 2 of the
+    verification flow swap their physical shortener based on date parity:
+
+    * Odd date  -> stage 1 uses shortener 1, stage 2 uses shortener 2
+    * Even date -> stage 1 uses shortener 2, stage 2 uses shortener 1
+    """
+    if is_third_shortener:
+        return is_second_shortener, True
+    if is_odd_date(now):
+        return is_second_shortener, False
+    # Even date: swap shortener 1 <-> shortener 2 for the first two stages.
+    return not is_second_shortener, False
+
+
+async def get_shortlink(link, grp_id, is_second_shortener=False, is_third_shortener=False, rotate=True):
     settings = await get_settings(grp_id)
+    if rotate:
+        is_second_shortener, is_third_shortener = resolve_shortener_stage(
+            is_second_shortener, is_third_shortener
+        )
     if is_third_shortener:             
         api, site = settings['api_three'], settings['shortner_three']
     else:

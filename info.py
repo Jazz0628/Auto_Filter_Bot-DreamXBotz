@@ -56,6 +56,10 @@ BIN_CHANNEL = int(environ.get('BIN_CHANNEL', '-100'))            # File storage 
 PREMIUM_LOGS = int(environ.get('PREMIUM_LOGS', '-100'))          # Premium subscription logs
 DELETE_CHANNELS = [int(dch) if id_pattern.search(dch) else dch for dch in environ.get('DELETE_CHANNELS', '').split() if dch.strip() and dch.strip() != '-100']
 
+# Dedicated channel to receive "No Result Found" notifications (separate from LOG_CHANNEL)
+_no_result_log = environ.get('NO_RESULT_LOG', '')
+NO_RESULT_LOG = int(_no_result_log) if _no_result_log and _no_result_log != '-100' and id_pattern.search(_no_result_log) else None
+
 # Support Group & Request Channel
 support_chat_id = environ.get('SUPPORT_CHAT_ID', '')
 SUPPORT_CHAT_ID = int(support_chat_id) if support_chat_id and support_chat_id != '-100' and id_pattern.search(support_chat_id) else None

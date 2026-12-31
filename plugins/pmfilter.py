@@ -13,7 +13,7 @@ from dreamxbotz.util.webapp import get_telegram_webapp_url
 from info import (
     ADMINS, AUTH_CHANNELS, AUTH_REQ_CHANNELS, BIN_CHANNEL, BTN_FILES_PER_PAGE, DELETE_TIME,
     EMOJI_MODE, GRP_LNK, LANDSCAPE_POSTER, LANGUAGES, LOG_CHANNEL, MAX_B_TN, MSG_ALRT,
-    MULTIPLE_DB, NO_RESULTS_MSG, OWNER_LNK, OWNER_UPI_ID, PAYMENT_SCREENSHOT_LNK, PICS, PICS_URL, QR_CODE, QUALITIES,
+    MULTIPLE_DB, NO_RESULTS_MSG, NO_RESULT_LOG, OWNER_LNK, OWNER_UPI_ID, PAYMENT_SCREENSHOT_LNK, PICS, PICS_URL, QR_CODE, QUALITIES,
     REACTIONS, REQST_CHANNEL, SEASONS, SUBSCRIPTION, SUPPORT_CHAT_ID,
     TMDB_ON_SEARCH, TMDB_POSTER, ULTRA_FAST_MODE, UPDATE_CHNL_LNK, URL,
     TZ
@@ -59,6 +59,64 @@ def _results_page_size(settings):
 
 BUTTONS = LimitedDict(maxsize=200)
 FRESH = LimitedDict(maxsize=200)
+
+# Tracks pending "no result" requests awaiting admin confirmation.
+# token -> {"user_id": int, "movie": str, "confirmed": bool, "log_key": str}
+PENDING_NO_RESULT = {}
+# log message key ("chat_id-message_id") -> token
+PENDING_NO_RESULT_BY_LOG = {}
+MAX_PENDING_NO_RESULT = 500
+
+
+def _new_no_result_token() -> str:
+    return f"{random.getrandbits(48):012x}"
+
+
+async def send_no_result_notification(client, movie: str, user_id: int, username: str = None):
+    """Send a dedicated 'No Result Found' notification to NO_RESULT_LOG.
+
+    Completely independent from the main logging system (LOG_CHANNEL).
+    Returns the sent message object, or None if not configured/failed.
+    """
+    if not NO_RESULT_LOG:
+        return None
+    movie = (movie or "").strip()
+    if not movie:
+        return None
+    token = _new_no_result_token()
+    user_display = f"{username} (<code>{user_id}</code>)" if username else f"<code>{user_id}</code>"
+    try:
+        sent = await client.send_message(
+            chat_id=NO_RESULT_LOG,
+            text=script.NO_RESULT_ADMIN_TXT.format(html.escape(movie), user_display),
+            reply_markup=InlineKeyboardMarkup(
+                [[InlineKeyboardButton("✅ ADDED SUCCESSFULLY", callback_data=f"noresult_confirm#{token}")]]
+            ),
+            parse_mode=enums.ParseMode.HTML,
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
+        )
+    except Exception as e:
+        logger.error("Failed to send no-result notification to NO_RESULT_LOG: %s", e)
+        return None
+    log_key = f"{sent.chat.id}-{sent.id}"
+    # Bound the pending map to avoid unbounded growth.
+    if len(PENDING_NO_RESULT) >= MAX_PENDING_NO_RESULT:
+        try:
+            oldest = next(iter(PENDING_NO_RESULT))
+            old = PENDING_NO_RESULT.pop(oldest)
+            PENDING_NO_RESULT_BY_LOG.pop(old.get("log_key"), None)
+        except Exception:
+            pass
+    PENDING_NO_RESULT[token] = {
+        "user_id": int(user_id),
+        "movie": movie,
+        "confirmed": False,
+        "log_key": log_key,
+    }
+    PENDING_NO_RESULT_BY_LOG[log_key] = token
+    return sent
+
+
 
 REMOVES_WORDS = {"in", "upload", "series", "full", "horror", "thriller", "mystery", "print", "file"}
 SEARCH_CLEAN_REGEX = re.compile(
@@ -336,11 +394,152 @@ async def advantage_spoll_choker(client, query):
                 await client.send_message(chat_id=BIN_CHANNEL, text=script.NORSLTS.format(reqstr.id, reqstr.mention, movie))
             except Exception as e:
                 logger.error("Error In Spol: %s — Make Sure Bot Admin BIN CHANNEL", e)
+        if query.from_user:
+            asyncio.create_task(send_no_result_notification(
+                client, movie, query.from_user.id, query.from_user.first_name))
         btn = InlineKeyboardMarkup(
             [[InlineKeyboardButton("🔰Cʟɪᴄᴋ ʜᴇʀᴇ & ʀᴇǫᴜᴇsᴛ ᴛᴏ ᴀᴅᴍɪɴ🔰", url=OWNER_LNK)]])
         k = await query.message.edit(script.MVE_NT_FND, reply_markup=btn)
         await asyncio.sleep(10)
         await k.delete()
+
+# No Result log channel: admin confirms a file has been added
+@Client.on_callback_query(filters.regex(r"^noresult_confirm#"))
+async def noresult_confirm_cb(client: Client, query: CallbackQuery):
+    try:
+        _, token = query.data.split("#", 1)
+    except Exception:
+        return await query.answer("Invalid request.", show_alert=True)
+
+    # Only admins may confirm.
+    if query.from_user.id not in ADMINS:
+        return await query.answer("Only admins can confirm this.", show_alert=True)
+
+    pending = PENDING_NO_RESULT.get(token)
+
+    # Handle expired / unknown requests safely.
+    if pending is None:
+        try:
+            await query.edit_message_reply_markup(reply_markup=None)
+        except Exception:
+            pass
+        return await query.answer("This request has expired.", show_alert=True)
+
+    # Prevent duplicate confirmations.
+    if pending.get("confirmed"):
+        return await query.answer("Already confirmed.", show_alert=True)
+    pending["confirmed"] = True
+
+    movie = pending["movie"]
+    target_user = pending["user_id"]
+
+    user_text = script.ADDED_SUCCESS_USER_TXT.format(html.escape(movie))
+    user_btn = InlineKeyboardMarkup(
+        [[InlineKeyboardButton("🔎 SEARCH THIS FILE", callback_data=f"noresult_search#{target_user}#{token}")]]
+    )
+    delivered = False
+    try:
+        await client.send_message(
+            chat_id=target_user,
+            text=user_text,
+            reply_markup=user_btn,
+            parse_mode=enums.ParseMode.HTML,
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
+        )
+        delivered = True
+    except (UserIsBlocked, InputUserDeactivated, PeerIdInvalid) as e:
+        logger.info("Cannot DM user %s for added file: %s", target_user, e)
+    except Exception as e:
+        logger.warning("Failed to notify user %s for added file: %s", target_user, e)
+
+    # Mark the admin log message as confirmed (keep the button removed to block repeats).
+    try:
+        await query.message.edit_reply_markup(
+            reply_markup=InlineKeyboardMarkup(
+                [[InlineKeyboardButton("✅ CONFIRMED", callback_data="pages")]]
+            )
+        )
+    except Exception:
+        pass
+
+    if delivered:
+        await query.answer("User notified ✅")
+    else:
+        await query.answer("Confirmed, but could not DM the user.", show_alert=True)
+
+
+# Original user re-searches the exact movie from their confirmation message
+@Client.on_callback_query(filters.regex(r"^noresult_search#"))
+async def noresult_search_cb(client: Client, query: CallbackQuery):
+    try:
+        _, owner, token = query.data.split("#", 2)
+        owner = int(owner)
+    except Exception:
+        return await query.answer("Invalid request.", show_alert=True)
+
+    # Callback works only for the intended (original) user.
+    if query.from_user.id != owner:
+        return await query.answer(script.ALRT_TXT.format(query.from_user.first_name), show_alert=True)
+
+    pending = PENDING_NO_RESULT.get(token)
+    if not pending or not pending.get("movie"):
+        return await query.answer("This request has expired.", show_alert=True)
+
+    movie = pending["movie"]
+    await query.answer(script.TOP_ALRT_MSG)
+    chat_id = query.message.chat.id
+    try:
+        files, offset, total_results = await get_search_results(chat_id, movie, offset=0, filter=True)
+    except Exception as e:
+        logger.error("noresult_search query failed: %s", e)
+        return
+    if files:
+        # Render results directly (works in PM where auto_filter's spoll path
+        # relies on a reply_to_message that may not exist).
+        key = f"{chat_id}-{query.message.id}"
+        FRESH[key] = movie
+        temp.GETALL[key] = files
+        settings = await get_settings(chat_id)
+        req_user = query.from_user.id
+        if settings.get('button'):
+            btn = [
+                [InlineKeyboardButton(
+                    text=f"{get_size(file.file_size)}┃ " + clean_filename(file.file_name),
+                    callback_data=f'file#{file.file_id}')]
+                for file in files
+            ]
+        else:
+            btn = [
+                [InlineKeyboardButton(text=clean_filename(file.file_name), callback_data=f'file#{file.file_id}')]
+                for file in files
+            ]
+        btn.insert(0, [
+            InlineKeyboardButton('Qᴜᴀʟɪᴛʏ', callback_data=f"qualities#{req_user}#{key}"),
+            InlineKeyboardButton("Lᴀɴɢᴜᴀɢᴇ", callback_data=f"languages#{req_user}#{key}"),
+            InlineKeyboardButton("Sᴇᴀꜱᴏɴ", callback_data=f"seasons#{req_user}#{key}"),
+        ])
+        btn.insert(0, [
+            InlineKeyboardButton("ʀᴇᴍᴏᴠᴇ ᴀᴅs", url=f"https://t.me/{temp.U_NAME}?start=premium"),
+            InlineKeyboardButton("Sᴇɴᴅ Aʟʟ", callback_data=f"sendfiles#{key}"),
+        ])
+        try:
+            await query.message.reply_text(
+                f"<b>✅ ʜᴇʀᴇ ᴀʀᴇ ᴛʜᴇ ʀᴇꜱᴜʟᴛꜱ ꜰᴏʀ :</b> <code>{html.escape(movie)}</code>",
+                reply_markup=InlineKeyboardMarkup(btn),
+                parse_mode=enums.ParseMode.HTML,
+                link_preview_options=LinkPreviewOptions(is_disabled=True),
+            )
+        except Exception as e:
+            logger.warning("Failed to send re-search results: %s", e)
+        return
+    # Still nothing found — inform the user.
+    btn = InlineKeyboardMarkup(
+        [[InlineKeyboardButton("🔰Cʟɪᴄᴋ ʜᴇʀᴇ & ʀᴇǫᴜᴇsᴛ ᴛᴏ ᴀᴅᴍɪɴ🔰", url=OWNER_LNK)]])
+    try:
+        await query.message.reply_text(script.MVE_NT_FND, reply_markup=btn)
+    except Exception:
+        pass
+
 
 # Qualities
 @Client.on_callback_query(filters.regex(r"^qualities#"))
@@ -726,7 +925,7 @@ async def filter_seasons_cb_handler(client: Client, query: CallbackQuery):
 
 @Client.on_callback_query(group=10)
 async def cb_handler(client: Client, query: CallbackQuery):
-    if query.data.startswith(("next_", "fl#", "fq#", "fs#", "qualities#", "languages#", "seasons#", "spol#", "reffff")):
+    if query.data.startswith(("next_", "fl#", "fq#", "fs#", "qualities#", "languages#", "seasons#", "spol#", "reffff", "noresult_confirm#", "noresult_search#")):
         return
     DreamxData = query.data
     if query.data == "close_data":
@@ -1390,6 +1589,9 @@ async def auto_filter(client, msg, spoll=False):
                             await ai_sts.delete()
                             return await auto_filter(client, message)
                         await ai_sts.delete()
+                        if message.from_user:
+                            asyncio.create_task(send_no_result_notification(
+                                client, message_text, message.from_user.id, message.from_user.first_name))
                         result = await advantage_spell_chok(client, message)
                         return result
                     else:
@@ -1399,6 +1601,9 @@ async def auto_filter(client, msg, spoll=False):
                                 asyncio.create_task(_schedule_delete(m, message, DELETE_TIME))
                         except Exception:
                             pass
+                        if message.from_user:
+                            asyncio.create_task(send_no_result_notification(
+                                client, message_text, message.from_user.id, message.from_user.first_name))
                         return
             else:
                 return
