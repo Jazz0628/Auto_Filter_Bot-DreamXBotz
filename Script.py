@@ -399,7 +399,10 @@ Click on <b>/plan</b> to check our other plans.</blockquote>
 
 ‼️ ᴀꜰᴛᴇʀ ꜱᴇɴᴅɪɴɢ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ɢɪᴠᴇ ᴜꜱ ꜱᴏᴍᴇᴛɪᴍᴇꜱ ᴛᴏ ᴀᴅᴅ ʏᴏᴜ ɪɴ ᴘʀᴇᴍɪᴜᴍ ʟɪꜱᴛ.
 
-💳 <a href="https://tamilmoviesdownload.github.io/payment-page">ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>"""
+💳 <a href="https://tamilmoviesdownload.github.io/payment-page">ᴏꜰꜰɪᴄɪᴀʟ ᴘᴀʏᴍᴇɴᴛ ᴘᴀɢᴇ</a>
+
+○ ꜰᴏʀ ꜱᴜᴘᴘᴏʀᴛ ᴄᴏɴᴛᴀᴄᴛ ᴀᴅᴍɪɴ
+○ ᴀᴅᴍɪɴ @Jazzz0628"""
 
     PREPLANS_TXT = """<b>👋 ʜᴇʏ {0},
 
@@ -425,7 +428,10 @@ Click on <b>/plan</b> to check our other plans.</blockquote>
 ‼️ ᴍᴜꜱᴛ ꜱᴇɴᴅ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ ᴀꜰᴛᴇʀ ᴘᴀʏᴍᴇɴᴛ.  
 ‼️ ᴀꜰᴛᴇʀ ꜱᴇɴᴅɪɴɢ ᴀ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ, ɢɪᴠᴇ ᴜꜱ ꜱᴏᴍᴇ ᴛɪᴍᴇ ᴛᴏ ᴀᴅᴅ ʏᴏᴜ ɪɴ ᴛʜᴇ ᴘʀᴇᴍɪᴜᴍ ʟɪꜱᴛ.
 
-💎 ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴘʟᴀɴ → /myplan</b>"""
+💎 ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴘʟᴀɴ → /myplan</b>
+
+○ ꜰᴏʀ ꜱᴜᴘᴘᴏʀᴛ ᴄᴏɴᴛᴀᴄᴛ ᴀᴅᴍɪɴ
+○ ᴀᴅᴍɪɴ @Jazzz0628"""
 
     PREMIUM_TXT = PREPLANS_TXT
 
