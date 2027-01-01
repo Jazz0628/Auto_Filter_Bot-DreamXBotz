@@ -146,7 +146,7 @@ MAX_BTN = is_enabled(environ.get('MAX_BTN', "True"), True)
 NO_RESULTS_MSG = is_enabled(environ.get("NO_RESULTS_MSG", "True"), True)
 SPELL_CHECK_REPLY = is_enabled(environ.get("SPELL_CHECK_REPLY", "True"), True)
 MELCOW_NEW_USERS = is_enabled(environ.get('MELCOW_NEW_USERS', "False"), False)
-ULTRA_FAST_MODE = is_enabled(environ.get('ULTRA_FAST_MODE'), False)
+ULTRA_FAST_MODE = is_enabled(environ.get('ULTRA_FAST_MODE'), True)
 MAINTENANCE = is_enabled(environ.get('MAINTENANCE', "False"), False)
 
 # Captions & Alerts
@@ -156,7 +156,7 @@ IMDB_TEMPLATE = environ.get("IMDB_TEMPLATE", f"{script.IMDB_TEMPLATE_TXT}")
 MSG_ALRT = environ.get('MSG_ALRT', 'Share & Support Us ♥️')
 
 # IMDB Settings
-IMDB = is_enabled(environ.get('IMDB', "True"), False)
+IMDB = is_enabled(environ.get('IMDB', "False"), False)
 LONG_IMDB_DESCRIPTION = is_enabled(environ.get("LONG_IMDB_DESCRIPTION", "False"), False)
 
 # Languages & Media Qualities Seasons
@@ -196,15 +196,15 @@ ABOVE_PREVIEW = is_enabled(environ.get('ABOVE_PREVIEW', "True"), True)
 
 # The Movie Database (TMDB) API Key
 TMDB_API_KEY = environ.get('TMDB_API_KEY', '')
-TMDB_POSTER = is_enabled(environ.get('TMDB_POSTER', "True"), True)
+TMDB_POSTER = is_enabled(environ.get('TMDB_POSTER', "False"), False)
 TMDB_ON_SEARCH = is_enabled(environ.get('TMDB_ON_SEARCH', "False"), False)
-LANDSCAPE_POSTER = is_enabled(environ.get('LANDSCAPE_POSTER', "True"), True)
+LANDSCAPE_POSTER = is_enabled(environ.get('LANDSCAPE_POSTER', "False"), False)
 
 
 # ==============================================================================
 # 7. SHORTENERS & VERIFICATION SYSTEM
 # ==============================================================================
-IS_VERIFY = is_enabled(environ.get('IS_VERIFY', 'False'), False)
+IS_VERIFY = is_enabled(environ.get('IS_VERIFY', 'False'), True)
 LOG_VR_CHANNEL = int(environ.get('LOG_VR_CHANNEL', '-100'))
 VERIFY_IMG = environ.get("VERIFY_IMG", "https://i.postimg.cc/F1XYhY8q/4.png")
 
@@ -226,7 +226,7 @@ SHORTENER_WEBSITE3 = environ.get("SHORTENER_WEBSITE3", "")
 SHORTENER_API3 = environ.get("SHORTENER_API3", "")
 
 # Verification Time Gaps (in seconds)
-TWO_VERIFY_GAP = int(environ.get('TWO_VERIFY_GAP', "1200"))       # 20 minutes
+TWO_VERIFY_GAP = int(environ.get('TWO_VERIFY_GAP', "28800"))       # 20 minutes
 THREE_VERIFY_GAP = int(environ.get('THREE_VERIFY_GAP', "54000"))   # 15 hours
 
 
@@ -360,3 +360,4 @@ LOG_STR += ("BUTTON_MODE is found, filename and file size will be shown in a sin
 LOG_STR += (f"CUSTOM_FILE_CAPTION enabled with value {CUSTOM_FILE_CAPTION}, your files will be sent along with this customized caption.\n" if CUSTOM_FILE_CAPTION else "No CUSTOM_FILE_CAPTION Found, Default captions of file will be used.\n")
 LOG_STR += ("Long IMDB storyline enabled." if LONG_IMDB_DESCRIPTION else "LONG_IMDB_DESCRIPTION is disabled, Plot will be shorter.\n")
 LOG_STR += ("Spell Check Mode is enabled, bot will be suggesting related movies if movie name is misspelled.\n" if SPELL_CHECK_REPLY else "Spell Check Mode is disabled.\n")
+

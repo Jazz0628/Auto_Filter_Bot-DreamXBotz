@@ -250,6 +250,16 @@ def _format_tmdb_item(r: dict, media_type: str = None) -> dict:
     }
 
 
+# Languages prioritised for this Indian/Tamil-focused WebApp.
+INDIAN_LANGS = ("ta", "te", "ml", "kn", "hi")
+
+
+def _indian_priority(item: dict) -> int:
+    """Rank results so Tamil/Indian titles surface first in search."""
+    lang = (item.get("_lang") or "").lower()
+    return INDIAN_LANGS.index(lang) if lang in INDIAN_LANGS else len(INDIAN_LANGS)
+
+
 async def tmdb_search(query: str, page: str = "1") -> dict:
     query = (query or "").strip()
     if not TMDB_API_KEY:
@@ -263,68 +273,128 @@ async def tmdb_search(query: str, page: str = "1") -> dict:
 
     try:
         async with aiohttp.ClientSession(timeout=TMDB_TIMEOUT) as session:
+            # Search with the Indian region so Indian/Tamil titles rank higher,
+            # fetching an extra page for the active user query.
             async with session.get(
                 f"{TMDB_BASE}/search/multi",
-                params={"api_key": TMDB_API_KEY, "query": query, "page": page_num, "include_adult": "true"},
+                params={
+                    "api_key": TMDB_API_KEY,
+                    "query": query,
+                    "page": page_num,
+                    "include_adult": "true",
+                    "region": "IN",
+                },
             ) as resp:
                 data = await resp.json(content_type=None)
-        results = [
-            _format_tmdb_item(r, r.get("media_type"))
-            for r in data.get("results", [])
+
+        raw = [
+            r for r in data.get("results", [])
             if r.get("media_type") in ("movie", "tv")
         ]
-        return {"results": results, "total_pages": data.get("total_pages", 1)}
+        formatted = []
+        for r in raw:
+            item = _format_tmdb_item(r, r.get("media_type"))
+            item["_lang"] = (r.get("original_language") or "").lower()
+            formatted.append(item)
+
+        # Tamil/Indian first, then by rating.
+        formatted.sort(key=lambda x: (_indian_priority(x), -(x.get("rating") or 0)))
+        for item in formatted:
+            item.pop("_lang", None)
+
+        return {
+            "results": formatted,
+            "total_pages": data.get("total_pages", 1),
+            "indian_focused": True,
+        }
     except Exception as e:
         logger.error("WebApp TMDB search error: %s", e)
         return {"results": [], "error": str(e), "status": 500}
 
 
 async def tmdb_trending() -> dict:
+    """Build a Tamil/Indian-first catalog for the Mini WebApp.
+
+    Everything is filtered to Indian releases (region=IN) and, where it makes
+    sense, to Indian original languages so Western titles do not dominate.
+    """
     from utils import temp
 
     if not TMDB_API_KEY:
         return {"error": "TMDB API key not configured", "status": 503}
 
     try:
+        # Each entry: (row key, TMDB endpoint, extra params)
         endpoints = [
-            (f"{TMDB_BASE}/trending/all/week", {"api_key": TMDB_API_KEY}),
-            (f"{TMDB_BASE}/movie/popular", {"api_key": TMDB_API_KEY, "page": "1"}),
-            (f"{TMDB_BASE}/tv/popular", {"api_key": TMDB_API_KEY, "page": "1"}),
-            (f"{TMDB_BASE}/movie/top_rated", {"api_key": TMDB_API_KEY, "page": "1"}),
+            # ── Tamil first-class rows ──
+            ("new_tamil", f"{TMDB_BASE}/discover/movie", {
+                "with_original_language": "ta", "with_origin_country": "IN",
+                "sort_by": "primary_release_date.desc",
+                "primary_release_date.lte": time.strftime("%Y-%m-%d"),
+                "vote_count.gte": "1",
+            }),
+            ("trending", f"{TMDB_BASE}/discover/movie", {
+                "with_original_language": "ta", "with_origin_country": "IN",
+                "sort_by": "popularity.desc",
+            }),
+            ("top_rated", f"{TMDB_BASE}/discover/movie", {
+                "with_original_language": "ta", "with_origin_country": "IN",
+                "sort_by": "vote_average.desc", "vote_count.gte": "50",
+            }),
+            ("tamil_tv", f"{TMDB_BASE}/discover/tv", {
+                "with_original_language": "ta", "sort_by": "popularity.desc",
+            }),
+            # ── Wider Indian rows ──
+            ("popular_movies", f"{TMDB_BASE}/discover/movie", {
+                "with_original_language": "te|ml|hi|kn", "with_origin_country": "IN",
+                "sort_by": "popularity.desc",
+            }),
+            ("popular_tv", f"{TMDB_BASE}/discover/tv", {
+                "with_original_language": "ta|te|ml|hi|kn",
+                "sort_by": "popularity.desc",
+            }),
         ]
+
         async with aiohttp.ClientSession(timeout=TMDB_TIMEOUT) as session:
             async def fetch_json(url, params):
+                params = dict(params)
+                params["api_key"] = TMDB_API_KEY
+                params["page"] = "1"
+                params.setdefault("include_adult", "false")
+                params.setdefault("watch_region", "IN")
                 async with session.get(url, params=params) as resp:
                     return await resp.json(content_type=None)
 
             responses = await asyncio.gather(
-                *(fetch_json(u, p) for u, p in endpoints),
+                *(fetch_json(u, p) for _, u, p in endpoints),
                 return_exceptions=True,
             )
 
         payloads = [r if isinstance(r, dict) else {} for r in responses]
+        rows = {}
+        for (key, _u, _p), payload in zip(endpoints, payloads):
+            media_type = "tv" if _u.endswith("/tv") else "movie"
+            rows[key] = [
+                _format_tmdb_item(r, media_type)
+                for r in payload.get("results", [])[:20]
+            ]
 
-        def fmt(items, media_type=None):
-            out = []
-            for r in items[:20]:
-                if media_type is None and r.get("media_type") not in ("movie", "tv"):
-                    continue
-                out.append(_format_tmdb_item(r, media_type))
-            return out
-
-        trending_all = fmt(payloads[0].get("results", []))
-        popular_movies = fmt(payloads[1].get("results", []), "movie")
-        popular_tv = fmt(payloads[2].get("results", []), "tv")
-        top_rated = fmt(payloads[3].get("results", []), "movie")
-
-        hero = next((x for x in trending_all if x["backdrop"]), trending_all[0] if trending_all else None)
+        trending_all = rows.get("trending", [])
+        hero_pool = rows.get("new_tamil") or trending_all
+        hero = next((x for x in hero_pool if x["backdrop"]), hero_pool[0] if hero_pool else None)
 
         return {
             "hero": hero,
+            "region": "IN",
+            "focus": "tamil",
+            # Tamil-primary rows
+            "new_tamil": rows.get("new_tamil", []),
             "trending": trending_all,
-            "popular_movies": popular_movies,
-            "popular_tv": popular_tv,
-            "top_rated": top_rated,
+            "top_rated": rows.get("top_rated", []),
+            "tamil_tv": rows.get("tamil_tv", []),
+            # Wider Indian rows
+            "popular_movies": rows.get("popular_movies", []),
+            "popular_tv": rows.get("popular_tv", []),
             "bot_username": (temp.U_NAME or dreamxbotz.username or "").lstrip("@"),
         }
     except Exception as e:

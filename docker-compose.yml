@@ -1,5 +1,3 @@
-version: "3.8"
-
 # Self-contained stack so it never clashes with the already-running stack.
 # Project name "tmd2" prefixes all containers with "tmd2-".
 # Host ports are offset (8081 / 27027) to avoid your existing 8080 / 27017.

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>{{BRAND_NAME}} — Stream &amp; Download</title>
-    <meta name="description" content="{{BRAND_NAME}} — Browse trending movies and TV shows. Find, stream, and download files instantly.">
+    <meta name="description" content="{{BRAND_NAME}} — New Tamil, Telugu, Malayalam &amp; Hindi movies and web series. Find, stream, and download files instantly.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -583,8 +583,10 @@
         </a>
         <div class="nav-tabs">
             <button class="nav-tab active" data-cat="all" onclick="setCategory('all', this)">Home</button>
+            <button class="nav-tab" data-cat="tamil" onclick="setCategory('tamil', this)">Tamil</button>
             <button class="nav-tab" data-cat="movie" onclick="setCategory('movie', this)">Movies</button>
-            <button class="nav-tab" data-cat="tv" onclick="setCategory('tv', this)">TV Shows</button>
+            <button class="nav-tab" data-cat="tv" onclick="setCategory('tv', this)">Web Series</button>
+            <button class="nav-tab" data-cat="other" onclick="setCategory('other', this)">Other Indian</button>
         </div>
     </div>
     <div class="nav-right">
@@ -603,14 +605,14 @@
     <div class="search-top-bar">
         <div class="search-field-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input class="search-field" id="searchField" type="text" placeholder="Search movies, series..." autocomplete="off">
+            <input class="search-field" id="searchField" type="text" placeholder="Search Tamil & Indian movies..." autocomplete="off">
         </div>
         <button class="search-close" onclick="closeSearch()">Cancel</button>
     </div>
     <div class="search-results-grid" id="searchResultsGrid">
         <div class="search-hint" style="grid-column:1/-1">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            Search for movies and TV shows
+            Search Tamil & Indian movies, web series...
         </div>
     </div>
 </div>
@@ -621,7 +623,7 @@
     <div class="hero-gradient"></div>
     <div class="hero-gradient-side"></div>
     <div class="hero-content">
-        <div class="hero-brand-line"><span class="hero-n-badge">TOP PICK</span> {{BRAND_NAME}}</div>
+        <div class="hero-brand-line"><span class="hero-n-badge">TAMIL HOT</span> {{BRAND_NAME}}</div>
         <div class="hero-title" id="heroTitle">Loading...</div>
         <div class="hero-meta" id="heroMeta"></div>
         <div class="hero-overview" id="heroOverview"></div>
@@ -642,15 +644,27 @@
 <!-- MOBILE CATEGORY PILLS -->
 <div class="category-bar">
     <button class="cat-pill active" data-cat="all" onclick="setCategory('all', this)">All</button>
+    <button class="cat-pill" data-cat="tamil" onclick="setCategory('tamil', this)">Tamil</button>
     <button class="cat-pill" data-cat="movie" onclick="setCategory('movie', this)">Movies</button>
-    <button class="cat-pill" data-cat="tv" onclick="setCategory('tv', this)">TV Shows</button>
+    <button class="cat-pill" data-cat="tv" onclick="setCategory('tv', this)">Web Series</button>
+    <button class="cat-pill" data-cat="other" onclick="setCategory('other', this)">Other Indian</button>
 </div>
 
 <!-- MAIN CONTENT ROWS -->
 <main class="main" id="main">
-    <section class="row-section fade-up" id="secTop10">
+    <section class="row-section fade-up" id="secNewTamil">
         <div class="row-header">
-            <div class="row-title"><span class="row-title-bar"></span>Top 10 Trending Today</div>
+            <div class="row-title"><span class="row-title-bar"></span>🆕 New Tamil Movies</div>
+        </div>
+        <div class="poster-scroll" id="rowNewTamil">
+            <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
+            <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
+        </div>
+    </section>
+
+    <section class="row-section fade-up" id="secTop10" style="animation-delay:0.06s">
+        <div class="row-header">
+            <div class="row-title"><span class="row-title-bar"></span>Top 10 Tamil Today</div>
         </div>
         <div class="poster-scroll" id="rowTop10">
             <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
@@ -658,9 +672,9 @@
         </div>
     </section>
 
-    <section class="row-section fade-up" id="secMovies" style="animation-delay:0.06s">
+    <section class="row-section fade-up" id="secMovies" style="animation-delay:0.12s">
         <div class="row-header">
-            <div class="row-title"><span class="row-title-bar"></span>Popular Movies</div>
+            <div class="row-title"><span class="row-title-bar"></span>🔥 Trending Tamil Movies</div>
         </div>
         <div class="poster-scroll" id="rowMovies">
             <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
@@ -668,9 +682,19 @@
         </div>
     </section>
 
-    <section class="row-section fade-up" id="secTV" style="animation-delay:0.12s">
+    <section class="row-section fade-up" id="secTopRated" style="animation-delay:0.18s">
         <div class="row-header">
-            <div class="row-title"><span class="row-title-bar"></span>Popular TV Shows</div>
+            <div class="row-title"><span class="row-title-bar"></span>⭐ Top Rated Tamil Films</div>
+        </div>
+        <div class="poster-scroll" id="rowTopRated">
+            <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
+            <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
+        </div>
+    </section>
+
+    <section class="row-section fade-up" id="secTV" style="animation-delay:0.24s">
+        <div class="row-header">
+            <div class="row-title"><span class="row-title-bar"></span>📺 Tamil Web Series</div>
         </div>
         <div class="poster-scroll" id="rowTV">
             <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
@@ -678,11 +702,21 @@
         </div>
     </section>
 
-    <section class="row-section fade-up" id="secTopRated" style="animation-delay:0.18s">
+    <section class="row-section fade-up" id="secOtherMovies" style="animation-delay:0.30s">
         <div class="row-header">
-            <div class="row-title"><span class="row-title-bar"></span>Critically Acclaimed</div>
+            <div class="row-title"><span class="row-title-bar"></span>🇮🇳 Telugu • Malayalam • Hindi</div>
         </div>
-        <div class="poster-scroll" id="rowTopRated">
+        <div class="poster-scroll" id="rowOtherMovies">
+            <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
+            <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
+        </div>
+    </section>
+
+    <section class="row-section fade-up" id="secOtherTV" style="animation-delay:0.36s">
+        <div class="row-header">
+            <div class="row-title"><span class="row-title-bar"></span>🎞️ Indian Web Series &amp; Shows</div>
+        </div>
+        <div class="poster-scroll" id="rowOtherTV">
             <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
             <div class="skel skel-poster"></div><div class="skel skel-poster"></div>
         </div>
@@ -692,7 +726,7 @@
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="footer-logo">🎬 {{BRAND_NAME}}</div>
-    <div class="footer-tagline">Instant Movies, Web Series &amp; Multi-Audio Cloud Streaming</div>
+    <div class="footer-tagline">New Tamil, Telugu, Malayalam &amp; Hindi Movies + Web Series — Instant Download</div>
     <div class="footer-divider"></div>
     <div class="footer-links">
         <a href="{{UPDATES_LINK}}" class="footer-link" target="_blank">Official Channel</a>
@@ -701,7 +735,7 @@
         <a href="{{PAYMENT_PAGE}}" class="footer-link" target="_blank">💎 Premium Plans</a>
     </div>
     <div class="footer-copy">&copy; <span id="footerYear"></span> {{BRAND_NAME}}. All rights reserved.</div>
-    <div class="footer-tmdb">Catalog metadata by TMDB &bull; Files delivered securely via Telegram &bull; Not affiliated with Netflix.</div>
+    <div class="footer-tmdb">Catalog metadata by TMDB (Tamil &amp; Indian cinema focus) &bull; Files delivered securely via Telegram</div>
 </footer>
 
 <!-- FILE MODAL -->
@@ -752,18 +786,24 @@ if (tg) {
     }, { passive: true });
 }
 
+const CATEGORY_SECTIONS = {
+    // category -> which row sections are visible
+    all:    ['secNewTamil', 'secTop10', 'secMovies', 'secTopRated', 'secTV', 'secOtherMovies', 'secOtherTV'],
+    tamil:  ['secNewTamil', 'secTop10', 'secMovies', 'secTopRated', 'secTV'],
+    movie:  ['secNewTamil', 'secMovies', 'secTopRated', 'secOtherMovies'],
+    tv:     ['secTV', 'secOtherTV'],
+    other:  ['secOtherMovies', 'secOtherTV'],
+};
+
 function setCategory(cat, btnEl) {
     document.querySelectorAll('.nav-tab, .cat-pill').forEach(el => {
         el.classList.toggle('active', el.dataset.cat === cat);
     });
-    const secTop10 = document.getElementById('secTop10');
-    const secMovies = document.getElementById('secMovies');
-    const secTV = document.getElementById('secTV');
-    const secTopRated = document.getElementById('secTopRated');
-    secTop10.classList.toggle('hidden', cat !== 'all');
-    secMovies.classList.toggle('hidden', cat === 'tv');
-    secTV.classList.toggle('hidden', cat === 'movie');
-    secTopRated.classList.toggle('hidden', cat === 'tv');
+    const visible = CATEGORY_SECTIONS[cat] || CATEGORY_SECTIONS.all;
+    document.querySelectorAll('.row-section').forEach(sec => {
+        sec.classList.toggle('hidden', !visible.includes(sec.id));
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function enableDragScroll(el) {
@@ -885,7 +925,10 @@ async function loadHome() {
         const data = await resp.json();
         botUsername = data.bot_username || botUsername;
 
-        heroItems = (data.trending || []).filter(x => x.backdrop).slice(0, 6);
+        // Hero rotates through the newest Tamil titles first.
+        const heroSource = (data.new_tamil && data.new_tamil.length ? data.new_tamil : data.trending) || [];
+        heroItems = heroSource.filter(x => x.backdrop).slice(0, 6);
+        if (heroItems.length === 0) heroItems = heroSource.slice(0, 6);
         if (heroItems.length === 0) heroItems = (data.trending || []).slice(0, 6);
         if (heroItems.length > 0) {
             setHero(heroItems[0]);
@@ -900,10 +943,21 @@ async function loadHome() {
             startHeroRotation();
         }
 
-        if (data.trending) { renderTop10('rowTop10', data.trending); enableDragScroll(document.getElementById('rowTop10')); }
-        if (data.popular_movies) { renderRow('rowMovies', data.popular_movies); enableDragScroll(document.getElementById('rowMovies')); }
-        if (data.popular_tv) { renderRow('rowTV', data.popular_tv); enableDragScroll(document.getElementById('rowTV')); }
-        if (data.top_rated) { renderRow('rowTopRated', data.top_rated); enableDragScroll(document.getElementById('rowTopRated')); }
+        const rows = [
+            ['rowNewTamil', data.new_tamil, 'renderRow'],
+            ['rowTop10', data.trending, 'renderTop10'],
+            ['rowMovies', data.trending, 'renderRow'],
+            ['rowTopRated', data.top_rated, 'renderRow'],
+            ['rowTV', data.tamil_tv, 'renderRow'],
+            ['rowOtherMovies', data.popular_movies, 'renderRow'],
+            ['rowOtherTV', data.popular_tv, 'renderRow'],
+        ];
+        rows.forEach(([id, items, kind]) => {
+            const el = document.getElementById(id);
+            if (!el || !items) return;
+            (kind === 'renderTop10' ? renderTop10 : renderRow)(id, items);
+            enableDragScroll(el);
+        });
     } catch(e) {
         console.error('Failed to load home:', e);
         document.getElementById('heroTitle').textContent = 'Failed to load catalog';
@@ -921,7 +975,7 @@ function closeSearch() {
     document.getElementById('searchResultsGrid').innerHTML = `
         <div class="search-hint" style="grid-column:1/-1">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            Search for movies and TV shows
+            Search Tamil & Indian movies, web series...
         </div>`;
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); closeModal(); } });
